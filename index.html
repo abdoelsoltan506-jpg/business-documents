@@ -246,7 +246,7 @@ button {
     white-space: nowrap;
 }
 
-/* ألوان واضحة وثابتة: لون واحد لكل حالة */
+/* دليل ألوان ثابت غير تفاعلي؛ اللون نفسه المستخدم على بطاقات المستندات */
 .status-open { background:#2563eb; color:#fff; }
 .status-review { background:#c77700; color:#fff; }
 .status-valid { background:#218347; color:#fff; }
@@ -259,19 +259,30 @@ button {
 .card.card-cancelled { border-right:7px solid #c62828; background:#fdebec; }
 .status-summary-wrap { margin:0 0 14px; }
 .status-summary-note { margin:0 0 8px; color:#586579; font-size:13px; }
-.status-summary { display:flex; flex-wrap:wrap; gap:9px; }
-.status-chip { display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:7px 12px; border:1px solid #d7dee8; border-radius:9px; background:#fff; color:#253247; font:inherit; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease; }
-.status-chip:hover { transform:translateY(-1px); box-shadow:0 3px 10px rgba(20,35,55,.12); }
-.status-chip:focus-visible { outline:3px solid #2563eb; outline-offset:2px; }
-.status-chip.active { box-shadow:0 0 0 2px #243b5a; }
-.status-chip-dot { width:12px; height:12px; border-radius:3px; flex:none; }
-.status-chip-count { min-width:1.3em; padding:1px 6px; border-radius:6px; background:#f1f4f8; color:#1f2937; font-weight:700; text-align:center; }
-.status-chip[data-status="مفتوح"] .status-chip-dot { background:#2563eb; }
-.status-chip[data-status="قيد المراجعة"] .status-chip-dot { background:#c77700; }
-.status-chip[data-status="ساري"] .status-chip-dot { background:#218347; }
-.status-chip[data-status="مغلق"] .status-chip-dot { background:#667085; }
-.status-chip[data-status="ملغي"] .status-chip-dot { background:#c62828; }
-@media (max-width:600px) { .status-chip { flex:1 1 42%; justify-content:center; } }
+.status-legend { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:5px 0; }
+.status-legend-item { display:inline-flex; align-items:center; gap:7px; color:#344054; font-size:.8rem; white-space:nowrap; }
+.status-legend-swatch { width:13px; height:13px; border-radius:3px; border:1px solid #0002; flex:none; }
+.status-legend-item[data-status="مفتوح"] .status-legend-swatch { background:#2563eb; }
+.status-legend-item[data-status="قيد المراجعة"] .status-legend-swatch { background:#c77700; }
+.status-legend-item[data-status="ساري"] .status-legend-swatch { background:#218347; }
+.status-legend-item[data-status="مغلق"] .status-legend-swatch { background:#667085; }
+.status-legend-item[data-status="ملغي"] .status-legend-swatch { background:#c62828; }
+
+/* حركات تحميل خفيفة لإظهار أن الطلب يعمل؛ لا تتدخل في بيانات Supabase */
+.loading-status { min-height:28px; margin:0 0 9px; color:#35516f; font-size:.8rem; }
+.loading-status.hidden { display:none !important; }
+.loading-inline { display:inline-flex; align-items:center; gap:8px; }
+.loading-spinner { width:15px; height:15px; border:2px solid #c8d7e8; border-top-color:#2563eb; border-radius:50%; animation:loading-spin .75s linear infinite; flex:none; }
+.loading-dots::after { content:""; display:inline-block; width:1.2em; text-align:left; animation:loading-dots 1.2s steps(4,end) infinite; }
+.loading-skeleton-card { min-height:215px; padding:18px; border:1px solid #dce4ee; border-radius:16px; background:#fff; overflow:hidden; }
+.loading-skeleton-line { height:13px; margin:12px 0; border-radius:7px; background:linear-gradient(90deg,#edf2f7 25%,#f8fafc 38%,#edf2f7 62%); background-size:400% 100%; animation:loading-shimmer 1.25s ease infinite; }
+.loading-skeleton-line.short { width:45%; }
+.loading-skeleton-line.medium { width:70%; }
+.loading-skeleton-box { height:62px; margin-top:18px; border-radius:10px; background:linear-gradient(90deg,#edf2f7 25%,#f8fafc 38%,#edf2f7 62%); background-size:400% 100%; animation:loading-shimmer 1.25s ease infinite; }
+@keyframes loading-spin { to { transform:rotate(360deg); } }
+@keyframes loading-dots { 0% { content:""; } 25% { content:"."; } 50% { content:".."; } 75%,100% { content:"..."; } }
+@keyframes loading-shimmer { 0% { background-position:100% 0; } 100% { background-position:0 0; } }
+@media (prefers-reduced-motion:reduce) { .loading-spinner,.loading-dots::after,.loading-skeleton-line,.loading-skeleton-box { animation:none !important; } }
 
 .card-data {
     border-top: 1px solid var(--line);
@@ -2531,8 +2542,8 @@ dialog#analytics-dialog[open] .analytics-modal {
                 id="search-text"
                 type="search"
                 autocomplete="off"
-                placeholder="اكتب رقم المستند أو اسم الجهة أو نوع المستند أو الحالة أو كلمة من الملاحظات">
-            <small class="search-help">يعمل البحث مع فلاتر النوع والحالة والتاريخ أدناه، ويبحث في جميع سجلات الشركة بقاعدة البيانات لا في الصفحة الحالية فقط. انتظر لحظة قصيرة بعد الكتابة أو اضغط Enter.</small>
+                placeholder="بحث سريع برقم المستند أو اسم الجهة — اضغط Enter للبحث الموسّع">
+            <small class="search-help">البحث السريع في رقم المستند والجهة عبر قاعدة البيانات كلها. اضغط Enter لتوسيع البحث ليشمل النوع والحالة والملاحظات. النتائج تُجلب على صفحات.</small>
         </div>
 
         <div>
@@ -2572,11 +2583,10 @@ dialog#analytics-dialog[open] .analytics-modal {
 
         <div>
             <label>بطاقات الصفحة</label>
-            <select id="page-size">
-                <option value="12">12</option>
-                <option value="24">24</option>
-                <option value="48">48</option>
+            <select id="page-size" aria-label="عدد البطاقات في الصفحة" disabled hidden>
+                <option value="10" selected>10</option>
             </select>
+            <span class="page-size-fixed" id="page-size-label"></span>
         </div>
 
         <div>
@@ -2628,10 +2638,11 @@ dialog#analytics-dialog[open] .analytics-modal {
 
     <span id="document-count"></span>
 </div>
+<p id="list-loading-status" class="loading-status hidden" role="status" aria-live="polite"></p>
 
 <div class="status-summary-wrap">
-    <p class="status-summary-note">ألوان الحالات وإجمالي عدد مستندات كل حالة في قاعدة البيانات لهذه الشركة — اضغط على الحالة لعرض جميع مستنداتها.</p>
-    <div id="document-status-summary" class="status-summary" role="group" aria-label="تصفية المستندات حسب الحالة"></div>
+    <p class="status-summary-note">دليل ألوان الحالات في البطاقات:</p>
+    <div id="document-status-summary" class="status-legend" role="list" aria-label="دليل ألوان حالات المستندات"></div>
 </div>
 
 <section id="cards" class="cards">
@@ -2786,6 +2797,9 @@ const db = supabase.createClient(
 let currentPage = 0;
 let totalDocuments = 0;
 let documentsLoadRequestId = 0;
+let hasNextDocumentPage = false;
+let expandedDatabaseSearch = false;
+let dashboardMetricsInFlight = null;
 let currentDocuments = [];
 let currentOrganizationId = null;
 let currentOrganizationRole = null;
@@ -3488,18 +3502,16 @@ async function logoutUser() {
     location.reload();
 }
 
-/* تجهيز استعلام الفلترة */
+/* تجهيز استعلام الفلترة — كل الترشيح يتم داخل Supabase */
 function buildQuery() {
     let query = db
         .from("business_documents")
-        .select("*", { count: "exact" });
+        .select("*", { count: "estimated" });
     if (activeSort === "oldest") {
         query = query.order("document_date", { ascending: true }).order("created_at", { ascending: true });
     } else if (activeSort === "stale") {
         query = query.order("updated_at", { ascending: true }).order("document_date", { ascending: true });
-    } else if (activeSort === "open") {
-        query = query.order("status", { ascending: true }).order("document_date", { ascending: false });
-    } else if (activeSort === "review") {
+    } else if (activeSort === "open" || activeSort === "review") {
         query = query.order("status", { ascending: true }).order("document_date", { ascending: false });
     } else if (activeSort === "incomplete") {
         query = query.order("document_number", { ascending: true, nullsFirst: true }).order("entity_name", { ascending: true, nullsFirst: true });
@@ -3507,26 +3519,15 @@ function buildQuery() {
         query = query.order("document_date", { ascending: false }).order("created_at", { ascending: false });
     }
 
-    const search =
-        $("search-text").value.trim();
-
-    const type =
-        $("filter-type").value;
-
-    const status =
-        $("filter-status").value;
-
-    const day =
-        $("filter-day").value;
-
-    const month =
-        $("filter-month").value;
-
-    const year =
-        $("filter-year").value;
+    const search = $("search-text").value.trim();
+    const type = $("filter-type").value;
+    const status = $("filter-status").value;
+    const day = $("filter-day").value;
+    const month = $("filter-month").value;
+    const year = $("filter-year").value;
 
     if (search) {
-        const safeSearch = search.replace(/[(),%\"\\]/g, " ").replace(/\s+/g, " ").trim();
+        const safeSearch = search.replace(/[(),%"\\]/g, " ").replace(/\s+/g, " ").trim();
         if (safeSearch) {
             const terms = [safeSearch];
             if (/^[0-9٠-٩۰-۹]+$/.test(safeSearch)) {
@@ -3536,31 +3537,19 @@ function buildQuery() {
                 if (!terms.includes(western)) terms.push(western);
                 if (!terms.includes(arabic)) terms.push(arabic);
             }
-            const searchableColumns = ["document_number", "entity_name", "document_type", "status", "notes"];
+            const searchableColumns = expandedDatabaseSearch
+                ? ["document_number", "entity_name", "document_type", "status", "notes"]
+                : ["document_number", "entity_name"];
             const searchFilters = terms.flatMap(term => searchableColumns.map(column => `${column}.ilike.%${term}%`));
             query = query.or(searchFilters.join(","));
         }
     }
 
-    if (type) {
-        query = query.eq("document_type", type);
-    }
-
-    if (status) {
-        query = query.eq("status", status);
-    }
-
-    if (day) {
-        query = query.eq("document_day", Number(day));
-    }
-
-    if (month) {
-        query = query.eq("document_month", Number(month));
-    }
-
-    if (year) {
-        query = query.eq("document_year", Number(year));
-    }
+    if (type) query = query.eq("document_type", type);
+    if (status) query = query.eq("status", status);
+    if (day) query = query.eq("document_day", Number(day));
+    if (month) query = query.eq("document_month", Number(month));
+    if (year) query = query.eq("document_year", Number(year));
 
     if (activeQuickFilter === "open") query = query.eq("status", "مفتوح");
     if (activeQuickFilter === "review") query = query.eq("status", "قيد المراجعة");
@@ -3586,149 +3575,102 @@ function buildQuery() {
             query = query.gte("updated_at", range.start).lt("updated_at", range.end);
             const statuses = {"today-open":"مفتوح","today-review":"قيد المراجعة","today-valid":"ساري","today-closed":"مغلق","today-cancelled":"ملغي"};
             if (statuses[activeQuickFilter]) query = query.eq("status", statuses[activeQuickFilter]);
-            if (activeQuickFilter === "today-incomplete") query = query.or("document_number.is.null,entity_name.is.null,items.eq.[]");
+            if (activeQuickFilter === "today-incomplete") query = query.or("document_number.is.null,document_number.eq.\"\",entity_name.is.null,entity_name.eq.\"\",items.is.null,items.eq.[]");
         }
     }
-    if (activeQuickFilter === "incomplete") {
-        query = query.or("document_number.is.null,entity_name.is.null,items.eq.[]");
-    }
-
+    if (activeQuickFilter === "incomplete") query = query.or("document_number.is.null,document_number.eq.\"\",entity_name.is.null,entity_name.eq.\"\",items.is.null,items.eq.[]");
     return query;
 }
 
-/* تحميل صفحة واحدة فقط */
+const DOCUMENT_PAGE_SIZE = 24;
+let listLoadingStatusTimer = null;
+function setListLoadingStatus(text, loading = false, hideAfterMs = 0) {
+    const element = $("list-loading-status");
+    if (!element) return;
+    clearTimeout(listLoadingStatusTimer);
+    element.classList.remove("hidden");
+    element.innerHTML = loading
+        ? `<span class="loading-inline"><span class="loading-spinner" aria-hidden="true"></span><span>${escapeHtml(text)}<span class="loading-dots"></span></span></span>`
+        : escapeHtml(text);
+    if (hideAfterMs > 0) listLoadingStatusTimer = setTimeout(() => element.classList.add("hidden"), hideAfterMs);
+}
+function renderDocumentLoadingSkeleton(count = 6) {
+    return Array.from({length:count}, () => `<div class="loading-skeleton-card" aria-hidden="true"><div class="loading-skeleton-line short"></div><div class="loading-skeleton-line medium"></div><div class="loading-skeleton-box"></div><div class="loading-skeleton-line"></div></div>`).join("");
+}
+
+/* تحميل صفحة واحدة فقط مع سجل إضافي لمعرفة هل توجد صفحة تالية.
+   عدد الإجمالي تقريبي من PostgreSQL، ولا ننتظر COUNT دقيقًا لكل صفحة. */
 async function loadDocuments() {
+    if (typeof databaseSearchTimer !== "undefined" && databaseSearchTimer) {
+        clearTimeout(databaseSearchTimer);
+        databaseSearchTimer = null;
+    }
     const requestId = ++documentsLoadRequestId;
-    const pageSize =
-        Number($("page-size").value);
-
-    const start =
-        currentPage * pageSize;
-
-    const end =
-        start + pageSize - 1;
-
-    const result =
-        await buildQuery().range(start, end);
-
+    const pageSize = DOCUMENT_PAGE_SIZE;
+    const start = currentPage * pageSize;
+    const end = start + pageSize; // pageSize + سجل احتياطي لمعرفة وجود الصفحة التالية
+    setListLoadingStatus("يجري البحث في قاعدة البيانات وتحميل النتائج", true);
+    $("cards").innerHTML = renderDocumentLoadingSkeleton(Math.min(6, pageSize));
+    $("previous-button").disabled = true;
+    $("next-button").disabled = true;
+    let result;
+    try {
+        result = await buildQuery().range(start, end);
+    } catch (error) {
+        if (requestId !== documentsLoadRequestId) return;
+        hasNextDocumentPage = false;
+        $("cards").innerHTML = `<div class="empty">تعذر تحميل النتائج: ${escapeHtml(error.message || "تحقق من الاتصال وحاول مرة أخرى")}</div>`;
+        setListLoadingStatus("تعذر تحميل النتائج. أعد المحاولة بعد التحقق من الاتصال.", false);
+        return;
+    }
     if (requestId !== documentsLoadRequestId) return;
     if (result.error) {
-        $("cards").innerHTML =
-            `<div class="empty">
-                ${escapeHtml(result.error.message)}
-             </div>`;
+        hasNextDocumentPage = false;
+        $("cards").innerHTML = `<div class="empty">${escapeHtml(result.error.message)}</div>`;
+        $("next-button").disabled = true;
+        $("previous-button").disabled = currentPage === 0;
+        setListLoadingStatus("تعذر تحميل النتائج. أعد المحاولة بعد التحقق من الاتصال.", false);
         return;
     }
-
-    currentDocuments =
-        result.data || [];
-
-    totalDocuments =
-        result.count || 0;
-
+    const received = result.data || [];
+    hasNextDocumentPage = received.length > pageSize;
+    currentDocuments = received.slice(0, pageSize);
+    totalDocuments = Number.isFinite(result.count) ? result.count : null;
     renderCards();
-    refreshDocumentStatusCounts();
 
-    const totalPages =
-        Math.ceil(totalDocuments / pageSize);
-
-    $("document-count").textContent =
-        `${totalDocuments} مستند إجمالًا`;
-
-    $("page-info").textContent =
-        totalPages
-            ? `صفحة ${currentPage + 1} من ${totalPages}`
-            : "لا توجد نتائج";
-
-    $("previous-button").disabled =
-        currentPage === 0;
-
-    $("next-button").disabled =
-        (currentPage + 1) * pageSize >= totalDocuments;
+    const approxText = totalDocuments === null
+        ? `${currentDocuments.length.toLocaleString("ar-EG")} مستند في الصفحة`
+        : `نحو ${totalDocuments.toLocaleString("ar-EG")} مستند في النتائج`;
+    $("document-count").textContent = approxText;
+    $("page-info").textContent = `صفحة ${currentPage + 1} — إجمالي تقريبي`;
+    $("previous-button").disabled = currentPage === 0;
+    $("next-button").disabled = !hasNextDocumentPage;
+    setListLoadingStatus(`تم تحديث الصفحة ${currentPage + 1} وعرض ${currentDocuments.length} مستند`, false, 1400);
 }
 
-/* تحميل قيم الفلاتر */
+/* إنشاء الفلاتر محليًا من خيارات نموذج الإدخال والسنوات المنطقية؛ لا استعلام قاعدة بيانات هنا. */
 async function loadFilters() {
-    const result = await db
-        .from("business_documents")
-        .select("document_type,status,document_date")
-        .limit(1000);
+    const selectedType = $("filter-type").value;
+    const selectedStatus = $("filter-status").value;
+    const selectedYear = $("filter-year").value;
+    const typeSource = $("document-type");
+    const statusSource = $("document-status");
+    const types = typeSource ? [...typeSource.options].map(option => option.value || option.textContent.trim()).filter(Boolean) : [];
+    const statuses = statusSource ? [...statusSource.options].map(option => option.value || option.textContent.trim()).filter(Boolean) : [];
+    const currentYear = new Date().getFullYear();
+    const years = Array.from({length: currentYear - 1900 + 2}, (_, index) => String(currentYear + 1 - index));
 
-    if (result.error) {
-        return;
-    }
-
-    const types = [
-        ...new Set(
-            result.data
-                .map(row => row.document_type)
-                .filter(Boolean)
-        )
-    ].sort();
-
-    const statuses = [
-        ...new Set(
-            result.data
-                .map(row => row.status)
-                .filter(Boolean)
-        )
-    ].sort();
-
-    const years = [
-        ...new Set(
-            result.data
-                .map(row => row.document_date?.slice(0, 4))
-                .filter(Boolean)
-        )
-    ].sort().reverse();
-
-    $("filter-type").innerHTML =
-        `<option value="">كل الأنواع</option>` +
-        types.map(type =>
-            `<option value="${escapeHtml(type)}">
-                ${escapeHtml(type)}
-             </option>`
-        ).join("");
-
-    $("filter-status").innerHTML =
-        `<option value="">كل الحالات</option>` +
-        statuses.map(status =>
-            `<option value="${escapeHtml(status)}">
-                ${escapeHtml(status)}
-             </option>`
-        ).join("");
-
-    $("filter-year").innerHTML =
-        `<option value="">كل السنوات</option>` +
-        years.map(year =>
-            `<option value="${year}">${year}</option>`
-        ).join("");
-
-    $("filter-month").innerHTML =
-        `<option value="">كل الشهور</option>` +
-        Array.from({ length: 12 }, (_, index) => {
-            const month =
-                String(index + 1).padStart(2, "0");
-
-            return `<option value="${month}">
-                        ${month}
-                    </option>`;
-        }).join("");
-
-    $("filter-day").innerHTML =
-        `<option value="">كل الأيام</option>` +
-        Array.from({ length: 31 }, (_, index) => {
-            const day =
-                String(index + 1).padStart(2, "0");
-
-            return `<option value="${day}">
-                        ${day}
-                    </option>`;
-        }).join("");
-
-    $("connection").textContent =
-        "متصل بالمستندات";
+    $("filter-type").innerHTML = `<option value="">كل الأنواع</option>` + [...new Set(types)].map(type => `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`).join("");
+    $("filter-status").innerHTML = `<option value="">كل الحالات</option>` + [...new Set(statuses)].map(status => `<option value="${escapeHtml(status)}">${escapeHtml(status)}</option>`).join("");
+    $("filter-year").innerHTML = `<option value="">كل السنوات</option>` + years.map(year => `<option value="${year}">${year}</option>`).join("");
+    $("filter-month").innerHTML = `<option value="">كل الشهور</option>` + Array.from({length:12}, (_,index) => { const month=String(index+1).padStart(2,"0"); return `<option value="${month}">${month}</option>`; }).join("");
+    $("filter-day").innerHTML = `<option value="">كل الأيام</option>` + Array.from({length:31}, (_,index) => { const day=String(index+1).padStart(2,"0"); return `<option value="${day}">${day}</option>`; }).join("");
+    if (types.includes(selectedType)) $("filter-type").value = selectedType;
+    if (statuses.includes(selectedStatus)) $("filter-status").value = selectedStatus;
+    if (years.includes(selectedYear)) $("filter-year").value = selectedYear;
+    $("connection").textContent = "متصل بالمستندات";
 }
+
 async function deleteDocument(documentId) {
   const normalizedRole =
     String(
@@ -3805,6 +3747,7 @@ if (
 
 
 alert("تم حذف المستند بنجاح");
+    invalidateDashboardMetrics();
 
     await loadFilters();
 
@@ -3817,7 +3760,6 @@ alert("تم حذف المستند بنجاح");
 
     await loadDocuments();
     await refreshFollowupSummary(true);
-    await loadTodayOperations();
 }
 
 /* الميزات التشغيلية الجديدة — تعمل من الواجهة ولا تغيّر SQL */
@@ -3847,92 +3789,56 @@ function documentMissingFields(document) {
     if (!Array.isArray(document.items) || document.items.length === 0) missing.push("بنود المستند");
     return missing;
 }
+function clearDocumentFiltersForQuickAction() {
+    if (typeof databaseSearchTimer !== "undefined" && databaseSearchTimer) {
+        clearTimeout(databaseSearchTimer);
+        databaseSearchTimer = null;
+    }
+    $("search-text").value = "";
+    $("filter-type").value = "";
+    $("filter-status").value = "";
+    $("filter-day").value = "";
+    $("filter-month").value = "";
+    $("filter-year").value = "";
+    expandedDatabaseSearch = false;
+}
+function applyTodayOperationFilter(filter) {
+    clearDocumentFiltersForQuickAction();
+    activeQuickFilter = filter;
+    document.querySelectorAll("[data-quick-filter]").forEach(button => button.classList.remove("active"));
+    document.querySelectorAll("[data-today-operation-filter]").forEach(button => {
+        button.classList.toggle("active", button.dataset.todayOperationFilter === filter);
+    });
+    currentPage = 0;
+    const labels = {
+        "today-new": "المستندات التي أُضيفت اليوم",
+        "today-updated": "المستندات التي عُدّلت اليوم",
+        "today-incomplete": "المستندات التي عُدّلت اليوم وتحتاج استكمالًا",
+        "today-open": "المستندات التي عُدّلت اليوم وحالتها مفتوح",
+        "today-review": "المستندات التي عُدّلت اليوم وحالتها قيد المراجعة",
+        "today-valid": "المستندات التي عُدّلت اليوم وحالتها ساري",
+        "today-closed": "المستندات التي عُدّلت اليوم وحالتها مغلق",
+        "today-cancelled": "المستندات التي عُدّلت اليوم وحالتها ملغي"
+    };
+    $("filter-message").textContent = `تم تصفير فلاتر البحث السابقة. ${labels[filter] || "تم تطبيق فلتر عمليات اليوم"}.`;
+    loadDocuments();
+}
 function applyQuickFilter(filter) {
     activeQuickFilter = filter || "all";
     document.querySelectorAll("[data-quick-filter]").forEach(button => button.classList.toggle("active", button.dataset.quickFilter === activeQuickFilter));
+    document.querySelectorAll("[data-today-operation-filter]").forEach(button => button.classList.remove("active"));
     currentPage = 0;
     if (filter === "all") {
-        $("search-text").value = ""; $("filter-type").value = ""; $("filter-status").value = "";
-        $("filter-day").value = ""; $("filter-month").value = ""; $("filter-year").value = "";
+        clearDocumentFiltersForQuickAction();
     } else if (filter === "open") $("filter-status").value = "مفتوح";
     else if (filter === "review") $("filter-status").value = "قيد المراجعة";
     $("filter-message").textContent = filter === "all" ? "تم عرض كل المستندات" : "تم تطبيق الفلتر الجاهز";
     loadDocuments();
 }
-async function countOrganizationDocuments(configure = null) {
-    let query = db.from("business_documents")
-        .select("id", { count: "exact", head: true })
-        .eq("organization_id", currentOrganizationId);
-    if (configure) query = configure(query);
-    const result = await query;
-    if (result.error) throw result.error;
-    return Number(result.count || 0);
-}
 function dateDaysAgo(days) {
     const date = new Date();
     date.setDate(date.getDate() - days);
     return date;
-}
-async function countIncompleteDocuments() {
-    try {
-        return await countOrganizationDocuments(q => q.or("document_number.is.null,entity_name.is.null,items.eq.[]"));
-    } catch (error) {
-        console.warn("تعذر عد JSONB الفارغ، سيتم استخدام الحقول الأساسية فقط", error);
-        return await countOrganizationDocuments(q => q.or("document_number.is.null,entity_name.is.null"));
-    }
-}
-function renderFollowupNumbers(counts) {
-    Object.entries(counts).forEach(([key, value]) => {
-        const element = $("followup-" + key);
-        if (element) element.textContent = Number(value || 0).toLocaleString("ar-EG");
-    });
-    const message = $("followup-message");
-    const signals = [];
-    if (counts.open) signals.push(`يوجد ${counts.open.toLocaleString("ar-EG")} مستند مفتوح`);
-    if (counts.review) signals.push(`${counts.review.toLocaleString("ar-EG")} مستند قيد المراجعة`);
-    if (counts.incomplete) signals.push(`${counts.incomplete.toLocaleString("ar-EG")} مستند يحتاج استكمالًا`);
-    if (counts.stale) signals.push(`${counts.stale.toLocaleString("ar-EG")} مستند لم يُحدّث منذ 30 يومًا`);
-    if (counts.priority) signals.push(`${counts.priority.toLocaleString("ar-EG")} مستند ضمن الأولوية اليوم`);
-    if (message) message.textContent = signals.length ? signals.join(" — ") + "." : "لا توجد تنبيهات متابعة أساسية حاليًا.";
-}
-async function refreshFollowupSummary(force = false) {
-    if (!currentOrganizationId) return;
-    const now = Date.now();
-    if (!force && followupSummaryCache && now - followupSummaryCache.time < 60000) {
-        renderFollowupNumbers(followupSummaryCache.counts);
-        return;
-    }
-    const requestId = ++followupSummaryRequest;
-    const message = $("followup-message");
-    const updated = $("followup-updated");
-    if (message) message.textContent = "جاري طلب أرقام الملخص فقط من قاعدة البيانات...";
-    try {
-        const recent7Date = dateDaysAgo(7).toISOString().slice(0, 10);
-        const recent30Date = dateDaysAgo(30).toISOString().slice(0, 10);
-        const staleDate = dateDaysAgo(30).toISOString();
-        const results = await Promise.all([
-            countOrganizationDocuments(),
-            countOrganizationDocuments(q => q.eq("status", "مفتوح")),
-            countOrganizationDocuments(q => q.eq("status", "قيد المراجعة")),
-            countIncompleteDocuments(),
-            countOrganizationDocuments(q => q.lte("updated_at", staleDate)),
-            countOrganizationDocuments(q => q.gte("document_date", recent7Date)),
-            countOrganizationDocuments(q => q.gte("document_date", recent30Date)),
-            countOrganizationDocuments(q => {
-                const priorityDate = dateDaysAgo(30).toISOString();
-                return q.or(`status.eq.قيد المراجعة,updated_at.lte.${priorityDate},document_number.is.null,entity_name.is.null`);
-            })
-        ]);
-        if (requestId !== followupSummaryRequest) return;
-        const counts = { all:results[0], open:results[1], review:results[2], incomplete:results[3], stale:results[4], recent7:results[5], recent:results[6], priority:results[7] };
-        followupSummaryCache = { time: Date.now(), counts };
-        renderFollowupNumbers(counts);
-        if (updated) updated.textContent = `آخر تحديث: ${new Date().toLocaleTimeString("ar-EG", {hour:"2-digit", minute:"2-digit"})}`;
-    } catch (error) {
-        console.error("Follow-up numbers error", error);
-        if (message) message.textContent = "تعذر تحديث الأرقام الآن. لم يتم تحميل المستندات؛ حاول التحديث مرة أخرى.";
-        if (updated) updated.textContent = "لم يكتمل التحديث";
-    }
 }
 function localTodayRange() {
     const start = new Date();
@@ -3941,151 +3847,122 @@ function localTodayRange() {
     end.setDate(end.getDate() + 1);
     return { start: start.toISOString(), end: end.toISOString(), date: start.toISOString().slice(0, 10) };
 }
+
+const DOCUMENT_STATUS_OPTIONS = ["مفتوح", "قيد المراجعة", "ساري", "مغلق", "ملغي"];
+let dashboardMetricsRequestId = 0;
+function invalidateDashboardMetrics() {
+    followupSummaryCache = null;
+    dashboardMetricsRequestId++;
+    dashboardMetricsInFlight = null;
+}
+function renderStatusIndicators() {
+    const container = $("document-status-summary");
+    if (!container) return;
+    container.innerHTML = DOCUMENT_STATUS_OPTIONS.map(status =>
+        `<span class="status-legend-item" data-status="${escapeHtml(status)}" role="listitem"><span class="status-legend-swatch" aria-hidden="true"></span><span>${escapeHtml(status)}</span></span>`
+    ).join("");
+}
+
+function renderFollowupNumbers(counts) {
+    Object.entries(counts || {}).forEach(([key, value]) => {
+        const element = $("followup-" + key);
+        if (element) element.textContent = Number(value || 0).toLocaleString("ar-EG");
+    });
+    const message = $("followup-message");
+    const signals = [];
+    if (counts?.open) signals.push(`يوجد ${Number(counts.open).toLocaleString("ar-EG")} مستند مفتوح`);
+    if (counts?.review) signals.push(`${Number(counts.review).toLocaleString("ar-EG")} مستند قيد المراجعة`);
+    if (counts?.incomplete) signals.push(`${Number(counts.incomplete).toLocaleString("ar-EG")} مستند يحتاج استكمالًا`);
+    if (counts?.stale) signals.push(`${Number(counts.stale).toLocaleString("ar-EG")} مستند لم يُحدّث منذ 30 يومًا`);
+    if (counts?.priority) signals.push(`${Number(counts.priority).toLocaleString("ar-EG")} مستند ضمن الأولوية اليوم`);
+    if (message) message.textContent = signals.length ? signals.join(" — ") + "." : "تم تحديث ملخص المتابعة من قاعدة البيانات.";
+}
 function todayOperationCard(label, value, filter, className = "") {
-    return `<button type="button" class="operation-card ${className}" onclick="applyQuickFilter('${filter}')"><span>${label}</span><strong>${Number(value || 0).toLocaleString("ar-EG")}</strong></button>`;
+    return `<button type="button" class="operation-card ${className}" data-today-operation-filter="${filter}" title="اضغط لعرض السجلات المطابقة بعد تصفير فلاتر البحث السابقة" onclick="applyTodayOperationFilter('${filter}')"><span>${label}</span><strong>${Number(value || 0).toLocaleString("ar-EG")}</strong></button>`;
 }
 function renderTodayOperations(counts) {
     const grid = $("today-operations-grid");
     if (!grid) return;
     grid.innerHTML = [
-        todayOperationCard("مستندات أُضيفت اليوم", counts.newToday, "today-new", "new-operation"),
-        todayOperationCard("سجلات عُدّلت اليوم", counts.updatedToday, "today-updated", "edit-operation"),
-        todayOperationCard("تحتاج استكمالًا اليوم", counts.incompleteToday, "today-incomplete", "status-operation"),
-        todayOperationCard("اليوم — مفتوح", counts.openToday, "today-open", "status-operation"),
-        todayOperationCard("اليوم — قيد المراجعة", counts.reviewToday, "today-review", "status-operation"),
-        todayOperationCard("اليوم — ساري", counts.validToday, "today-valid", "status-operation"),
-        todayOperationCard("اليوم — مغلق", counts.closedToday, "today-closed", "status-operation"),
-        todayOperationCard("اليوم — ملغي", counts.cancelledToday, "today-cancelled", "status-operation")
+        todayOperationCard("أُضيفت اليوم", counts.newToday, "today-new", "new-operation"),
+        todayOperationCard("عُدّلت اليوم", counts.updatedToday, "today-updated", "edit-operation"),
+        todayOperationCard("عُدّلت اليوم وتحتاج استكمالًا*", counts.incompleteToday, "today-incomplete", "status-operation"),
+        todayOperationCard("عُدّل اليوم — مفتوح", counts.openToday, "today-open", "status-operation"),
+        todayOperationCard("عُدّل اليوم — قيد المراجعة", counts.reviewToday, "today-review", "status-operation"),
+        todayOperationCard("عُدّل اليوم — ساري", counts.validToday, "today-valid", "status-operation"),
+        todayOperationCard("عُدّل اليوم — مغلق", counts.closedToday, "today-closed", "status-operation"),
+        todayOperationCard("عُدّل اليوم — ملغي", counts.cancelledToday, "today-cancelled", "status-operation")
     ].join("");
     const message = $("today-operations-message");
-    if (message) message.textContent = `تم تصنيف عمليات اليوم إلى ${Object.keys(counts).length} مؤشرات مستقلة. اضغط أي مؤشر لعرض صفحته فقط.`;
+    if (message) message.textContent = "الحالات تعني مستندات عُدّلت اليوم وحالتها الحالية كما هو موضح. اضغط أي بطاقة لعرض سجلاتها بعد مسح الفلاتر السابقة. *الاستكمال: رقم المستند أو الجهة أو البنود مفقود/فارغ.";
 }
-async function loadTodayOperations(force = false) {
-    if (!currentOrganizationId) return;
-    const updated = $("today-operations-updated");
-    const message = $("today-operations-message");
-    if (message) message.textContent = "جاري طلب أرقام عمليات اليوم فقط...";
-    const range = localTodayRange();
+
+async function fetchDashboardMetrics(force = false) {
+    if (!currentOrganizationId) return null;
+    const now = Date.now();
+    if (!force && followupSummaryCache && now - followupSummaryCache.time < 60000) return followupSummaryCache.metrics;
+    if (dashboardMetricsInFlight) return dashboardMetricsInFlight;
+    const today = localTodayRange();
+    const requestId = ++dashboardMetricsRequestId;
+    const metricsLoading = `<span class="loading-inline"><span class="loading-spinner" aria-hidden="true"></span><span>يجري تحديث الأرقام من قاعدة البيانات<span class="loading-dots"></span></span></span>`;
+    if ($("followup-message")) $("followup-message").innerHTML = metricsLoading;
+    if ($("today-operations-message")) $("today-operations-message").innerHTML = metricsLoading;
+    const args = {
+        p_today_start: today.start,
+        p_today_end: today.end,
+        p_stale_before: dateDaysAgo(30).toISOString(),
+        p_recent7: dateDaysAgo(7).toISOString().slice(0, 10),
+        p_recent30: dateDaysAgo(30).toISOString().slice(0, 10)
+    };
+    const pendingRequest = (async () => {
+        const {data, error} = await db.rpc("get_my_business_document_metrics", args);
+        if (error) throw error;
+        const metrics = data || {};
+        if (requestId !== dashboardMetricsRequestId) return metrics;
+        followupSummaryCache = {time: Date.now(), metrics};
+        renderFollowupNumbers(metrics.followup || {});
+        renderTodayOperations(metrics.today || {});
+        const timeText = `آخر تحديث: ${new Date().toLocaleTimeString("ar-EG", {hour:"2-digit", minute:"2-digit"})}`;
+        if ($("followup-updated")) $("followup-updated").textContent = timeText;
+        if ($("today-operations-updated")) $("today-operations-updated").textContent = timeText;
+        return metrics;
+    })();
+    dashboardMetricsInFlight = pendingRequest;
     try {
-        const todayCreated = q => q.gte("created_at", range.start).lt("created_at", range.end);
-        const todayUpdated = q => q.gte("updated_at", range.start).lt("updated_at", range.end);
-        const statusToday = status => q => todayUpdated(q).eq("status", status);
-        const incompleteToday = q => todayUpdated(q).or("document_number.is.null,entity_name.is.null,items.eq.[]");
-        let results;
-        try {
-            results = await Promise.all([
-                countOrganizationDocuments(todayCreated),
-                countOrganizationDocuments(todayUpdated),
-                countOrganizationDocuments(incompleteToday),
-                countOrganizationDocuments(statusToday("مفتوح")),
-                countOrganizationDocuments(statusToday("قيد المراجعة")),
-                countOrganizationDocuments(statusToday("ساري")),
-                countOrganizationDocuments(statusToday("مغلق")),
-                countOrganizationDocuments(statusToday("ملغي"))
-            ]);
-        } catch (error) {
-            console.warn("تعذر عد البنود الفارغة ضمن عمليات اليوم، سيتم استخدام الحقول الأساسية", error);
-            results = await Promise.all([
-                countOrganizationDocuments(todayCreated),
-                countOrganizationDocuments(todayUpdated),
-                countOrganizationDocuments(q => todayUpdated(q).or("document_number.is.null,entity_name.is.null")),
-                countOrganizationDocuments(statusToday("مفتوح")),
-                countOrganizationDocuments(statusToday("قيد المراجعة")),
-                countOrganizationDocuments(statusToday("ساري")),
-                countOrganizationDocuments(statusToday("مغلق")),
-                countOrganizationDocuments(statusToday("ملغي"))
-            ]);
-        }
-        const counts = {newToday:results[0], updatedToday:results[1], incompleteToday:results[2], openToday:results[3], reviewToday:results[4], validToday:results[5], closedToday:results[6], cancelledToday:results[7]};
-        renderTodayOperations(counts);
-        if (updated) updated.textContent = `آخر تحديث: ${new Date().toLocaleTimeString("ar-EG", {hour:"2-digit", minute:"2-digit"})}`;
-    } catch (error) {
-        console.error("Today operations error", error);
-        if (message) message.textContent = "تعذر تحديث عمليات اليوم. لم يتم تحميل قائمة المستندات كاملة.";
-        if (updated) updated.textContent = "تعذر التحديث";
+        return await pendingRequest;
+    } finally {
+        if (dashboardMetricsInFlight === pendingRequest) dashboardMetricsInFlight = null;
     }
 }
+async function refreshFollowupSummary(force = false) {
+    const message = $("followup-message");
+    if (message) message.innerHTML = `<span class="loading-inline"><span class="loading-spinner" aria-hidden="true"></span><span>يجري تحديث ملخص المتابعة<span class="loading-dots"></span></span></span>`;
+    try { await fetchDashboardMetrics(force); }
+    catch (error) {
+        console.error("Dashboard metrics error", error);
+        if (message) message.textContent = "تعذر تحديث الأرقام الآن. لم يتم تحميل المستندات؛ حاول التحديث مرة أخرى.";
+    }
+}
+async function loadTodayOperations(force = false) {
+    const message = $("today-operations-message");
+    if (message) message.innerHTML = `<span class="loading-inline"><span class="loading-spinner" aria-hidden="true"></span><span>يجري تحديث مؤشرات اليوم<span class="loading-dots"></span></span></span>`;
+    try { await fetchDashboardMetrics(force); }
+    catch (error) {
+        console.error("Today operations error", error);
+        if (message) message.textContent = "تعذر تحديث عمليات اليوم. لم يتم تحميل قائمة المستندات كاملة.";
+    }
+}
+
 async function updateDocumentStatus(documentId, newStatus) {
     const record = currentDocuments.find(row => String(row.id) === String(documentId));
     if (!record || !newStatus) return;
-    const result = await db.from("business_documents").update({ status: newStatus }).eq("id", documentId).eq("organization_id", currentOrganizationId);
+    const result = await db.from("business_documents").update({status:newStatus}).eq("id", documentId).eq("organization_id", currentOrganizationId);
     if (result.error) { alert("فشل تغيير الحالة: " + result.error.message); renderCards(); return; }
-    followupSummaryCache = null;
-    lastDocumentStatusCountsAt = 0;
+    invalidateDashboardMetrics();
     await loadDocuments();
-    refreshFollowupSummary(true);
-    loadTodayOperations(true);
+    await refreshFollowupSummary(true);
 }
 
-/* مؤشرات الحالة: الأعداد تُجلب مباشرة من قاعدة البيانات، كاملة لكل شركة */
-const DOCUMENT_STATUS_OPTIONS = ["مفتوح", "قيد المراجعة", "ساري", "مغلق", "ملغي"];
-const documentStatusCounts = Object.fromEntries(DOCUMENT_STATUS_OPTIONS.map(status => [status, null]));
-let documentStatusCountsRequest = 0;
-let lastDocumentStatusCountsAt = 0;
-function renderStatusIndicators() {
-    const container = $("document-status-summary");
-    if (!container) return;
-    const selectedStatus = $("filter-status")?.value || "";
-    container.innerHTML = DOCUMENT_STATUS_OPTIONS.map(status => {
-        const count = documentStatusCounts[status];
-        const label = count === null ? "…" : Number(count).toLocaleString("ar-EG");
-        return `
-        <button type="button" class="status-chip ${selectedStatus === status ? "active" : ""}"
-            data-status="${escapeHtml(status)}" aria-pressed="${selectedStatus === status ? "true" : "false"}"
-            title="تصفية كامل مستندات الشركة حسب حالة ${escapeHtml(status)}">
-            <span class="status-chip-dot" aria-hidden="true"></span>
-            <span>${escapeHtml(status)}</span>
-            <span class="status-chip-count">${label}</span>
-        </button>`;
-    }).join("");
-    container.querySelectorAll(".status-chip").forEach(button => {
-        button.addEventListener("click", () => applyStatusChipFilter(button.dataset.status));
-    });
-}
-async function refreshDocumentStatusCounts(force = false) {
-    if (!currentOrganizationId) return;
-    if (!force && Date.now() - lastDocumentStatusCountsAt < 60000) return;
-    const requestId = ++documentStatusCountsRequest;
-    const results = await Promise.all(DOCUMENT_STATUS_OPTIONS.map(status =>
-        db.from("business_documents")
-            .select("id", { count: "exact", head: true })
-            .eq("organization_id", currentOrganizationId)
-            .eq("status", status)
-    ));
-    if (requestId !== documentStatusCountsRequest) return;
-    const failed = results.some(result => result.error);
-    if (failed) {
-        console.warn("تعذر تحديث مؤشرات الحالات من قاعدة البيانات.", results.filter(result => result.error).map(result => result.error));
-        DOCUMENT_STATUS_OPTIONS.forEach(status => { documentStatusCounts[status] = null; });
-        lastDocumentStatusCountsAt = Date.now();
-    } else {
-        DOCUMENT_STATUS_OPTIONS.forEach((status, index) => {
-            documentStatusCounts[status] = Number(results[index].count || 0);
-        });
-        lastDocumentStatusCountsAt = Date.now();
-    }
-    renderStatusIndicators();
-}
-function applyStatusChipFilter(status) {
-    clearTimeout(quickSearchTimer);
-    const field = $("filter-status");
-    if (!field) return;
-    const clearSelection = field.value === status;
-    field.value = clearSelection ? "" : status;
-    /* المؤشر يطلب كل مستندات هذه الحالة في الشركة، لا نتائج البحث أو الصفحة الحالية فقط. */
-    $("search-text").value = "";
-    $("filter-type").value = "";
-    $("filter-day").value = "";
-    $("filter-month").value = "";
-    $("filter-year").value = "";
-    activeQuickFilter = "";
-    document.querySelectorAll("[data-quick-filter]").forEach(button => button.classList.remove("active"));
-    currentPage = 0;
-    $("filter-message").textContent = field.value
-        ? `يعرض الآن جميع مستندات الشركة ذات الحالة: ${field.value}`
-        : "تم إلغاء تصفية الحالة وعرض المستندات وفق حجم الصفحة المحدد";
-    loadDocuments();
-}
 /* عرض البطاقات */
 function renderCards() {
     renderStatusIndicators();
@@ -4466,167 +4343,98 @@ function closeAnalytics() {
     if (dialog && dialog.open) dialog.close();
 }
 
-async function fetchAllOrganizationDocumentsForAnalytics() {
-    const all = [];
-    const pageSize = 500;
-    let from = 0;
-    const content = $("analytics-content");
-    while (true) {
-        if (content) content.innerHTML = `<div class="empty">جاري تحميل البيانات — تم تحليل ${all.length.toLocaleString("ar-EG")} سجل حتى الآن...</div>`;
-        const result = await db.from("business_documents")
-            .select("id,document_type,document_number,entity_name,status,document_date,created_at,source_url,notes,items")
-            .eq("organization_id", currentOrganizationId)
-            .order("document_date", { ascending: true })
-            .range(from, from + pageSize - 1);
-        if (result.error) throw result.error;
-        const batch = result.data || [];
-        all.push(...batch);
-        if (batch.length < pageSize) break;
-        from += pageSize;
-    }
-    return all;
+function analyticsBarRows(entries, formatter = value => Number(value).toLocaleString("ar-EG")) {
+    if (!entries || !entries.length) return `<div class="analytics-empty">لا توجد بيانات كافية للعرض.</div>`;
+    const max = Math.max(...entries.map(entry => Number(entry.value) || 0), 1);
+    return entries.map(entry => `<div class="analytics-row"><span class="analytics-row-label" title="${escapeHtml(entry.label)}">${escapeHtml(entry.label)}</span><div class="analytics-bar"><span style="width:${Math.max(3, Math.round(Number(entry.value) / max * 100))}%"></span></div><span class="analytics-row-value">${formatter(Number(entry.value) || 0)}</span></div>`).join("");
 }
-
-function countEntries(documents, getter) {
-    const counts = new Map();
-    documents.forEach(doc => {
-        const label = getter(doc) || "غير محدد";
-        counts.set(label, (counts.get(label) || 0) + 1);
-    });
-    return [...counts.entries()]
-        .map(([label, value]) => ({label, value}))
-        .sort((a, b) => b.value - a.value || a.label.localeCompare(b.label, "ar"));
-}
-
-function analyticsBarRows(entries, formatter = value => value.toLocaleString("ar-EG")) {
-    if (!entries.length) return `<div class="analytics-empty">لا توجد بيانات كافية للعرض.</div>`;
-    const max = Math.max(...entries.map(entry => entry.value), 1);
-    return entries.map(entry => `<div class="analytics-row">
-        <span class="analytics-row-label" title="${escapeHtml(entry.label)}">${escapeHtml(entry.label)}</span>
-        <div class="analytics-bar"><span style="width:${Math.max(3, Math.round(entry.value / max * 100))}%"></span></div>
-        <span class="analytics-row-value">${formatter(entry.value)}</span>
-    </div>`).join("");
-}
-
-let analyticsDocumentsCache = [];
-
-function analyticsFilterControls(documents) {
-    const types = [...new Set(documents.map(doc => doc.document_type || "غير محدد"))].sort((a,b) => a.localeCompare(b, "ar"));
-    const statuses = [...new Set(documents.map(doc => doc.status || "غير محدد"))].sort((a,b) => a.localeCompare(b, "ar"));
+function analyticsFilterControls(typeEntries, statusEntries, filters) {
+    const types = (typeEntries || []).map(entry => entry.label);
+    const statuses = (statusEntries || []).map(entry => entry.label);
+    const typeOptions = [...new Set([...types, ...(filters.type ? [filters.type] : [])])].sort((a,b)=>a.localeCompare(b,"ar"));
+    const statusOptions = [...new Set([...statuses, ...(filters.status ? [filters.status] : [])])].sort((a,b)=>a.localeCompare(b,"ar"));
     return `<div class="analytics-filter-bar">
-        <div><label for="analytics-from">من تاريخ</label><input id="analytics-from" type="date"></div>
-        <div><label for="analytics-to">إلى تاريخ</label><input id="analytics-to" type="date"></div>
-        <div><label for="analytics-type">نوع المستند</label><select id="analytics-type"><option value="">كل الأنواع</option>${types.map(type => `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`).join("")}</select></div>
-        <div><label for="analytics-status">الحالة</label><select id="analytics-status"><option value="">كل الحالات</option>${statuses.map(status => `<option value="${escapeHtml(status)}">${escapeHtml(status)}</option>`).join("")}</select></div>
+        <div><label for="analytics-from">من تاريخ</label><input id="analytics-from" type="date" value="${escapeHtml(filters.from)}"></div>
+        <div><label for="analytics-to">إلى تاريخ</label><input id="analytics-to" type="date" value="${escapeHtml(filters.to)}"></div>
+        <div><label for="analytics-type">نوع المستند</label><select id="analytics-type"><option value="">كل الأنواع</option>${typeOptions.map(type=>`<option value="${escapeHtml(type)}" ${filters.type===type?"selected":""}>${escapeHtml(type)}</option>`).join("")}</select></div>
+        <div><label for="analytics-status">الحالة</label><select id="analytics-status"><option value="">كل الحالات</option>${statusOptions.map(status=>`<option value="${escapeHtml(status)}" ${filters.status===status?"selected":""}>${escapeHtml(status)}</option>`).join("")}</select></div>
         <div class="analytics-filter-actions"><button class="primary-button" type="button" onclick="applyAnalyticsFilters()">تطبيق</button><button class="secondary-button" type="button" onclick="resetAnalyticsFilters()">مسح</button></div>
     </div>`;
 }
-
-function renderAnalyticsDashboard() {
+function currentAnalyticsFilters() {
+    return {from:$("analytics-from")?.value || "", to:$("analytics-to")?.value || "", type:$("analytics-type")?.value || "", status:$("analytics-status")?.value || ""};
+}
+async function requestAnalyticsSummary(filters) {
+    const {data,error} = await db.rpc("get_my_business_document_analytics", {
+        p_from: filters.from || null,
+        p_to: filters.to || null,
+        p_document_type: filters.type || null,
+        p_status: filters.status || null
+    });
+    if (error) throw error;
+    return data || {};
+}
+function renderAnalyticsDashboard(summary, filters) {
     const content = $("analytics-content");
-    const from = $("analytics-from")?.value || "";
-    const to = $("analytics-to")?.value || "";
-    const type = $("analytics-type")?.value || "";
-    const status = $("analytics-status")?.value || "";
-    const documents = analyticsDocumentsCache.filter(doc => {
-        const date = String(doc.document_date || doc.created_at || "").slice(0, 10);
-        return (!from || date >= from) && (!to || date <= to) && (!type || (doc.document_type || "غير محدد") === type) && (!status || (doc.status || "غير محدد") === status);
-    });
-
-    const types = countEntries(documents, doc => doc.document_type);
-    const statuses = countEntries(documents, doc => doc.status);
-    const entities = countEntries(documents, doc => doc.entity_name).slice(0, 10);
-    const months = new Map();
-    documents.forEach(doc => {
-        const month = String(doc.document_date || doc.created_at || "").slice(0, 7);
-        if (month) months.set(month, (months.get(month) || 0) + 1);
-    });
-    const monthlyEntries = [...months.entries()].sort((a,b) => a[0].localeCompare(b[0])).map(([label, value]) => ({label: label.replace("-", "/"), value}));
-    const recentCutoff = new Date();
-    recentCutoff.setDate(recentCutoff.getDate() - 30);
-    const recentCount = documents.filter(doc => {
-        const date = new Date(doc.document_date || doc.created_at || "");
-        return !Number.isNaN(date.getTime()) && date >= recentCutoff;
-    }).length;
-    const quality = {
-        noNumber: documents.filter(doc => !String(doc.document_number || "").trim()).length,
-        noEntity: documents.filter(doc => !String(doc.entity_name || "").trim()).length,
-        noDate: documents.filter(doc => !String(doc.document_date || doc.created_at || "").trim()).length,
-        noItems: documents.filter(doc => !Array.isArray(doc.items) || doc.items.length === 0).length,
-        noSource: documents.filter(doc => !String(doc.source_url || "").trim()).length,
-        noNotes: documents.filter(doc => !String(doc.notes || "").trim()).length
-    };
-    const numberMap = new Map();
-    documents.forEach(doc => {
-        const number = String(doc.document_number || "").trim();
-        if (number) numberMap.set(number, (numberMap.get(number) || 0) + 1);
-    });
-    const duplicateGroups = [...numberMap.values()].filter(count => count > 1);
-    const duplicateCards = duplicateGroups.reduce((sum, count) => sum + count, 0);
+    const types = summary.type_counts || [];
+    const statuses = summary.status_counts || [];
+    const entities = summary.top_entities || [];
+    const monthlyEntries = (summary.monthly_counts || []).map(entry=>({label:String(entry.label || "").replace("-","/"),value:Number(entry.value)||0}));
+    const total = Number(summary.total_documents || 0);
+    const recentCount = Number(summary.recent_30_days || 0);
+    const quality = summary.quality || {};
+    const duplicateGroups = Number(summary.duplicate_groups || 0);
+    const duplicateCards = Number(summary.duplicate_cards || 0);
     const qualityEntries = [
-        {label:"بدون رقم داخلي", value:quality.noNumber},
-        {label:"بدون جهة أو عميل", value:quality.noEntity},
-        {label:"بدون تاريخ", value:quality.noDate},
-        {label:"بدون بنود", value:quality.noItems},
-        {label:"بدون رابط مصدر", value:quality.noSource},
-        {label:"بدون ملاحظات", value:quality.noNotes}
+        {label:"بدون رقم داخلي",value:Number(quality.no_number||0)},
+        {label:"بدون جهة أو عميل",value:Number(quality.no_entity||0)},
+        {label:"بدون تاريخ",value:Number(quality.no_date||0)},
+        {label:"بدون بنود",value:Number(quality.no_items||0)},
+        {label:"بدون رابط مصدر",value:Number(quality.no_source||0)},
+        {label:"بدون ملاحظات",value:Number(quality.no_notes||0)}
     ];
-    const activeFilters = [from && `من ${from}`, to && `إلى ${to}`, type, status].filter(Boolean).join(" — ");
-    const currentMonth = monthlyEntries.length ? monthlyEntries[monthlyEntries.length - 1] : {label:"—", value:0};
-    const topType = types[0] || {label:"—", value:0};
-    const topEntity = entities[0] || {label:"—", value:0};
-
-    content.innerHTML = `${analyticsFilterControls(analyticsDocumentsCache)}
-        <div class="analytics-filter-result">${activeFilters ? `نتيجة الفلترة: ${escapeHtml(activeFilters)}` : "التحليل على كل مستندات الشركة"}</div>
-        <div class="analytics-kpis">
-            <div class="analytics-kpi"><span>إجمالي المستندات</span><strong>${documents.length.toLocaleString("ar-EG")}</strong></div>
-            <div class="analytics-kpi"><span>المستندات خلال آخر 30 يومًا</span><strong>${recentCount.toLocaleString("ar-EG")}</strong></div>
-        </div>
-        <section class="analytics-panel"><h3>ملخص النشاط الذكي</h3>
-            <div class="analytics-financial-grid">
-                <div class="analytics-financial-card"><span>أكثر نوع استخدامًا</span><strong>${escapeHtml(topType.label)} (${topType.value.toLocaleString("ar-EG")})</strong></div>
-                <div class="analytics-financial-card"><span>أكثر جهة نشاطًا</span><strong>${escapeHtml(topEntity.label)} (${topEntity.value.toLocaleString("ar-EG")})</strong></div>
-                <div class="analytics-financial-card"><span>نشاط آخر شهر مسجل</span><strong>${escapeHtml(currentMonth.label)} (${currentMonth.value.toLocaleString("ar-EG")})</strong></div>
-                <div class="analytics-financial-card"><span>مجموعات الأرقام المكررة</span><strong>${duplicateGroups.length.toLocaleString("ar-EG")}</strong></div>
-            </div>
-        </section>
-        <div class="analytics-grid">
-            <section class="analytics-panel"><h3>توزيع المستندات حسب النوع</h3>${analyticsBarRows(types)}</section>
-            <section class="analytics-panel"><h3>توزيع المستندات حسب الحالة</h3>${analyticsBarRows(statuses)}</section>
-            <section class="analytics-panel"><h3>النشاط الشهري بعدد المستندات</h3>${analyticsBarRows(monthlyEntries.slice(-12))}</section>
-            <section class="analytics-panel"><h3>أكثر الجهات نشاطًا — أعلى 10</h3>${analyticsBarRows(entities)}</section>
-        </div>
+    const activeFilters = [filters.from && `من ${filters.from}`, filters.to && `إلى ${filters.to}`, filters.type, filters.status].filter(Boolean).join(" — ");
+    const currentMonth = monthlyEntries.length ? monthlyEntries[monthlyEntries.length-1] : {label:"—",value:0};
+    const topType = types[0] || {label:"—",value:0};
+    const topEntity = entities[0] || {label:"—",value:0};
+    content.innerHTML = `${analyticsFilterControls(types,statuses,filters)}
+        <div class="analytics-filter-result">${activeFilters ? `نتيجة الفلترة: ${escapeHtml(activeFilters)}` : "التحليل على كل مستندات الشركة"} — الأرقام محسوبة داخل قاعدة البيانات.</div>
+        <div class="analytics-kpis"><div class="analytics-kpi"><span>إجمالي المستندات</span><strong>${total.toLocaleString("ar-EG")}</strong></div><div class="analytics-kpi"><span>المستندات خلال آخر 30 يومًا</span><strong>${recentCount.toLocaleString("ar-EG")}</strong></div></div>
+        <section class="analytics-panel"><h3>ملخص النشاط الذكي</h3><div class="analytics-financial-grid">
+            <div class="analytics-financial-card"><span>أكثر نوع استخدامًا</span><strong>${escapeHtml(topType.label)} (${Number(topType.value||0).toLocaleString("ar-EG")})</strong></div>
+            <div class="analytics-financial-card"><span>أكثر جهة نشاطًا</span><strong>${escapeHtml(topEntity.label)} (${Number(topEntity.value||0).toLocaleString("ar-EG")})</strong></div>
+            <div class="analytics-financial-card"><span>نشاط آخر شهر مسجل</span><strong>${escapeHtml(currentMonth.label)} (${currentMonth.value.toLocaleString("ar-EG")})</strong></div>
+            <div class="analytics-financial-card"><span>مجموعات الأرقام المكررة</span><strong>${duplicateGroups.toLocaleString("ar-EG")}</strong></div>
+        </div></section>
+        <div class="analytics-grid"><section class="analytics-panel"><h3>توزيع المستندات حسب النوع</h3>${analyticsBarRows(types)}</section><section class="analytics-panel"><h3>توزيع المستندات حسب الحالة</h3>${analyticsBarRows(statuses)}</section><section class="analytics-panel"><h3>النشاط الشهري بعدد المستندات</h3>${analyticsBarRows(monthlyEntries.slice(-12))}</section><section class="analytics-panel"><h3>أكثر الجهات نشاطًا — أعلى 10</h3>${analyticsBarRows(entities)}</section></div>
         <section class="analytics-panel" style="margin-top:14px;"><h3>جودة واكتمال البيانات</h3>${analyticsBarRows(qualityEntries)}</section>
-        <section class="analytics-panel" style="margin-top:14px;"><h3>جدول النشاط الشهري</h3><div class="analytics-table-wrap"><table class="analytics-table"><thead><tr><th>الشهر</th><th>عدد المستندات</th><th>النسبة من النشاط</th></tr></thead><tbody>${monthlyEntries.length ? monthlyEntries.slice().reverse().map(entry => `<tr><td>${escapeHtml(entry.label)}</td><td class="number">${entry.value.toLocaleString("ar-EG")}</td><td class="analytics-share"><span class="analytics-share-bar"><span style="width:${documents.length ? Math.max(3, Math.round(entry.value / documents.length * 100)) : 0}%"></span></span>${documents.length ? (entry.value / documents.length * 100).toFixed(1) : "0.0"}%</td></tr>`).join("") : `<tr><td colspan="3" class="analytics-empty">لا توجد بيانات شهرية.</td></tr>`}</tbody></table></div></section>
+        <section class="analytics-panel" style="margin-top:14px;"><h3>جدول النشاط الشهري</h3><div class="analytics-table-wrap"><table class="analytics-table"><thead><tr><th>الشهر</th><th>عدد المستندات</th><th>النسبة من النشاط</th></tr></thead><tbody>${monthlyEntries.length ? monthlyEntries.slice().reverse().map(entry=>`<tr><td>${escapeHtml(entry.label)}</td><td class="number">${entry.value.toLocaleString("ar-EG")}</td><td class="analytics-share"><span class="analytics-share-bar"><span style="width:${total?Math.max(3,Math.round(entry.value/total*100)):0}%"></span></span>${total?(entry.value/total*100).toFixed(1):"0.0"}%</td></tr>`).join("") : `<tr><td colspan="3" class="analytics-empty">لا توجد بيانات شهرية.</td></tr>`}</tbody></table></div></section>
         <section class="analytics-panel" style="margin-top:14px;"><h3>تنبيهات المتابعة</h3><div class="smart-review-list">
-            <div class="smart-review-item ${quality.noNumber ? "warning" : "ok"}"><strong>الأرقام الداخلية</strong>${quality.noNumber ? `يوجد ${quality.noNumber.toLocaleString("ar-EG")} مستندًا بلا رقم داخلي.` : "كل المستندات تحتوي على رقم داخلي."}</div>
-            <div class="smart-review-item ${duplicateGroups.length ? "warning" : "ok"}"><strong>التكرار المحتمل</strong>${duplicateGroups.length ? `تم العثور على ${duplicateGroups.length.toLocaleString("ar-EG")} رقمًا مكررًا، بإجمالي ${duplicateCards.toLocaleString("ar-EG")} بطاقة.` : "لا توجد أرقام داخلية مكررة ضمن البيانات المحللة."}</div>
-            <div class="smart-review-item ${quality.noItems ? "warning" : "ok"}"><strong>البنود</strong>${quality.noItems ? `يوجد ${quality.noItems.toLocaleString("ar-EG")} مستندًا بلا بنود.` : "كل المستندات تحتوي على بنود مسجلة."}</div>
+            <div class="smart-review-item ${quality.no_number?"warning":"ok"}"><strong>الأرقام الداخلية</strong>${quality.no_number?`يوجد ${Number(quality.no_number).toLocaleString("ar-EG")} مستندًا بلا رقم داخلي.`:"كل المستندات تحتوي على رقم داخلي."}</div>
+            <div class="smart-review-item ${duplicateGroups?"warning":"ok"}"><strong>التكرار المحتمل</strong>${duplicateGroups?`تم العثور على ${duplicateGroups.toLocaleString("ar-EG")} رقمًا مكررًا، بإجمالي ${duplicateCards.toLocaleString("ar-EG")} بطاقة.`:"لا توجد أرقام داخلية مكررة ضمن البيانات المحددة."}</div>
+            <div class="smart-review-item ${quality.no_items?"warning":"ok"}"><strong>البنود</strong>${quality.no_items?`يوجد ${Number(quality.no_items).toLocaleString("ar-EG")} مستندًا بلا بنود.`:"كل المستندات تحتوي على بنود مسجلة."}</div>
         </div></section>`;
 }
-
-function applyAnalyticsFilters() { renderAnalyticsDashboard(); }
-
-function resetAnalyticsFilters() {
-    ["analytics-from", "analytics-to"].forEach(id => { if ($(id)) $(id).value = ""; });
-    ["analytics-type", "analytics-status"].forEach(id => { if ($(id)) $(id).value = ""; });
-    renderAnalyticsDashboard();
-}
-
-async function openAnalytics() {
-    const dialog = $("analytics-dialog");
+async function loadAnalyticsSummary(filters = currentAnalyticsFilters()) {
     const content = $("analytics-content");
-    if (!currentOrganizationId) { alert("لا توجد شركة مرتبطة بهذا المستخدم"); return; }
-    if (dialog && !dialog.open) dialog.showModal();
-    content.innerHTML = `<div class="empty">جاري تحميل كل مستندات الشركة وتحليل نشاطها وجودة بياناتها...</div>`;
+    if (content) content.innerHTML = `<div class="empty"><span class="loading-inline"><span class="loading-spinner" aria-hidden="true"></span><span>يجري حساب الملخص داخل قاعدة البيانات وإرسال الأرقام فقط<span class="loading-dots"></span></span></span></div>`;
     try {
-        analyticsDocumentsCache = await fetchAllOrganizationDocumentsForAnalytics();
-        renderAnalyticsDashboard();
-        $("analytics-updated").textContent = `عدد السجلات: ${analyticsDocumentsCache.length.toLocaleString("ar-EG")}`;
+        const summary = await requestAnalyticsSummary(filters);
+        renderAnalyticsDashboard(summary, filters);
+        const updated = $("analytics-updated");
+        if (updated) updated.textContent = `عدد السجلات: ${Number(summary.total_documents||0).toLocaleString("ar-EG")}`;
     } catch (error) {
         console.error("Analytics error", error);
-        content.innerHTML = `<div class="smart-review-item critical"><strong>تعذر تحميل لوحة المتابعة</strong>تأكد من الاتصال والصلاحيات ثم حاول مرة أخرى.</div>`;
+        if (content) content.innerHTML = `<div class="smart-review-item critical"><strong>تعذر تحميل لوحة المتابعة</strong>تأكد من تشغيل SQL الخاص بدوال الأداء ثم تحقق من الاتصال والصلاحيات. ${escapeHtml(error.message || "")}</div>`;
     }
+}
+async function applyAnalyticsFilters() { await loadAnalyticsSummary(currentAnalyticsFilters()); }
+async function resetAnalyticsFilters() { await loadAnalyticsSummary({from:"",to:"",type:"",status:""}); }
+async function openAnalytics() {
+    if (!currentOrganizationId) { alert("لا توجد شركة مرتبطة بهذا المستخدم"); return; }
+    const dialog = $("analytics-dialog");
+    if (dialog && !dialog.open) dialog.showModal();
+    await loadAnalyticsSummary({from:"",to:"",type:"",status:""});
 }
 
 function closeSmartReview() {
@@ -4833,16 +4641,14 @@ if (editingDocumentId) {
     editingDocumentId =
     null;
 
-    followupSummaryCache = null;
+    invalidateDashboardMetrics();
     clearForm();
 
-    followupSummaryCache = null;
     await loadFilters();
 
     currentPage = 0;
     await loadDocuments();
     await refreshFollowupSummary(true);
-    await loadTodayOperations();
 }
 
 /* مسح النموذج */
@@ -5186,7 +4992,10 @@ function applyFilters() {
 
 /* عرض كل المستندات مع بقاء التقسيم */
 function showAllDocuments() {
-    clearTimeout(quickSearchTimer);
+    if (databaseSearchTimer) {
+        clearTimeout(databaseSearchTimer);
+        databaseSearchTimer = null;
+    }
     activeQuickFilter = "all";
     document.querySelectorAll("[data-quick-filter]").forEach(button => button.classList.remove("active"));
     $("search-text").value = "";
@@ -5206,28 +5015,29 @@ function showAllDocuments() {
 
 /* تغيير الصفحة */
 function changePage(number) {
-    currentPage =
-        Math.max(0, currentPage + number);
-
+    if (number > 0 && !hasNextDocumentPage) return;
+    currentPage = Math.max(0, currentPage + number);
     loadDocuments();
 }
 
-/* البحث الموحد: طلب واحد إلى قاعدة البيانات بعد توقف الكتابة، أو فور الضغط على Enter. */
+/* البحث السريع 450ms؛ Enter يطلب بحثًا موسعًا. الطلب الجاري يُبطل فور الكتابة. */
 let databaseSearchTimer = null;
-function scheduleDatabaseSearch(immediate = false) {
+function scheduleDatabaseSearch(immediate = false, expanded = false) {
     clearTimeout(databaseSearchTimer);
-    const runSearch = () => {
-        currentPage = 0;
-        loadDocuments();
-    };
+    expandedDatabaseSearch = expanded;
+    documentsLoadRequestId++;
+    const runSearch = () => { currentPage = 0; loadDocuments(); };
     if (immediate) runSearch();
-    else databaseSearchTimer = setTimeout(runSearch, 600);
+    else {
+        setListLoadingStatus("سيبدأ البحث بمجرد توقفك عن الكتابة", true);
+        databaseSearchTimer = setTimeout(runSearch, 450);
+    }
 }
-$("search-text").addEventListener("input", () => scheduleDatabaseSearch());
+$("search-text").addEventListener("input", () => scheduleDatabaseSearch(false, false));
 $("search-text").addEventListener("keydown", event => {
     if (event.key === "Enter") {
         event.preventDefault();
-        scheduleDatabaseSearch(true);
+        scheduleDatabaseSearch(true, true);
     }
 });
 
@@ -5249,6 +5059,8 @@ $("sort-documents").addEventListener(
 );
 
 /* بدء النظام */
+const pageSizeLabel = $("page-size-label");
+if (pageSizeLabel) pageSizeLabel.textContent = `${DOCUMENT_PAGE_SIZE} بطاقات في كل صفحة`;
 async function startApplication() {
     const session =
         await db.auth.getSession();
