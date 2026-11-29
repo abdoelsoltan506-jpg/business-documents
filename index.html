@@ -2592,12 +2592,12 @@ dialog#analytics-dialog[open] .analytics-modal {
         <div>
             <label>ترتيب المستندات</label>
             <select id="sort-documents">
-                <option value="newest">الأحدث أولًا</option>
-                <option value="oldest">الأقدم أولًا</option>
-                <option value="stale">الأقدم دون تحديث</option>
-                <option value="open">المفتوح أولًا</option>
-                <option value="review">قيد المراجعة أولًا</option>
-                <option value="incomplete">البيانات الناقصة أولًا</option>
+                <option value="newest">تاريخ المستند: الأحدث أولًا (بلا تاريخ أخيرًا)</option>
+                <option value="oldest">تاريخ المستند: الأقدم أولًا (بلا تاريخ أخيرًا)</option>
+                <option value="updated-newest">آخر تعديل: الأحدث أولًا</option>
+                <option value="updated-oldest">آخر تعديل: الأقدم أولًا</option>
+                <option value="status">حسب الحالة أبجديًا، ثم تاريخ المستند الأحدث</option>
+                <option value="number">رقم المستند ثم الجهة تصاعديًا (الفارغ أولًا)</option>
             </select>
         </div>
 
@@ -3508,15 +3508,38 @@ function buildQuery() {
         .from("business_documents")
         .select("*", { count: "estimated" });
     if (activeSort === "oldest") {
-        query = query.order("document_date", { ascending: true }).order("created_at", { ascending: true });
-    } else if (activeSort === "stale") {
-        query = query.order("updated_at", { ascending: true }).order("document_date", { ascending: true });
-    } else if (activeSort === "open" || activeSort === "review") {
-        query = query.order("status", { ascending: true }).order("document_date", { ascending: false });
-    } else if (activeSort === "incomplete") {
-        query = query.order("document_number", { ascending: true, nullsFirst: true }).order("entity_name", { ascending: true, nullsFirst: true });
+        query = query
+            .order("document_date", { ascending: true, nullsFirst: false })
+            .order("created_at", { ascending: true, nullsFirst: false })
+            .order("id", { ascending: true });
+    } else if (activeSort === "updated-newest") {
+        query = query
+            .order("updated_at", { ascending: false, nullsFirst: false })
+            .order("document_date", { ascending: false, nullsFirst: false })
+            .order("created_at", { ascending: false, nullsFirst: false })
+            .order("id", { ascending: true });
+    } else if (activeSort === "updated-oldest") {
+        query = query
+            .order("updated_at", { ascending: true, nullsFirst: false })
+            .order("document_date", { ascending: false, nullsFirst: false })
+            .order("created_at", { ascending: true, nullsFirst: false })
+            .order("id", { ascending: true });
+    } else if (activeSort === "status") {
+        query = query
+            .order("status", { ascending: true, nullsFirst: false })
+            .order("document_date", { ascending: false, nullsFirst: false })
+            .order("created_at", { ascending: false, nullsFirst: false })
+            .order("id", { ascending: true });
+    } else if (activeSort === "number") {
+        query = query
+            .order("document_number", { ascending: true, nullsFirst: true })
+            .order("entity_name", { ascending: true, nullsFirst: true })
+            .order("id", { ascending: true });
     } else {
-        query = query.order("document_date", { ascending: false }).order("created_at", { ascending: false });
+        query = query
+            .order("document_date", { ascending: false, nullsFirst: false })
+            .order("created_at", { ascending: false, nullsFirst: false })
+            .order("id", { ascending: true });
     }
 
     const search = $("search-text").value.trim();
@@ -3640,7 +3663,7 @@ async function loadDocuments() {
 
     const approxText = totalDocuments === null
         ? `${currentDocuments.length.toLocaleString("ar-EG")} مستند في الصفحة`
-        : `نحو ${totalDocuments.toLocaleString("ar-EG")} مستند في النتائج`;
+        : `نحو ${totalDocuments.toLocaleString("ar-EG")}   مستند في النتائج تقريبي وليس اجمالى`;
     $("document-count").textContent = approxText;
     $("page-info").textContent = `صفحة ${currentPage + 1} — إجمالي تقريبي`;
     $("previous-button").disabled = currentPage === 0;
@@ -3649,6 +3672,7 @@ async function loadDocuments() {
 }
 
 /* إنشاء الفلاتر محليًا من خيارات نموذج الإدخال والسنوات المنطقية؛ لا استعلام قاعدة بيانات هنا. */
+let filtersLoadedOnce = false;
 async function loadFilters() {
     const selectedType = $("filter-type").value;
     const selectedStatus = $("filter-status").value;
@@ -3658,7 +3682,7 @@ async function loadFilters() {
     const types = typeSource ? [...typeSource.options].map(option => option.value || option.textContent.trim()).filter(Boolean) : [];
     const statuses = statusSource ? [...statusSource.options].map(option => option.value || option.textContent.trim()).filter(Boolean) : [];
     const currentYear = new Date().getFullYear();
-    const years = Array.from({length: currentYear - 1900 + 2}, (_, index) => String(currentYear + 1 - index));
+    const years = Array.from({length: 6}, (_, index) => String(currentYear - index));
 
     $("filter-type").innerHTML = `<option value="">كل الأنواع</option>` + [...new Set(types)].map(type => `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`).join("");
     $("filter-status").innerHTML = `<option value="">كل الحالات</option>` + [...new Set(statuses)].map(status => `<option value="${escapeHtml(status)}">${escapeHtml(status)}</option>`).join("");
@@ -3667,7 +3691,15 @@ async function loadFilters() {
     $("filter-day").innerHTML = `<option value="">كل الأيام</option>` + Array.from({length:31}, (_,index) => { const day=String(index+1).padStart(2,"0"); return `<option value="${day}">${day}</option>`; }).join("");
     if (types.includes(selectedType)) $("filter-type").value = selectedType;
     if (statuses.includes(selectedStatus)) $("filter-status").value = selectedStatus;
-    if (years.includes(selectedYear)) $("filter-year").value = selectedYear;
+    if (years.includes(selectedYear)) {
+        $("filter-year").value = selectedYear;
+    } else if (!filtersLoadedOnce) {
+        $("filter-year").value = String(currentYear);
+    } else {
+        // إذا اختار المستخدم «كل السنوات»، حافظ على اختياره عند إعادة بناء القوائم.
+        $("filter-year").value = "";
+    }
+    filtersLoadedOnce = true;
     $("connection").textContent = "متصل بالمستندات";
 }
 
