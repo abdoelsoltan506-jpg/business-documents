@@ -1761,6 +1761,38 @@ dialog#analytics-dialog[open] .analytics-modal {
     .actions button { max-width:100%; }
 }
 
+
+.card-smart-summary { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; align-items:center; padding:10px 12px; margin-top:12px; border-radius:10px; background:#f4f8f6; border:1px solid #dcebe3; font-size:.82rem; }
+.card-smart-summary > span { min-width:0; overflow-wrap:anywhere; }
+.card-smart-summary strong { color:#183b2b; }
+.card-smart-summary .card-first-item { grid-column:1 / -1; padding-top:7px; border-top:1px solid #dcebe3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card-smart-summary .card-age { grid-column:1 / -1; color:#526176; font-size:.78rem; }
+.card .edit-document-button { min-height:42px; }
+.card .delete-document-button { min-height:40px; }
+@media (max-width:600px) {
+    .cards { grid-template-columns:1fr; gap:12px; }
+    .card { padding:14px; }
+    .card-header { gap:8px; }
+    .card-data { grid-template-columns:1fr 1fr; gap:8px; }
+    .card-smart-summary { gap:8px; padding:10px; }
+    .card .details-button, .card .edit-document-button, .card .delete-document-button { min-height:44px; }
+    .card-status-control { align-items:stretch; }
+    .card-status-control select { min-width:0; flex:1; }
+}
+
+.plain-language-guide { margin-top:12px; border:1px solid #d6e2ef; border-radius:10px; background:#f8fbff; color:#334155; }
+.plain-language-guide summary { padding:10px 12px; cursor:pointer; color:#1d4ed8; font-weight:700; font-size:.85rem; }
+.plain-language-guide-content { padding:0 14px 10px; line-height:1.65; font-size:.8rem; }
+.plain-language-guide-content p { margin:7px 0; }
+
+.details-extra-fold { margin:12px 0; border:1px solid #dbe4ee; border-radius:10px; background:#f8fafc; }
+.details-extra-fold > summary { cursor:pointer; padding:12px 14px; color:#334e68; font-weight:700; list-style-position:inside; }
+.details-extra-fold[open] > summary { border-bottom:1px solid #dbe4ee; }
+.details-extra-fold .details-section { border:0; margin:0; }
+@media print {
+  .details-extra-fold > summary { display:none !important; }
+  .details-extra-fold:not([open]) > :not(summary) { display:block !important; }
+}
 </style>
 </head>
 
@@ -2231,6 +2263,10 @@ dialog#analytics-dialog[open] .analytics-modal {
     "
 ></span>
 
+<button type="button" class="secondary-button" onclick="scrollToDocumentResults()" style="margin-top:8px;">
+    اذهب إلى البطاقات
+</button>
+
     <button
         id="create-company-button"
         class="secondary-button"
@@ -2629,9 +2665,20 @@ dialog#analytics-dialog[open] .analytics-modal {
         <button type="button" data-quick-filter="recent" onclick="applyQuickFilter('recent')">آخر 30 يومًا</button>
         <button type="button" data-quick-filter="priority" onclick="applyQuickFilter('priority')">الأولوية اليوم</button>
     </div>
+    <details class="plain-language-guide">
+        <summary>دليل سريع: ماذا يحدث عند اختيار هذه الأدوات؟</summary>
+        <div class="plain-language-guide-content">
+            <p><strong>البحث:</strong> اكتب رقم المستند أو اسم الجهة؛ يبدأ البحث بعد توقفك قليلًا. اضغط Enter لتوسيع البحث إلى النوع والحالة والملاحظات، وقد يستغرق وقتًا أطول.</p>
+            <p><strong>الفلترة والترتيب:</strong> اختر ما تريد ثم اضغط «تطبيق الفلترة». ستنتقل تلقائيًا إلى النتائج. «عرض الكل» يمسح اختيارات الفلترة والبحث ويعرض القائمة من جديد.</p>
+            <p><strong>الفلاتر الجاهزة وملخص المتابعة:</strong> اضغط الحالة أو الفترة لعرض المستندات المطابقة فقط؛ تُصفّر بعض الفلاتر السابقة عند اختيار فلاتر عمليات اليوم.</p>
+            <p><strong>البطاقات والصفحات:</strong> تظهر النتائج في صفحات محدودة، لا تُنزّل كل مستندات الشركة إلى جهازك. «السابق» و«التالي» ينقلانك تلقائيًا إلى الصفحة الجديدة.</p>
+            <p><strong>الحالة:</strong> اختيار حالة من البطاقة يحفظها مباشرة في قاعدة البيانات. «التفاصيل» تعرض المستند كاملًا، و«تعديل» ينقلك إلى نموذج الإدخال.</p>
+            <p><strong>الحذف:</strong> الحذف نهائي ولا يمكن التراجع عنه؛ سيطلب التطبيق تأكيدك قبل التنفيذ.</p>
+        </div>
+    </details>
 </section>
 
-<div style="display:flex;justify-content:space-between;">
+<div id="document-list-anchor" style="display:flex;justify-content:space-between;scroll-margin-top:16px;">
     <h2 style="color:var(--navy);">
         المستندات
     </h2>
@@ -2795,6 +2842,14 @@ const db = supabase.createClient(
 );
 
 let currentPage = 0;
+// cursor لكل صفحة: قيمة آخر صف في الصفحة السابقة، دون حفظ كل المستندات في المتصفح.
+let documentPageCursors = [null];
+let cursorPaginationDisabledForView = false;
+function resetDocumentPagination() {
+    currentPage = 0;
+    documentPageCursors = [null];
+    cursorPaginationDisabledForView = false;
+}
 let totalDocuments = 0;
 let documentsLoadRequestId = 0;
 let hasNextDocumentPage = false;
@@ -2828,6 +2883,20 @@ function escapeHtml(value) {
             "'": "&#39;"
         }[character])
     );
+}
+
+function friendlyErrorMessage(error, action = "إتمام العملية") {
+    console.error(`[${action}]`, error);
+    const code = String(error?.code || "");
+    const raw = String(error?.message || "").toLowerCase();
+    if (raw.includes("invalid login credentials") || code === "invalid_credentials") return "البريد الإلكتروني أو كلمة المرور غير صحيحة. راجع البيانات وحاول مرة أخرى.";
+    if (raw.includes("email not confirmed")) return "لم يتم تأكيد البريد الإلكتروني بعد. افتح رسالة التأكيد ثم حاول تسجيل الدخول.";
+    if (raw.includes("user already registered")) return "هذا البريد مسجل من قبل. جرّب تسجيل الدخول أو استعادة كلمة المرور.";
+    if (code === "23505") return "توجد بيانات مسجلة مسبقًا بهذه القيمة. راجع الرقم أو البريد وحاول مرة أخرى.";
+    if (["42501", "PGRST301", "PGRST302"].includes(code)) return "ليست لديك الصلاحية اللازمة لهذه العملية. تواصل مع مدير الشركة إذا كنت ترى أن هذا غير صحيح.";
+    if (raw.includes("failed to fetch") || raw.includes("network") || raw.includes("fetch")) return "تعذر الاتصال بالخدمة الآن. تحقق من الإنترنت ثم أعد المحاولة.";
+    if (code === "PGRST202" || code === "PGRST204") return "إعداد الخدمة لم يكتمل بعد. أبلغ مسؤول النظام ليتحقق من تحديث قاعدة البيانات.";
+    return `تعذر ${action} الآن. تحقق من الاتصال وحاول مرة أخرى. إذا استمرت المشكلة، تواصل مع مسؤول النظام.`;
 }
 
 function todayDate() {
@@ -2929,12 +2998,8 @@ async function signUpUser() {
         });
 
     if (result.error) {
-        console.error(result.error);
-
         message.style.color = "#b42318";
-        message.textContent =
-            "فشل إنشاء الحساب: " +
-            result.error.message;
+        message.textContent = friendlyErrorMessage(result.error, "إنشاء الحساب");
 
         return;
     }
@@ -3093,9 +3158,7 @@ async function updateUserPassword() {
         console.error(result.error);
 
         message.style.color = "#b42318";
-        message.textContent =
-            "فشل تغيير كلمة المرور: " +
-            result.error.message;
+        message.textContent = friendlyErrorMessage(result.error, "تغيير كلمة المرور");
 
         return;
     }
@@ -3326,8 +3389,7 @@ async function loginUser() {
         console.error(result.error);
 
         message.style.color = "#b42318";
-        message.textContent =
-            "فشل الدخول: " + result.error.message;
+        message.textContent = friendlyErrorMessage(result.error, "تسجيل الدخول");
 
         return;
     }
@@ -3369,13 +3431,11 @@ if (organizationId) {
 
     await loadFilters();
     await loadDocuments();
-    await refreshFollowupSummary(true);
-    await loadTodayOperations();
+    scheduleDashboardMetricsRefresh(0);
 
 } catch (error) {
     message.style.color = "var(--red)";
-    message.textContent =
-        error.message;
+    message.textContent = friendlyErrorMessage(error, "تحميل بيانات الشركة");
 
     await db.auth.signOut();
 
@@ -3506,7 +3566,22 @@ async function logoutUser() {
 function buildQuery() {
     let query = db
         .from("business_documents")
-        .select("*", { count: "estimated" });
+        .select(`
+    id,
+    document_type,
+    document_number,
+    status,
+    document_date,
+    created_at,
+    updated_at,
+    entity_name,
+    amount,
+    source_url,
+    business_document_item_count,
+    business_document_first_item_name
+`, { count: "estimated" });
+    // تضييق النطاق في PostgreSQL قبل الفلاتر؛ RLS يظل الحاجز الأمني الأساسي.
+    if (currentOrganizationId) query = query.eq("organization_id", currentOrganizationId);
     if (activeSort === "oldest") {
         query = query
             .order("document_date", { ascending: true, nullsFirst: false })
@@ -3587,6 +3662,7 @@ function buildQuery() {
         query = query.lte("updated_at", cutoff.toISOString());
     }
     if (activeQuickFilter === "priority") {
+        // هذا OR يُنفّذ في Supabase لا في المتصفح؛ فروع الحالة والتاريخ تستفيد من فهارسها عند اختيار المخطط.
         const cutoff = new Date();
         cutoff.setDate(cutoff.getDate() - 30);
         query = query.or(`status.eq.قيد المراجعة,updated_at.lte.${cutoff.toISOString()},document_number.is.null,entity_name.is.null`);
@@ -3601,12 +3677,67 @@ function buildQuery() {
             if (activeQuickFilter === "today-incomplete") query = query.or("document_number.is.null,document_number.eq.\"\",entity_name.is.null,entity_name.eq.\"\",items.is.null,items.eq.[]");
         }
     }
-    if (activeQuickFilter === "incomplete") query = query.or("document_number.is.null,document_number.eq.\"\",entity_name.is.null,entity_name.eq.\"\",items.is.null,items.eq.[]");
+    if (activeQuickFilter === "incomplete") {
+        // التصفية تتم على الخادم؛ عدد الصفحة محدود، لكن فرع القيم الفارغة قد يحتاج فهرسًا جزئيًا إن أثبت EXPLAIN ذلك.
+        query = query.or("document_number.is.null,document_number.eq.\"\",entity_name.is.null,entity_name.eq.\"\",items.is.null,items.eq.[]");
+    }
     return query;
+}
+
+/*
+ * Keyset/cursor pagination for the common newest-first list.
+ * Search and OR-heavy filters retain the existing offset pagination until separately tested.
+ */
+function canUseCursorPagination() {
+    const search = $("search-text")?.value.trim() || "";
+    const incompatibleQuickFilters = ["priority", "incomplete", "today-incomplete"];
+    return !cursorPaginationDisabledForView && activeSort === "newest" && !search && !incompatibleQuickFilters.includes(activeQuickFilter);
+}
+function makeDocumentCursor(row) {
+    if (!row || row.id === null || row.id === undefined || !/^(?:[0-9a-f-]{36}|\d+)$/i.test(String(row.id))) return null;
+    return {
+        document_date: row.document_date || null,
+        created_at: row.created_at || null,
+        id: String(row.id)
+    };
+}
+function applyNewestDocumentCursor(query, cursor) {
+    if (!cursor) return query;
+    const id = cursor.id;
+    const date = cursor.document_date;
+    const created = cursor.created_at;
+    const clauses = [];
+    if (date) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date))) return query;
+        clauses.push(`document_date.lt.${date}`);
+        clauses.push("document_date.is.null");
+        if (created) {
+            if (!Number.isFinite(Date.parse(created))) return query;
+            clauses.push(`and(document_date.eq.${date},created_at.lt.${created})`);
+            clauses.push(`and(document_date.eq.${date},created_at.is.null)`);
+            clauses.push(`and(document_date.eq.${date},created_at.eq.${created},id.gt.${id})`);
+        } else {
+            clauses.push(`and(document_date.eq.${date},created_at.is.null,id.gt.${id})`);
+        }
+    } else {
+        clauses.push("and(document_date.is.null,created_at.is.null,id.gt." + id + ")");
+        if (created) {
+            if (!Number.isFinite(Date.parse(created))) return query;
+            clauses.push(`and(document_date.is.null,created_at.lt.${created})`);
+            clauses.push(`and(document_date.is.null,created_at.eq.${created},id.gt.${id})`);
+        }
+    }
+    return query.or(clauses.join(","));
 }
 
 const DOCUMENT_PAGE_SIZE = 24;
 let listLoadingStatusTimer = null;
+function scrollToDocumentResults() {
+    const target = document.getElementById("document-list-anchor") || $("cards");
+    if (!target) return;
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block: "start"});
+}
 function setListLoadingStatus(text, loading = false, hideAfterMs = 0) {
     const element = $("list-loading-status");
     if (!element) return;
@@ -3623,7 +3754,7 @@ function renderDocumentLoadingSkeleton(count = 6) {
 
 /* تحميل صفحة واحدة فقط مع سجل إضافي لمعرفة هل توجد صفحة تالية.
    عدد الإجمالي تقريبي من PostgreSQL، ولا ننتظر COUNT دقيقًا لكل صفحة. */
-async function loadDocuments() {
+async function loadDocuments(autoNavigate = false) {
     if (typeof databaseSearchTimer !== "undefined" && databaseSearchTimer) {
         clearTimeout(databaseSearchTimer);
         databaseSearchTimer = null;
@@ -3637,22 +3768,62 @@ async function loadDocuments() {
     $("previous-button").disabled = true;
     $("next-button").disabled = true;
     let result;
+    const useCursorPagination = canUseCursorPagination();
+    const cursorRequested = useCursorPagination && currentPage > 0;
     try {
-        result = await buildQuery().range(start, end);
+        let query = buildQuery();
+        if (cursorRequested) {
+            const cursor = documentPageCursors[currentPage];
+            if (!cursor) throw new Error("Cursor position missing; retry with offset pagination.");
+            query = applyNewestDocumentCursor(query, cursor);
+            result = await query.range(0, pageSize);
+            const returned = result.data || [];
+            const duplicateCursor = returned.some(row => String(row.id) === String(cursor.id));
+            if (result.error || returned.length === 0 || duplicateCursor) {
+                console.warn("Cursor page was rejected or did not advance; falling back to offset pagination.", result.error || "empty/duplicate cursor page");
+                cursorPaginationDisabledForView = true;
+                result = await buildQuery().range(start, end);
+            }
+        } else {
+            // Cursor mode for the first page starts at zero; other modes retain the existing offset behavior.
+            result = useCursorPagination
+                ? await query.range(0, pageSize)
+                : await query.range(start, end);
+        }
     } catch (error) {
-        if (requestId !== documentsLoadRequestId) return;
-        hasNextDocumentPage = false;
-        $("cards").innerHTML = `<div class="empty">تعذر تحميل النتائج: ${escapeHtml(error.message || "تحقق من الاتصال وحاول مرة أخرى")}</div>`;
-        setListLoadingStatus("تعذر تحميل النتائج. أعد المحاولة بعد التحقق من الاتصال.", false);
-        return;
+        if (cursorRequested) {
+            console.warn("Cursor request failed; retrying this page with the existing offset method.", error);
+            cursorPaginationDisabledForView = true;
+            try {
+                result = await buildQuery().range(start, end);
+            } catch (fallbackError) {
+                if (requestId !== documentsLoadRequestId) return;
+                hasNextDocumentPage = false;
+                const friendly = friendlyErrorMessage(fallbackError, "تحميل المستندات");
+                $("cards").innerHTML = `<div class="empty">${escapeHtml(friendly)}</div>`;
+                setListLoadingStatus("تعذر تحميل النتائج. أعد المحاولة بعد التحقق من الاتصال.", false);
+                if (autoNavigate) requestAnimationFrame(scrollToDocumentResults);
+                return;
+            }
+        } else {
+            if (requestId !== documentsLoadRequestId) return;
+            hasNextDocumentPage = false;
+            const friendly = friendlyErrorMessage(error, "تحميل المستندات");
+            $("cards").innerHTML = `<div class="empty">${escapeHtml(friendly)}</div>`;
+            setListLoadingStatus("تعذر تحميل النتائج. أعد المحاولة بعد التحقق من الاتصال.", false);
+            if (autoNavigate) requestAnimationFrame(scrollToDocumentResults);
+            return;
+        }
     }
     if (requestId !== documentsLoadRequestId) return;
     if (result.error) {
         hasNextDocumentPage = false;
-        $("cards").innerHTML = `<div class="empty">${escapeHtml(result.error.message)}</div>`;
+        const friendly = friendlyErrorMessage(result.error, "تحميل المستندات");
+        $("cards").innerHTML = `<div class="empty">${escapeHtml(friendly)}</div>`;
         $("next-button").disabled = true;
         $("previous-button").disabled = currentPage === 0;
         setListLoadingStatus("تعذر تحميل النتائج. أعد المحاولة بعد التحقق من الاتصال.", false);
+        if (autoNavigate) requestAnimationFrame(scrollToDocumentResults);
         return;
     }
     const received = result.data || [];
@@ -3663,16 +3834,16 @@ async function loadDocuments() {
 
     const approxText = totalDocuments === null
         ? `${currentDocuments.length.toLocaleString("ar-EG")} مستند في الصفحة`
-        : `نحو ${totalDocuments.toLocaleString("ar-EG")}   مستند في النتائج تقريبي وليس اجمالى`;
+        : `نحو ${totalDocuments.toLocaleString("ar-EG")} مستند في النتائج`;
     $("document-count").textContent = approxText;
     $("page-info").textContent = `صفحة ${currentPage + 1} — إجمالي تقريبي`;
     $("previous-button").disabled = currentPage === 0;
     $("next-button").disabled = !hasNextDocumentPage;
     setListLoadingStatus(`تم تحديث الصفحة ${currentPage + 1} وعرض ${currentDocuments.length} مستند`, false, 1400);
+    if (autoNavigate) requestAnimationFrame(scrollToDocumentResults);
 }
 
 /* إنشاء الفلاتر محليًا من خيارات نموذج الإدخال والسنوات المنطقية؛ لا استعلام قاعدة بيانات هنا. */
-let filtersLoadedOnce = false;
 async function loadFilters() {
     const selectedType = $("filter-type").value;
     const selectedStatus = $("filter-status").value;
@@ -3682,7 +3853,7 @@ async function loadFilters() {
     const types = typeSource ? [...typeSource.options].map(option => option.value || option.textContent.trim()).filter(Boolean) : [];
     const statuses = statusSource ? [...statusSource.options].map(option => option.value || option.textContent.trim()).filter(Boolean) : [];
     const currentYear = new Date().getFullYear();
-    const years = Array.from({length: 6}, (_, index) => String(currentYear - index));
+    const years = Array.from({length: currentYear - 1900 + 2}, (_, index) => String(currentYear + 1 - index));
 
     $("filter-type").innerHTML = `<option value="">كل الأنواع</option>` + [...new Set(types)].map(type => `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`).join("");
     $("filter-status").innerHTML = `<option value="">كل الحالات</option>` + [...new Set(statuses)].map(status => `<option value="${escapeHtml(status)}">${escapeHtml(status)}</option>`).join("");
@@ -3691,15 +3862,7 @@ async function loadFilters() {
     $("filter-day").innerHTML = `<option value="">كل الأيام</option>` + Array.from({length:31}, (_,index) => { const day=String(index+1).padStart(2,"0"); return `<option value="${day}">${day}</option>`; }).join("");
     if (types.includes(selectedType)) $("filter-type").value = selectedType;
     if (statuses.includes(selectedStatus)) $("filter-status").value = selectedStatus;
-    if (years.includes(selectedYear)) {
-        $("filter-year").value = selectedYear;
-    } else if (!filtersLoadedOnce) {
-        $("filter-year").value = String(currentYear);
-    } else {
-        // إذا اختار المستخدم «كل السنوات»، حافظ على اختياره عند إعادة بناء القوائم.
-        $("filter-year").value = "";
-    }
-    filtersLoadedOnce = true;
+    if (years.includes(selectedYear)) $("filter-year").value = selectedYear;
     $("connection").textContent = "متصل بالمستندات";
 }
 
@@ -3766,12 +3929,7 @@ if (
 
 
     if (result.error) {
-    console.error(result.error);
-
-    alert(
-        "فشل الحذف: " +
-        result.error.message
-    );
+    alert(friendlyErrorMessage(result.error, "حذف المستند"));
 
     return;
 }
@@ -3790,8 +3948,8 @@ alert("تم حذف المستند بنجاح");
         currentPage--;
     }
 
-    await loadDocuments();
-    await refreshFollowupSummary(true);
+    await loadDocuments(true);
+    scheduleDashboardMetricsRefresh();
 }
 
 /* الميزات التشغيلية الجديدة — تعمل من الواجهة ولا تغيّر SQL */
@@ -3818,8 +3976,37 @@ function documentMissingFields(document) {
     const missing = [];
     if (!String(document.document_number || "").trim()) missing.push("الرقم الداخلي");
     if (!String(document.entity_name || "").trim()) missing.push("الجهة");
-    if (!Array.isArray(document.items) || document.items.length === 0) missing.push("بنود المستند");
+    if (Number(document.business_document_item_count || 0) === 0) missing.push("بنود المستند");
     return missing;
+}
+function documentActionAdvice(document, ageDays) {
+    const missing = documentMissingFields(document);
+    if (missing.length) return {
+        title: "الإجراء المقترح: استكمال البيانات",
+        detail: `ينقص هذا المستند: ${missing.join("، ")}.`,
+        button: `<button type="button" class="secondary-button" onclick="startEditDocument('${document.id}')">استكمال الآن</button>`
+    };
+    const status = String(document.status || "");
+    if ((status === "مفتوح" || status === "قيد المراجعة") && ageDays !== null && ageDays >= 30) return {
+        title: "الإجراء المقترح: المتابعة",
+        detail: `المستند ${status} ولم يُحدّث منذ ${ageDays.toLocaleString("ar-EG")} يومًا. راجعه وحدّث حالته عند الحاجة.`,
+        button: `<button type="button" class="secondary-button" onclick="openDetails('${document.id}')">مراجعة المستند</button>`
+    };
+    if (status === "مفتوح") return {
+        title: "الإجراء المقترح: متابعة الإجراء المفتوح",
+        detail: "تحقق من الخطوة التالية، ثم حدّث الحالة عند اكتمالها.",
+        button: `<button type="button" class="secondary-button" onclick="openDetails('${document.id}')">عرض التفاصيل</button>`
+    };
+    if (status === "قيد المراجعة") return {
+        title: "الإجراء المقترح: إكمال المراجعة",
+        detail: "راجع البنود والملاحظات، ثم غيّر الحالة عند انتهاء المراجعة.",
+        button: `<button type="button" class="secondary-button" onclick="openDetails('${document.id}')">فتح للمراجعة</button>`
+    };
+    return {
+        title: "لا يوجد إجراء عاجل ظاهر",
+        detail: `الحالة الحالية: ${status || "غير محددة"}. يمكنك فتح التفاصيل عند الحاجة.`,
+        button: `<button type="button" class="secondary-button" onclick="openDetails('${document.id}')">عرض التفاصيل</button>`
+    };
 }
 function clearDocumentFiltersForQuickAction() {
     if (typeof databaseSearchTimer !== "undefined" && databaseSearchTimer) {
@@ -3841,7 +4028,7 @@ function applyTodayOperationFilter(filter) {
     document.querySelectorAll("[data-today-operation-filter]").forEach(button => {
         button.classList.toggle("active", button.dataset.todayOperationFilter === filter);
     });
-    currentPage = 0;
+    resetDocumentPagination();
     const labels = {
         "today-new": "المستندات التي أُضيفت اليوم",
         "today-updated": "المستندات التي عُدّلت اليوم",
@@ -3853,19 +4040,19 @@ function applyTodayOperationFilter(filter) {
         "today-cancelled": "المستندات التي عُدّلت اليوم وحالتها ملغي"
     };
     $("filter-message").textContent = `تم تصفير فلاتر البحث السابقة. ${labels[filter] || "تم تطبيق فلتر عمليات اليوم"}.`;
-    loadDocuments();
+    loadDocuments(true);
 }
 function applyQuickFilter(filter) {
     activeQuickFilter = filter || "all";
     document.querySelectorAll("[data-quick-filter]").forEach(button => button.classList.toggle("active", button.dataset.quickFilter === activeQuickFilter));
     document.querySelectorAll("[data-today-operation-filter]").forEach(button => button.classList.remove("active"));
-    currentPage = 0;
+    resetDocumentPagination();
     if (filter === "all") {
         clearDocumentFiltersForQuickAction();
     } else if (filter === "open") $("filter-status").value = "مفتوح";
     else if (filter === "review") $("filter-status").value = "قيد المراجعة";
     $("filter-message").textContent = filter === "all" ? "تم عرض كل المستندات" : "تم تطبيق الفلتر الجاهز";
-    loadDocuments();
+    loadDocuments(true);
 }
 function dateDaysAgo(days) {
     const date = new Date();
@@ -3882,6 +4069,14 @@ function localTodayRange() {
 
 const DOCUMENT_STATUS_OPTIONS = ["مفتوح", "قيد المراجعة", "ساري", "مغلق", "ملغي"];
 let dashboardMetricsRequestId = 0;
+let dashboardMetricsRefreshTimer = null;
+function scheduleDashboardMetricsRefresh(delay = 650) {
+    clearTimeout(dashboardMetricsRefreshTimer);
+    dashboardMetricsRefreshTimer = setTimeout(() => {
+        dashboardMetricsRefreshTimer = null;
+        void refreshFollowupSummary(true);
+    }, delay);
+}
 function invalidateDashboardMetrics() {
     followupSummaryCache = null;
     dashboardMetricsRequestId++;
@@ -3989,10 +4184,32 @@ async function updateDocumentStatus(documentId, newStatus) {
     const record = currentDocuments.find(row => String(row.id) === String(documentId));
     if (!record || !newStatus) return;
     const result = await db.from("business_documents").update({status:newStatus}).eq("id", documentId).eq("organization_id", currentOrganizationId);
-    if (result.error) { alert("فشل تغيير الحالة: " + result.error.message); renderCards(); return; }
+    if (result.error) { alert(friendlyErrorMessage(result.error, "تغيير حالة المستند")); renderCards(); return; }
     invalidateDashboardMetrics();
-    await loadDocuments();
-    await refreshFollowupSummary(true);
+    await loadDocuments(true);
+    scheduleDashboardMetricsRefresh();
+}
+
+/* جلب سجل واحد كاملًا فقط عند طلب التفاصيل أو التعديل أو مساعد المصدر. */
+async function getFullDocument(documentId) {
+    if (!currentOrganizationId) {
+        alert("لا توجد شركة محددة لتحميل المستند.");
+        return null;
+    }
+    const { data, error } = await db
+        .from("business_documents")
+        .select("*")
+        .eq("id", documentId)
+        .eq("organization_id", currentOrganizationId)
+        .single();
+    if (error || !data) {
+        console.error("تعذر تحميل المستند الكامل:", error);
+        alert("تعذر تحميل المستند. تحقق من الاتصال والصلاحية ثم حاول مرة أخرى.");
+        return null;
+    }
+    const index = currentDocuments.findIndex(row => String(row.id) === String(documentId));
+    if (index >= 0) currentDocuments[index] = { ...currentDocuments[index], ...data };
+    return data;
 }
 
 /* عرض البطاقات */
@@ -4028,10 +4245,21 @@ function renderCards() {
                 document.updated_at
                     ? new Date(document.updated_at).toLocaleString("ar-EG")
                     : createdTime;
+            const lastActivityDate = document.updated_at || document.created_at;
+            const lastActivityMs = lastActivityDate ? new Date(lastActivityDate).getTime() : NaN;
+            const ageDays = Number.isFinite(lastActivityMs)
+                ? Math.max(0, Math.floor((Date.now() - lastActivityMs) / 86400000))
+                : null;
+            const ageLabel = ageDays === null
+                ? "وقت التحديث غير متاح"
+                : ageDays === 0
+                    ? "تم التحديث اليوم"
+                    : ageDays === 1
+                        ? "آخر تحديث منذ يوم"
+                        : `آخر تحديث منذ ${ageDays.toLocaleString("ar-EG")} يومًا`;
 
-            const items = Array.isArray(document.items)
-                ? document.items
-                : [];
+            // البنود التفصيلية لا تُحمّل مع القائمة؛ يأتي اسم أول بند المحسوب فقط من قاعدة البيانات.
+            const items = [];
 
             const formatNumber = value => {
                 const number = Number(value || 0);
@@ -4065,9 +4293,15 @@ function renderCards() {
                             </div>
                         </div>
 
-                        <span class="status ${statusClass}">
-                            ${escapeHtml(document.status)}
-                        </span>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                            <span class="status ${statusClass}">
+                                ${escapeHtml(document.status)}
+                            </span>
+                            ${documentMissingFields(document).length ? `
+                                <span title="بيانات تحتاج إلى استكمال" style="display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#fff1e8;color:#a94412;border:1px solid #f2c7aa;font-size:.78rem;font-weight:700;white-space:nowrap;">
+                                    يحتاج استكمال
+                                </span>` : ""}
+                        </div>
                     </div>
 
                     <div class="card-data">
@@ -4092,69 +4326,20 @@ function renderCards() {
                         </div>
                     </div>
 
-                    ${items.length ? `
-                        <div class="card-items-wrap">
-                            <table class="card-items-table">
-                                <thead>
-                                    <tr>
-                                        <th class="card-item-index">م</th>
-                                        <th>البيان أو الصنف</th>
-                                        <th>الكمية</th>
-                                        <th>سعر الوحدة</th>
-                                        <th>إجمالي البند</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${items.map((item, index) => {
-                                        const lineTotal = Number(
-                                            item.total ??
-                                            Number(item.quantity || 0) * Number(item.price || 0)
-                                        );
+                    <div class="card-smart-summary">
+                        <span>عدد البنود <strong>${Number(document.business_document_item_count || 0).toLocaleString("ar-EG")}</strong></span>
+                        <span>الإجمالي <strong>${formatNumber(document.amount)}</strong></span>
+                        <span class="card-first-item" title="${escapeHtml(document.business_document_first_item_name || "")}">أول بند: <strong>${escapeHtml(document.business_document_first_item_name || (Number(document.business_document_item_count || 0) ? "غير مسمى" : "لا توجد بنود"))}</strong></span>
+                        <span class="card-age" title="${escapeHtml(updatedTime)}">${escapeHtml(ageLabel)}</span>
+                    </div>
 
-                                        return `
-                                            <tr>
-                                                <td class="card-item-index">${index + 1}</td>
-                                                <td>${escapeHtml(item.name || "—")}</td>
-                                                <td class="card-item-quantity">${formatArabicNumber(item.quantity ?? 0, 0, 6)}</td>
-                                                <td class="card-item-price">${formatNumber(item.price)}</td>
-                                                <td class="card-item-total">${formatNumber(lineTotal)}</td>
-                                            </tr>
-                                        `;
-                                    }).join("")}
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div class="card-total-box">
-                            <span>الإجمالي النهائي</span>
-                            <strong>${formatNumber(finalTotal)}</strong>
-                        </div>
-                    ` : `
-                        <div class="empty" style="padding:15px;margin-top:14px;">
-                            لا توجد بنود مسجلة.
-                        </div>
-                    `}
-
-                    ${(document.source_url || sourceGuideHasData(getSourceGuideFromNotes(document.notes).guide)) ? `
-                        <button type="button" class="source-guide-button" onclick="openSourceGuide('${document.id}')">مساعد الوصول إلى المصدر</button>
-                    ` : ""}
+                    <button type="button" class="source-guide-button" onclick="openSourceGuide('${document.id}')">مساعد الوصول إلى المصدر</button>
 
                     <button
                         class="details-button"
                         onclick="openDetails('${document.id}')">
                         فتح التفاصيل
                     </button>
-
-                    <div class="card-status-control">
-                        <label for="card-status-${document.id}">الحالة</label>
-                        <select id="card-status-${document.id}" onchange="updateDocumentStatus('${document.id}', this.value)">
-                            ${["مفتوح","قيد المراجعة","ساري","مغلق","ملغي"].map(status => `<option value="${status}" ${status === document.status ? "selected" : ""}>${status}</option>`).join("")}
-                        </select>
-                    </div>
-
-                    ${(() => { const missing = documentMissingFields(document); return missing.length
-                        ? `<div class="data-quality-box"><strong>بيانات ناقصة:</strong> ${missing.map(item => escapeHtml(item)).join("، ")}<br><button type="button" class="secondary-button" style="padding:6px 9px;margin-top:7px;font-size:.72rem;" onclick="startEditDocument('${document.id}')">استكمال البيانات</button></div>`
-                        : `<div class="data-quality-box complete">البيانات الأساسية مكتملة</div>`; })()}
 
                     <button
                         type="button"
@@ -4174,6 +4359,15 @@ function renderCards() {
                         تعديل المستند
                     </button>
 
+                    <div class="card-status-control">
+                        <label for="card-status-${document.id}">الحالة</label>
+                        <select id="card-status-${document.id}" onchange="updateDocumentStatus('${document.id}', this.value)">
+                            ${["مفتوح","قيد المراجعة","ساري","مغلق","ملغي"].map(status => `<option value="${status}" ${status === document.status ? "selected" : ""}>${status}</option>`).join("")}
+                        </select>
+                    </div>
+
+                    ${(() => { const advice = documentActionAdvice(document, ageDays); return `<div class="data-quality-box ${documentMissingFields(document).length ? "" : "complete"}"><strong>${escapeHtml(advice.title)}</strong><div style="margin-top:5px;line-height:1.6;">${escapeHtml(advice.detail)}</div><div style="margin-top:8px;">${advice.button}</div></div>`; })()}
+
                     ${
                         currentOrganizationRole === "owner" ||
                         currentOrganizationRole === "admin" ||
@@ -4187,10 +4381,10 @@ function renderCards() {
                                         width:100%;
                                         margin-top:8px;
                                         padding:10px;
-                                        border:0;
                                         border-radius:8px;
-                                        background:#fbe9e7;
-                                        color:#b42318;
+                                        background:#fff;
+                                        color:#a12b24;
+                                        border:1px solid #e7c5c1;
                                         cursor:pointer;
                                     "
                                 >
@@ -4253,8 +4447,8 @@ function sourceLinkWithPage(url, guide) {
     if (String(guide.type).toLowerCase() === "pdf" && guide.page && !String(url).includes("#")) return `${url}#page=${encodeURIComponent(guide.page)}`;
     return url;
 }
-function openSourceGuide(documentId) {
-    const record = currentDocuments.find(row => String(row.id) === String(documentId));
+async function openSourceGuide(documentId) {
+    const record = await getFullDocument(documentId);
     if (!record) return;
     const parsed = getSourceGuideFromNotes(record.notes);
     const guide = parsed.guide || {};
@@ -4282,15 +4476,9 @@ async function copySourceGuide(documentId) {
     catch (error) { window.prompt("انسخ إرشاد الوصول", text); }
 }
 
-function startEditDocument(documentId) {
-    const record =
-        currentDocuments.find(
-            row => String(row.id) === String(documentId)
-        );
-
-    if (!record) {
-        return;
-    }
+async function startEditDocument(documentId) {
+    const record = await getFullDocument(documentId);
+    if (!record) return;
 
     editingDocumentId =
         record.id;
@@ -4426,11 +4614,14 @@ function renderAnalyticsDashboard(summary, filters) {
         {label:"بدون ملاحظات",value:Number(quality.no_notes||0)}
     ];
     const activeFilters = [filters.from && `من ${filters.from}`, filters.to && `إلى ${filters.to}`, filters.type, filters.status].filter(Boolean).join(" — ");
+    const monthlyCoverageNote = filters.from || filters.to
+        ? "النشاط الشهري محسوب ضمن الفترة المحددة."
+        : "افتراضيًا: يعرض الجدول آخر 24 شهرًا، والرسم آخر 12 شهرًا.";
     const currentMonth = monthlyEntries.length ? monthlyEntries[monthlyEntries.length-1] : {label:"—",value:0};
     const topType = types[0] || {label:"—",value:0};
     const topEntity = entities[0] || {label:"—",value:0};
     content.innerHTML = `${analyticsFilterControls(types,statuses,filters)}
-        <div class="analytics-filter-result">${activeFilters ? `نتيجة الفلترة: ${escapeHtml(activeFilters)}` : "التحليل على كل مستندات الشركة"} — الأرقام محسوبة داخل قاعدة البيانات.</div>
+        <div class="analytics-filter-result">${activeFilters ? `نتيجة الفلترة: ${escapeHtml(activeFilters)}` : "التحليل على كل مستندات الشركة"} — الأرقام محسوبة داخل قاعدة البيانات. ${monthlyCoverageNote}</div>
         <div class="analytics-kpis"><div class="analytics-kpi"><span>إجمالي المستندات</span><strong>${total.toLocaleString("ar-EG")}</strong></div><div class="analytics-kpi"><span>المستندات خلال آخر 30 يومًا</span><strong>${recentCount.toLocaleString("ar-EG")}</strong></div></div>
         <section class="analytics-panel"><h3>ملخص النشاط الذكي</h3><div class="analytics-financial-grid">
             <div class="analytics-financial-card"><span>أكثر نوع استخدامًا</span><strong>${escapeHtml(topType.label)} (${Number(topType.value||0).toLocaleString("ar-EG")})</strong></div>
@@ -4456,8 +4647,8 @@ async function loadAnalyticsSummary(filters = currentAnalyticsFilters()) {
         const updated = $("analytics-updated");
         if (updated) updated.textContent = `عدد السجلات: ${Number(summary.total_documents||0).toLocaleString("ar-EG")}`;
     } catch (error) {
-        console.error("Analytics error", error);
-        if (content) content.innerHTML = `<div class="smart-review-item critical"><strong>تعذر تحميل لوحة المتابعة</strong>تأكد من تشغيل SQL الخاص بدوال الأداء ثم تحقق من الاتصال والصلاحيات. ${escapeHtml(error.message || "")}</div>`;
+        const friendly = friendlyErrorMessage(error, "تحميل لوحة التحليلات");
+        if (content) content.innerHTML = `<div class="smart-review-item critical"><strong>تعذر تحميل لوحة التحليلات</strong>${escapeHtml(friendly)}</div>`;
     }
 }
 async function applyAnalyticsFilters() { await loadAnalyticsSummary(currentAnalyticsFilters()); }
@@ -4500,7 +4691,8 @@ async function runSmartReview() {
             });
         }
     } catch (error) {
-        issues.push({type:"critical", title:"خطأ في جدول البنود", text:error.message});
+        console.error("Document items review error", error);
+        issues.push({type:"critical", title:"تعذر قراءة جدول البنود", text:"تحقق من إدخال الكمية والسعر لكل بند ثم حاول مرة أخرى."});
     }
 
     const calculatedTotal = items.reduce((sum, item) => sum + Number(item.total || 0), 0);
@@ -4558,7 +4750,7 @@ if (!currentOrganizationId) {
         items = getItemsFromEditor();
     } catch (error) {
         message.style.color = "var(--red)";
-        message.textContent = error.message;
+        message.textContent = friendlyErrorMessage(error, "قراءة بنود المستند");
         return;
     }
     if (items.length === 0 && !quickEntryMode) {
@@ -4659,8 +4851,7 @@ if (editingDocumentId) {
 
     if (result.error) {
         message.style.color = "var(--red)";
-        message.textContent =
-            "فشل الحفظ: " + result.error.message;
+        message.textContent = friendlyErrorMessage(result.error, "حفظ المستند");
         return;
     }
 
@@ -4678,9 +4869,9 @@ if (editingDocumentId) {
 
     await loadFilters();
 
-    currentPage = 0;
-    await loadDocuments();
-    await refreshFollowupSummary(true);
+    resetDocumentPagination();
+    await loadDocuments(true);
+    scheduleDashboardMetricsRefresh();
 }
 
 /* مسح النموذج */
@@ -4797,14 +4988,9 @@ const SOURCE_GUIDE_START = "[[SOURCE_GUIDE_V1]]";
 const SOURCE_GUIDE_END = "[[/SOURCE_GUIDE_V1]]";
 
 
-function openDetails(id) {
-    const record = currentDocuments.find(
-        row => String(row.id) === String(id)
-    );
-
-    if (!record) {
-        return;
-    }
+async function openDetails(id) {
+    const record = await getFullDocument(id);
+    if (!record) return;
 
     currentDetailsRecord = record;
 
@@ -4878,29 +5064,8 @@ function openDetails(id) {
                         ${escapeHtml(record.entity_name || "—")}
                     </div>
                     <div class="details-info-cell">
-                        <span>نوع المستند</span>
-                        ${escapeHtml(record.document_type || "—")}
-                    </div>
-                    <div class="details-info-cell">
-                        <span>رقم المستند</span>
-                        ${escapeHtml(record.document_number || "—")}
-                    </div>
-                    <div class="details-info-cell">
                         <span>تاريخ المستند</span>
                         ${escapeHtml(record.document_date || "—")}
-                    </div>
-                    <div class="details-info-cell">
-                        <span>تاريخ التسجيل</span>
-                        ${record.created_at
-                            ? escapeHtml(new Date(record.created_at).toLocaleString("ar-EG"))
-                            : "—"}
-                    </div>
-                    <div class="details-info-cell">
-                        <span>الفترة</span>
-                        ${escapeHtml([
-                            record.period_from,
-                            record.period_to
-                        ].filter(Boolean).join(" — ") || "—")}
                     </div>
                 </div>
             </section>
@@ -4963,9 +5128,13 @@ function openDetails(id) {
                     `}
             </section>
 
-            <section class="details-section">
-                <h3 class="details-section-title">البيانات الإضافية والملاحظات</h3>
-                <div class="details-additional-grid">
+            <details class="details-extra-fold">
+                <summary>عرض المعلومات الإضافية والملاحظات</summary>
+                <section class="details-section">
+                    <h3 class="details-section-title">بيانات إدارية ومصدر المستند</h3>
+                    <div class="details-additional-grid">
+                        <div class="details-additional-cell"><span>تاريخ التسجيل</span>${record.created_at ? escapeHtml(new Date(record.created_at).toLocaleString("ar-EG")) : "—"}</div>
+                        <div class="details-additional-cell"><span>الفترة</span>${escapeHtml([record.period_from, record.period_to].filter(Boolean).join(" — ") || "—")}</div>
                     <div class="details-additional-cell">
                         <span>رابط المصدر أو المرفق</span>
                         ${record.source_url
@@ -4991,7 +5160,8 @@ function openDetails(id) {
                     <span class="details-notes-label">ملاحظات وشروط</span>
                     ${escapeHtml(cleanRecordNotes || "لا توجد ملاحظات أو شروط")}
                 </div>
-            </section>
+                </section>
+            </details>
 
             ${record.conclusion_text ? (() => { const conclusion = parseConclusionText(record.conclusion_text); const style = conclusion.style === "normal" ? "font-weight:400;text-decoration:none;" : normalizeTextStyle(conclusion.style); return conclusion.text ? `<div class="print-conclusion" style="text-align:${normalizeTextAlign(conclusion.align)};${style}${conclusion.size === "large" ? "font-size:1.2em;" : ""}">${escapeHtml(conclusion.text)}</div>` : ""; })() : ""}
             ${hasFooterParts ? `
@@ -5014,12 +5184,12 @@ function closeDetails() {
 function applyFilters() {
     activeQuickFilter = "all";
     document.querySelectorAll("[data-quick-filter]").forEach(button => button.classList.remove("active"));
-    currentPage = 0;
+    resetDocumentPagination();
 
     $("filter-message").textContent =
         "تم تطبيق الفلترة";
 
-    loadDocuments();
+    loadDocuments(true);
 }
 
 /* عرض كل المستندات مع بقاء التقسيم */
@@ -5037,19 +5207,29 @@ function showAllDocuments() {
     $("filter-month").value = "";
     $("filter-year").value = "";
 
-    currentPage = 0;
+    resetDocumentPagination();
 
     $("filter-message").textContent =
         "تم عرض كل المستندات";
 
-    loadDocuments();
+    loadDocuments(true);
 }
 
 /* تغيير الصفحة */
 function changePage(number) {
     if (number > 0 && !hasNextDocumentPage) return;
+    if (number > 0 && canUseCursorPagination()) {
+        const lastRow = currentDocuments[currentDocuments.length - 1];
+        const cursor = makeDocumentCursor(lastRow);
+        if (!cursor) {
+            console.warn("Unsupported primary-key format; using offset pagination for this view.");
+            cursorPaginationDisabledForView = true;
+        } else {
+            documentPageCursors[currentPage + 1] = cursor;
+        }
+    }
     currentPage = Math.max(0, currentPage + number);
-    loadDocuments();
+    loadDocuments(true);
 }
 
 /* البحث السريع 450ms؛ Enter يطلب بحثًا موسعًا. الطلب الجاري يُبطل فور الكتابة. */
@@ -5058,7 +5238,7 @@ function scheduleDatabaseSearch(immediate = false, expanded = false) {
     clearTimeout(databaseSearchTimer);
     expandedDatabaseSearch = expanded;
     documentsLoadRequestId++;
-    const runSearch = () => { currentPage = 0; loadDocuments(); };
+    const runSearch = () => { resetDocumentPagination(); loadDocuments(true); };
     if (immediate) runSearch();
     else {
         setListLoadingStatus("سيبدأ البحث بمجرد توقفك عن الكتابة", true);
@@ -5076,8 +5256,8 @@ $("search-text").addEventListener("keydown", event => {
 $("page-size").addEventListener(
     "change",
     () => {
-    currentPage = 0;
-    loadDocuments();
+    resetDocumentPagination();
+    loadDocuments(true);
 }
 );
 
@@ -5085,8 +5265,8 @@ $("sort-documents").addEventListener(
     "change",
     () => {
         activeSort = $("sort-documents").value || "newest";
-        currentPage = 0;
-        loadDocuments();
+        resetDocumentPagination();
+        loadDocuments(true);
     }
 );
 
@@ -5121,8 +5301,7 @@ if (organizationId) {
 
     await loadFilters();
     await loadDocuments();
-    await refreshFollowupSummary(true);
-    await loadTodayOperations();
+    scheduleDashboardMetricsRefresh(0);
 }
 else {
     document
@@ -5132,10 +5311,7 @@ else {
 
 
     } catch (error) {
-        console.error(error);
-
-        $("connection").textContent =
-            error.message;
+        $("connection").textContent = friendlyErrorMessage(error, "بدء التطبيق");
 
         await db.auth.signOut();
 
@@ -5248,8 +5424,7 @@ if (saveCompanyButton) {
                 message.style.color =
                     "#b42318";
 
-                message.textContent =
-                    result.error.message;
+                message.textContent = friendlyErrorMessage(result.error, "إنشاء الشركة");
 
                 return;
             }
@@ -5388,7 +5563,7 @@ async function loadOrganizationMembers() {
                 button.disabled = false;
                 if (message) {
                     message.style.color = "#b42318";
-                    message.textContent = "لم تتم إزالة العضوية: " + (error.message || "حدث خطأ غير متوقع");
+                    message.textContent = friendlyErrorMessage(error, "إزالة عضوية الموظف");
                 }
             }
         });
@@ -5432,10 +5607,7 @@ document
                     checkbox.checked =
                         !newValue;
 
-                    alert(
-                        "فشل تغيير صلاحية الحذف: " +
-                        result.error.message
-                    );
+                    alert(friendlyErrorMessage(result.error, "تغيير صلاحية الحذف"));
 
                     return;
                 }
@@ -5583,8 +5755,7 @@ if (addEmployeeButton) {
                 message.style.color =
                     "#b42318";
 
-                message.textContent =
-                    result.error.message;
+                message.textContent = friendlyErrorMessage(result.error, "إضافة الموظف");
 
                 return;
             }
