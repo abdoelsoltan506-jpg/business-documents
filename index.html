@@ -6,7 +6,9 @@
 
 <title>مركز مستندات الأعمال</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-
+
+js@2"></script>
 
 <style>
 :root {
@@ -123,10 +125,14 @@ textarea {
     background: white;
     color: var(--text);
 }
-.panel input:not([type="checkbox"]):not([type="radio"]), .panel select, .panel textarea {
+.panel input:not([type="checkbox"]):not([type="radio"]), .panel select, .panel 
+
+textarea {
     background-color:#f2f7ff;
     border-color:#c7d5e6;
-    transition:background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+    transition:background-color .15s ease, border-color .15s ease, box-
+
+shadow .15s ease;
 }
 .panel textarea { background-color:#fffaf0; }
 .panel input:focus, .panel select:focus, .panel textarea:focus {
@@ -135,7 +141,9 @@ textarea {
     border-color:#3977c3;
     box-shadow:0 0 0 3px rgba(57,119,195,.16);
 }
-.search-help { display:block; margin-top:6px; color:#526176; font-size:.75rem; line-height:1.6; }
+.search-help { display:block; margin-top:6px; color:#526176; font-
+
+size:.75rem; line-height:1.6; }
 
 
 textarea {
@@ -194,7 +202,9 @@ button {
     border-radius:16px;
     padding:18px;
     box-shadow:0 5px 16px rgba(24,46,72,.09);
-    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s 
+
+ease;
 }
 .card:hover {
     transform:translateY(-3px);
@@ -209,10 +219,20 @@ button {
     border-bottom:1px solid rgba(38,55,77,.12);
 }
 .card .document-type { line-height:1.5; }
-.card .document-number { display:inline-block; margin-top:7px; padding:3px 8px; border-radius:6px; background:rgba(255,255,255,.78); color:#3f4d60; }
-.card .status { padding:6px 10px; font-weight:700; letter-spacing:.01em; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+.card .document-number { display:inline-block; margin-top:7px; padding:3px 
+
+8px; border-radius:6px; background:rgba(255,255,255,.78); color:#3f4d60; 
+
+}
+.card .status { padding:6px 10px; font-weight:700; letter-spacing:.01em; 
+
+box-shadow:0 1px 2px rgba(0,0,0,.08); }
 .card-data { gap:12px; }
-.card-data > div { min-width:0; padding:9px 10px; border:1px solid rgba(38,55,77,.08); border-radius:10px; background:rgba(255,255,255,.72); overflow-wrap:anywhere; }
+.card-data > div { min-width:0; padding:9px 10px; border:1px solid rgba
+
+(38,55,77,.08); border-radius:10px; background:rgba(255,255,255,.72); 
+
+overflow-wrap:anywhere; }
 .card-data span { color:#526176; font-weight:600; }
 .card .amount { color:#143c72; }
 .card .details-button { margin-top:auto; }
@@ -221,7 +241,9 @@ button {
 .card.card-valid { border-right-color:#218347; background:#e8f5e9; }
 .card.card-closed { border-right-color:#667085; background:#edf0f4; }
 .card.card-cancelled { border-right-color:#c62828; background:#fdebec; }
-@media (prefers-reduced-motion:reduce) { .card { transition:none; } .card:hover { transform:none; } }
+@media (prefers-reduced-motion:reduce) { .card { transition:none; } 
+
+.card:hover { transform:none; } }
 @media print { .card { box-shadow:none; transform:none; } }
 
 .document-type {
@@ -256,33 +278,81 @@ button {
 .card.card-review { border-right:7px solid #c77700; background:#fff4db; }
 .card.card-valid { border-right:7px solid #218347; background:#e8f5e9; }
 .card.card-closed { border-right:7px solid #667085; background:#edf0f4; }
-.card.card-cancelled { border-right:7px solid #c62828; background:#fdebec; }
+.card.card-cancelled { border-right:7px solid #c62828; background:#fdebec; 
+
+}
 .status-summary-wrap { margin:0 0 14px; }
 .status-summary-note { margin:0 0 8px; color:#586579; font-size:13px; }
-.status-legend { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:5px 0; }
-.status-legend-item { display:inline-flex; align-items:center; gap:7px; color:#344054; font-size:.8rem; white-space:nowrap; }
-.status-legend-swatch { width:13px; height:13px; border-radius:3px; border:1px solid #0002; flex:none; }
-.status-legend-item[data-status="مفتوح"] .status-legend-swatch { background:#2563eb; }
-.status-legend-item[data-status="قيد المراجعة"] .status-legend-swatch { background:#c77700; }
-.status-legend-item[data-status="ساري"] .status-legend-swatch { background:#218347; }
-.status-legend-item[data-status="مغلق"] .status-legend-swatch { background:#667085; }
-.status-legend-item[data-status="ملغي"] .status-legend-swatch { background:#c62828; }
+.status-legend { display:flex; flex-wrap:wrap; align-items:center; gap:8px 
+
+16px; padding:5px 0; }
+.status-legend-item { display:inline-flex; align-items:center; gap:7px; 
+
+color:#344054; font-size:.8rem; white-space:nowrap; }
+.status-legend-swatch { width:13px; height:13px; border-radius:3px; 
+
+border:1px solid #0002; flex:none; }
+.status-legend-item[data-status="مفتوح"] .status-legend-swatch { 
+
+background:#2563eb; }
+.status-legend-item[data-status="قيد المراجعة"] .status-legend-swatch { 
+
+background:#c77700; }
+.status-legend-item[data-status="ساري"] .status-legend-swatch { 
+
+background:#218347; }
+.status-legend-item[data-status="مغلق"] .status-legend-swatch { 
+
+background:#667085; }
+.status-legend-item[data-status="ملغي"] .status-legend-swatch { 
+
+background:#c62828; }
 
 /* حركات تحميل خفيفة لإظهار أن الطلب يعمل؛ لا تتدخل في بيانات Supabase */
-.loading-status { min-height:28px; margin:0 0 9px; color:#35516f; font-size:.8rem; }
+.loading-status { min-height:28px; margin:0 0 9px; color:#35516f; font-
+
+size:.8rem; }
 .loading-status.hidden { display:none !important; }
 .loading-inline { display:inline-flex; align-items:center; gap:8px; }
-.loading-spinner { width:15px; height:15px; border:2px solid #c8d7e8; border-top-color:#2563eb; border-radius:50%; animation:loading-spin .75s linear infinite; flex:none; }
-.loading-dots::after { content:""; display:inline-block; width:1.2em; text-align:left; animation:loading-dots 1.2s steps(4,end) infinite; }
-.loading-skeleton-card { min-height:215px; padding:18px; border:1px solid #dce4ee; border-radius:16px; background:#fff; overflow:hidden; }
-.loading-skeleton-line { height:13px; margin:12px 0; border-radius:7px; background:linear-gradient(90deg,#edf2f7 25%,#f8fafc 38%,#edf2f7 62%); background-size:400% 100%; animation:loading-shimmer 1.25s ease infinite; }
+.loading-spinner { width:15px; height:15px; border:2px solid #c8d7e8; 
+
+border-top-color:#2563eb; border-radius:50%; animation:loading-spin .75s 
+
+linear infinite; flex:none; }
+.loading-dots::after { content:""; display:inline-block; width:1.2em; text-
+
+align:left; animation:loading-dots 1.2s steps(4,end) infinite; }
+.loading-skeleton-card { min-height:215px; padding:18px; border:1px solid 
+
+#dce4ee; border-radius:16px; background:#fff; overflow:hidden; }
+.loading-skeleton-line { height:13px; margin:12px 0; border-radius:7px; 
+
+background:linear-gradient(90deg,#edf2f7 25%,#f8fafc 38%,#edf2f7 62%); 
+
+background-size:400% 100%; animation:loading-shimmer 1.25s ease 
+
+infinite; }
 .loading-skeleton-line.short { width:45%; }
 .loading-skeleton-line.medium { width:70%; }
-.loading-skeleton-box { height:62px; margin-top:18px; border-radius:10px; background:linear-gradient(90deg,#edf2f7 25%,#f8fafc 38%,#edf2f7 62%); background-size:400% 100%; animation:loading-shimmer 1.25s ease infinite; }
+.loading-skeleton-box { height:62px; margin-top:18px; border-radius:10px; 
+
+background:linear-gradient(90deg,#edf2f7 25%,#f8fafc 38%,#edf2f7 62%); 
+
+background-size:400% 100%; animation:loading-shimmer 1.25s ease 
+
+infinite; }
 @keyframes loading-spin { to { transform:rotate(360deg); } }
-@keyframes loading-dots { 0% { content:""; } 25% { content:"."; } 50% { content:".."; } 75%,100% { content:"..."; } }
-@keyframes loading-shimmer { 0% { background-position:100% 0; } 100% { background-position:0 0; } }
-@media (prefers-reduced-motion:reduce) { .loading-spinner,.loading-dots::after,.loading-skeleton-line,.loading-skeleton-box { animation:none !important; } }
+@keyframes loading-dots { 0% { content:""; } 25% { content:"."; } 50% { 
+
+content:".."; } 75%,100% { content:"..."; } }
+@keyframes loading-shimmer { 0% { background-position:100% 0; } 100% { 
+
+background-position:0 0; } }
+@media (prefers-reduced-motion:reduce) { .loading-spinner,.loading-
+
+dots::after,.loading-skeleton-line,.loading-skeleton-box { animation:none !
+
+important; } }
 
 .card-data {
     border-top: 1px solid var(--line);
@@ -318,58 +388,114 @@ button {
 }
 
 /* إضافات تشغيلية: لا تغيّر تخطيط البطاقة الأساسي */
-.quick-entry-toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+.quick-entry-toolbar { display:flex; gap:8px; align-items:center; flex-
+
+wrap:wrap; margin-bottom:12px; }
 .quick-entry-note { color:var(--muted); font-size:.78rem; }
 .quick-entry-mode .quick-optional { display:none !important; }
 .followup-panel { background:linear-gradient(135deg,#ffffff,#f7fbff); }
-.followup-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
-.followup-card { border:1px solid var(--line); background:#fff; border-radius:11px; padding:12px; text-align:right; cursor:pointer; transition:.15s; }
+.followup-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; 
+
+}
+.followup-card { border:1px solid var(--line); background:#fff; border-
+
+radius:11px; padding:12px; text-align:right; cursor:pointer; transition:.15s; }
 .followup-card:hover { border-color:#93b4e8; transform:translateY(-1px); }
 .followup-card span { display:block; color:var(--muted); font-size:.72rem; }
-.followup-card strong { display:block; color:var(--navy); font-size:1.35rem; margin-top:5px; }
+.followup-card strong { display:block; color:var(--navy); font-size:1.35rem; 
+
+margin-top:5px; }
 .followup-card.warning strong { color:var(--orange); }
 .followup-card.priority-card { background:#fff7e6; border-color:#f1c36b; }
 .followup-card.priority-card strong { color:#a76500; }
 .activity-panel { margin-top:14px; }
 .activity-list { display:grid; gap:7px; }
-.activity-item { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:9px 10px; border:1px solid var(--line); border-radius:9px; background:#fff; font-size:.78rem; }
+.activity-item { display:flex; justify-content:space-between; gap:10px; align-
+
+items:center; padding:9px 10px; border:1px solid var(--line); border-
+
+radius:9px; background:#fff; font-size:.78rem; }
 .activity-item strong { color:var(--navy); }
-.activity-item span { color:var(--muted); font-size:.72rem; white-space:nowrap; }
+.activity-item span { color:var(--muted); font-size:.72rem; white-
+
+space:nowrap; }
 .activity-columns { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 .today-operations-panel { border-top:2px solid #d7e6f8; }
-.operation-card { border:1px solid var(--line); background:#fff; border-radius:11px; padding:12px; text-align:right; cursor:pointer; transition:.15s; }
+.operation-card { border:1px solid var(--line); background:#fff; border-
+
+radius:11px; padding:12px; text-align:right; cursor:pointer; transition:.15s; }
 .operation-card:hover { border-color:#93b4e8; transform:translateY(-1px); }
 .operation-card span { display:block; color:var(--muted); font-size:.72rem; }
-.operation-card strong { display:block; color:var(--navy); font-size:1.25rem; margin-top:5px; }
+.operation-card strong { display:block; color:var(--navy); font-size:1.25rem; 
+
+margin-top:5px; }
 .operation-card.new-operation strong { color:var(--green); }
 .operation-card.edit-operation strong { color:var(--blue); }
 .operation-card.status-operation strong { color:var(--orange); }
-.source-guide-editor { margin-top:10px; padding:12px; border:1px solid #d7e6f8; border-radius:10px; background:#f8fbff; }
-.source-guide-editor h4 { margin:0 0 8px; color:var(--navy); font-size:.86rem; }
-.source-guide-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-.source-help-button { border:1px solid #b7cde8; border-radius:7px; padding:6px 10px; background:#fff; color:var(--blue); cursor:pointer; font-weight:700; font-size:.74rem; }
-.source-guide-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
-.source-guide-button { width:100%; margin-top:10px; padding:10px; border:0; border-radius:8px; background:#fff3d6; color:#875a00; cursor:pointer; font-weight:bold; }
+.source-guide-editor { margin-top:10px; padding:12px; border:1px solid 
+
+#d7e6f8; border-radius:10px; background:#f8fbff; }
+.source-guide-editor h4 { margin:0 0 8px; color:var(--navy); font-size:.86rem; 
+
+}
+.source-guide-heading { display:flex; justify-content:space-between; align-
+
+items:center; gap:10px; flex-wrap:wrap; }
+.source-help-button { border:1px solid #b7cde8; border-radius:7px; 
+
+padding:6px 10px; background:#fff; color:var(--blue); cursor:pointer; font-
+
+weight:700; font-size:.74rem; }
+.source-guide-grid { display:grid; grid-template-columns:repeat(4,1fr); 
+
+gap:9px; }
+.source-guide-button { width:100%; margin-top:10px; padding:10px; 
+
+border:0; border-radius:8px; background:#fff3d6; color:#875a00; 
+
+cursor:pointer; font-weight:bold; }
 .source-guide-note { color:var(--muted); font-size:.72rem; margin-top:7px; }
 .source-guide-result { display:grid; gap:10px; }
-.source-guide-row { padding:10px; border:1px solid var(--line); border-radius:9px; background:#f8fbff; }
-.source-guide-row span { display:block; color:var(--muted); font-size:.72rem; margin-bottom:3px; }
+.source-guide-row { padding:10px; border:1px solid var(--line); border-
+
+radius:9px; background:#f8fbff; }
+.source-guide-row span { display:block; color:var(--muted); font-size:.72rem; 
+
+margin-bottom:3px; }
 .source-guide-row strong { color:var(--navy); word-break:break-word; }
-.source-guide-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-@media (max-width:760px) { .source-guide-grid { grid-template-columns:1fr 1fr; } }
+.source-guide-actions { display:flex; gap:8px; flex-wrap:wrap; margin-
+
+top:12px; }
+@media (max-width:760px) { .source-guide-grid { grid-template-columns:1fr 
+
+1fr; } }
 
 
-@media (max-width:760px) { .activity-columns { grid-template-columns:1fr; } }
+@media (max-width:760px) { .activity-columns { grid-template-columns:1fr; } 
+
+}
 
 .followup-card.danger strong { color:var(--red); }
-.card-status-control { margin-top:12px; display:flex; gap:8px; align-items:center; }
+.card-status-control { margin-top:12px; display:flex; gap:8px; align-
+
+items:center; }
 .card-status-control label { margin:0; white-space:nowrap; }
 .card-status-control select { padding:8px; }
-.data-quality-box { margin-top:12px; padding:10px; border-radius:9px; background:#fff8e8; border:1px solid #f3d79b; color:#7a5200; font-size:.76rem; }
-.data-quality-box.complete { background:#eefaf3; border-color:#b8e2c8; color:#146c43; }
+.data-quality-box { margin-top:12px; padding:10px; border-radius:9px; 
+
+background:#fff8e8; border:1px solid #f3d79b; color:#7a5200; font-
+
+size:.76rem; }
+.data-quality-box.complete { background:#eefaf3; border-color:#b8e2c8; 
+
+color:#146c43; }
 .quick-filter-bar { display:flex; gap:7px; flex-wrap:wrap; margin-top:12px; }
-.quick-filter-bar button { border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:20px; padding:8px 12px; font-size:.76rem; }
-.quick-filter-bar button.active { background:#e7f0ff; border-color:#8db0ec; color:#1d4ed8; font-weight:bold; }
+.quick-filter-bar button { border:1px solid var(--line); background:#fff; 
+
+color:var(--navy); border-radius:20px; padding:8px 12px; font-size:.76rem; }
+.quick-filter-bar button.active { background:#e7f0ff; border-color:#8db0ec; 
+
+color:#1d4ed8; font-weight:bold; }
 @media (max-width:760px) {
     .followup-grid { grid-template-columns:repeat(2,1fr); }
     .followup-card:last-child { grid-column:1 / -1; }
@@ -714,7 +840,11 @@ dialog::backdrop {
     }
 }
 .item-editor-row input { min-width:0; }
-@media (max-width:600px) { .item-editor-row { grid-template-columns:1fr 1fr !important; } .item-editor-row > div:first-child { grid-column:1 / -1; } .item-editor-row .remove-item-button { grid-column:1 / -1; width:100%; } }
+@media (max-width:600px) { .item-editor-row { grid-template-columns:1fr 
+
+1fr !important; } .item-editor-row > div:first-child { grid-column:1 / -1; } 
+
+.item-editor-row .remove-item-button { grid-column:1 / -1; width:100%; } }
 
 .item-name-input {
     width:100%;
@@ -911,13 +1041,39 @@ dialog::backdrop {
 }
 
 
-#header-text, #conclusion-text, #footer-text { min-height:78px; resize:vertical; line-height:1.8; white-space:pre-line; }
-.print-header, .print-footer, .print-conclusion { white-space:pre-line; line-height:1.9; overflow-wrap:anywhere; }
-.print-header { margin-bottom:16px; padding-bottom:12px; border-bottom:2px solid var(--navy); text-align:center; font-weight:bold; }
-.print-footer { margin-top:18px; padding-top:12px; border-top:2px solid var(--navy); text-align:center; color:var(--muted); font-size:.8rem; }
-.print-conclusion { margin-top:18px; padding:12px 0; text-align:right; font-weight:bold; }
-.amount-words-box { margin-top:12px; padding:12px 15px; background:#f8fafc; border:1px dashed #b9c9d9; border-radius:9px; line-height:1.9; }
-@media print { body { background:#fff !important; } header, .panel, .pagination, #cards, .modal-header, .print-button { display:none !important; } dialog#details-dialog { display:block !important; position:static; width:100%; max-width:none; border:0; padding:0; } dialog#details-dialog::backdrop { display:none; } dialog#details-dialog .modal { padding:0; box-shadow:none; } .print-header, .print-footer, .print-conclusion { display:block !important; } }
+#header-text, #conclusion-text, #footer-text { min-height:78px; 
+
+resize:vertical; line-height:1.8; white-space:pre-line; }
+.print-header, .print-footer, .print-conclusion { white-space:pre-line; line-
+
+height:1.9; overflow-wrap:anywhere; }
+.print-header { margin-bottom:16px; padding-bottom:12px; border-
+
+bottom:2px solid var(--navy); text-align:center; font-weight:bold; }
+.print-footer { margin-top:18px; padding-top:12px; border-top:2px solid var
+
+(--navy); text-align:center; color:var(--muted); font-size:.8rem; }
+.print-conclusion { margin-top:18px; padding:12px 0; text-align:right; font-
+
+weight:bold; }
+.amount-words-box { margin-top:12px; padding:12px 15px; 
+
+background:#f8fafc; border:1px dashed #b9c9d9; border-radius:9px; line-
+
+height:1.9; }
+@media print { body { background:#fff !important; } header, .panel, 
+
+.pagination, #cards, .modal-header, .print-button { display:none !important; 
+
+} dialog#details-dialog { display:block !important; position:static; 
+
+width:100%; max-width:none; border:0; padding:0; } dialog#details-
+
+dialog::backdrop { display:none; } dialog#details-dialog .modal { padding:0; 
+
+box-shadow:none; } .print-header, .print-footer, .print-conclusion { 
+
+display:block !important; } }
 
 /* صندوق موحّد متصل للإجمالي والمبلغ بالحروف */
 .details-totals-box {
@@ -1005,7 +1161,9 @@ dialog::backdrop {
 
 .details-total-row {
     display:grid;
-    grid-template-columns:minmax(110px,.8fr) minmax(260px,3fr) minmax(110px,1fr);
+    grid-template-columns:minmax(110px,.8fr) minmax(260px,3fr) minmax
+
+(110px,1fr);
     align-items:center;
     min-height:52px;
 }
@@ -1269,7 +1427,9 @@ dialog#details-dialog {
 
 @media (max-width:900px) {
     .item-editor-row {
-        grid-template-columns:minmax(260px,2fr) minmax(90px,1fr) minmax(120px,1fr) !important;
+        grid-template-columns:minmax(260px,2fr) minmax(90px,1fr) minmax
+
+(120px,1fr) !important;
     }
 
     .item-editor-row > div:first-child {
@@ -1311,13 +1471,21 @@ dialog#details-dialog {
 
 
 .print-fields-title { margin:4px 0 10px; color:var(--navy); font-size:1rem; }
-.print-parts-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.print-parts-grid { display:grid; grid-template-columns:repeat(3,1fr); 
+
+gap:12px; }
 .print-parts-grid textarea { min-height:82px; resize:vertical; }
 .print-parts-grid select { margin-top:6px; }
 .compatibility-note { display:block; margin-top:8px; color:var(--muted); }
-.print-three-parts { display:grid !important; grid-template-columns:repeat(3,1fr); gap:14px; text-align:initial !important; }
-.print-three-parts > div { min-width:0; white-space:pre-line; overflow-wrap:anywhere; }
-@media (max-width:700px) { .print-parts-grid, .print-three-parts { grid-template-columns:1fr; } }
+.print-three-parts { display:grid !important; grid-template-columns:repeat
+
+(3,1fr); gap:14px; text-align:initial !important; }
+.print-three-parts > div { min-width:0; white-space:pre-line; overflow-
+
+wrap:anywhere; }
+@media (max-width:700px) { .print-parts-grid, .print-three-parts { grid-
+
+template-columns:1fr; } }
 
 
 /* بطاقة التفاصيل فقط: عرض كامل مع تمرير داخلي عند طول المحتوى */
@@ -1650,62 +1818,130 @@ dialog#details-dialog[open] #modal-body {
 }
 
 
-.smart-review-modal { width:min(620px,92vw); max-height:88vh; overflow:auto; padding:22px; background:#fff; border-radius:14px; }
-.smart-review-summary { margin:14px 0; color:var(--navy); font-weight:700; }
+.smart-review-modal { width:min(620px,92vw); max-height:88vh; 
+
+overflow:auto; padding:22px; background:#fff; border-radius:14px; }
+.smart-review-summary { margin:14px 0; color:var(--navy); font-weight:700; 
+
+}
 .smart-review-list { display:grid; gap:9px; }
-.smart-review-item { padding:11px 13px; border-radius:9px; border:1px solid #dbe3ee; line-height:1.8; }
-.smart-review-item.ok { background:#effaf4; border-color:#b8e2c8; color:#166534; }
-.smart-review-item.warning { background:#fff8e7; border-color:#f1d18a; color:#855b00; }
-.smart-review-item.critical { background:#fff0ef; border-color:#efb4ae; color:#9b1c13; }
+.smart-review-item { padding:11px 13px; border-radius:9px; border:1px 
+
+solid #dbe3ee; line-height:1.8; }
+.smart-review-item.ok { background:#effaf4; border-color:#b8e2c8; 
+
+color:#166534; }
+.smart-review-item.warning { background:#fff8e7; border-color:#f1d18a; 
+
+color:#855b00; }
+.smart-review-item.critical { background:#fff0ef; border-color:#efb4ae; 
+
+color:#9b1c13; }
 .smart-review-item strong { display:block; margin-bottom:2px; }
-@media (max-width:600px) { .smart-review-modal { width:96vw; max-height:90vh; padding:14px; } }
+@media (max-width:600px) { .smart-review-modal { width:96vw; max-
+
+height:90vh; padding:14px; } }
 
 
-.analytics-modal { width:min(1100px,94vw); max-height:90vh; overflow:auto; padding:22px; background:#fff; border-radius:14px; }
+.analytics-modal { width:min(1100px,94vw); max-height:90vh; 
+
+overflow:auto; padding:22px; background:#fff; border-radius:14px; }
 .analytics-content { margin-top:16px; }
-.analytics-kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:18px; }
-.analytics-kpi { padding:16px; background:#f8fbff; border:1px solid #d5e2ef; border-radius:11px; }
-.analytics-kpi span { display:block; color:var(--muted); font-size:.78rem; margin-bottom:6px; }
+.analytics-kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; 
+
+margin-bottom:18px; }
+.analytics-kpi { padding:16px; background:#f8fbff; border:1px solid 
+
+#d5e2ef; border-radius:11px; }
+.analytics-kpi span { display:block; color:var(--muted); font-size:.78rem; 
+
+margin-bottom:6px; }
 .analytics-kpi strong { display:block; color:var(--navy); font-size:1.35rem; }
 .analytics-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.analytics-panel { border:1px solid var(--line); border-radius:12px; padding:15px; background:#fff; min-width:0; }
+.analytics-panel { border:1px solid var(--line); border-radius:12px; 
+
+padding:15px; background:#fff; min-width:0; }
 .analytics-panel h3 { margin:0 0 14px; color:var(--navy); font-size:.95rem; }
-.analytics-row { display:grid; grid-template-columns:minmax(100px,1fr) 2fr auto; align-items:center; gap:9px; margin:10px 0; font-size:.8rem; }
-.analytics-row-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.analytics-bar { height:12px; background:#edf2f7; border-radius:99px; overflow:hidden; }
-.analytics-bar span { display:block; height:100%; background:linear-gradient(90deg,#2563eb,#58a6ff); border-radius:99px; }
-.analytics-row-value { direction:ltr; white-space:nowrap; color:var(--navy); font-weight:700; }
+.analytics-row { display:grid; grid-template-columns:minmax(100px,1fr) 2fr 
+
+auto; align-items:center; gap:9px; margin:10px 0; font-size:.8rem; }
+.analytics-row-label { overflow:hidden; text-overflow:ellipsis; white-
+
+space:nowrap; }
+.analytics-bar { height:12px; background:#edf2f7; border-radius:99px; 
+
+overflow:hidden; }
+.analytics-bar span { display:block; height:100%; background:linear-
+
+gradient(90deg,#2563eb,#58a6ff); border-radius:99px; }
+.analytics-row-value { direction:ltr; white-space:nowrap; color:var(--navy); 
+
+font-weight:700; }
 .analytics-empty { color:var(--muted); font-size:.85rem; padding:15px 0; }
 @media (max-width:600px) {
     .analytics-modal { width:96vw; max-height:92vh; padding:14px; }
     .analytics-kpis, .analytics-grid { grid-template-columns:1fr; }
-    .analytics-row { grid-template-columns:95px 1fr auto; gap:6px; font-size:.74rem; }
+    .analytics-row { grid-template-columns:95px 1fr auto; gap:6px; font-
+
+size:.74rem; }
 }
 
 
-.analytics-financial-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0; }
-.analytics-financial-card { padding:12px; border:1px solid #e1e8f0; border-radius:10px; background:#fbfdff; }
-.analytics-financial-card span { display:block; color:var(--muted); font-size:.72rem; margin-bottom:5px; }
+.analytics-financial-grid { display:grid; grid-template-columns:repeat(4,1fr); 
+
+gap:10px; margin:14px 0; }
+.analytics-financial-card { padding:12px; border:1px solid #e1e8f0; border-
+
+radius:10px; background:#fbfdff; }
+.analytics-financial-card span { display:block; color:var(--muted); font-
+
+size:.72rem; margin-bottom:5px; }
 .analytics-financial-card strong { color:var(--navy); font-size:1rem; }
-.analytics-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
-.analytics-table { width:100%; min-width:620px; border-collapse:collapse; font-size:.78rem; }
-.analytics-table th, .analytics-table td { padding:9px 10px; border-bottom:1px solid #e5eaf0; text-align:right; white-space:nowrap; }
+.analytics-table-wrap { overflow-x:auto; border:1px solid var(--line); border-
+
+radius:10px; }
+.analytics-table { width:100%; min-width:620px; border-collapse:collapse; 
+
+font-size:.78rem; }
+.analytics-table th, .analytics-table td { padding:9px 10px; border-
+
+bottom:1px solid #e5eaf0; text-align:right; white-space:nowrap; }
 .analytics-table th { background:#f1f5f9; color:var(--navy); }
 .analytics-table tr:last-child td { border-bottom:0; }
-.analytics-table .number { direction:ltr; text-align:right; font-variant-numeric:tabular-nums; }
+.analytics-table .number { direction:ltr; text-align:right; font-variant-
+
+numeric:tabular-nums; }
 .analytics-share { min-width:120px; }
-.analytics-share-bar { display:inline-block; width:80px; height:8px; margin-left:6px; vertical-align:middle; background:#e8eef5; border-radius:99px; overflow:hidden; }
-.analytics-share-bar span { display:block; height:100%; background:#2563eb; border-radius:99px; }
-@media (max-width:600px) { .analytics-financial-grid { grid-template-columns:1fr 1fr; } }
+.analytics-share-bar { display:inline-block; width:80px; height:8px; margin-
+
+left:6px; vertical-align:middle; background:#e8eef5; border-radius:99px; 
+
+overflow:hidden; }
+.analytics-share-bar span { display:block; height:100%; 
+
+background:#2563eb; border-radius:99px; }
+@media (max-width:600px) { .analytics-financial-grid { grid-template-
+
+columns:1fr 1fr; } }
 
 
-.analytics-filter-bar { display:grid; grid-template-columns:repeat(4,1fr) auto; gap:9px; align-items:end; padding:12px; margin-bottom:10px; background:#f8fbff; border:1px solid #d5e2ef; border-radius:10px; }
+.analytics-filter-bar { display:grid; grid-template-columns:repeat(4,1fr) auto; 
+
+gap:9px; align-items:end; padding:12px; margin-bottom:10px; 
+
+background:#f8fbff; border:1px solid #d5e2ef; border-radius:10px; }
 .analytics-filter-bar label { margin-bottom:4px; }
 .analytics-filter-actions { display:flex; gap:6px; }
 .analytics-filter-actions button { padding:9px 12px; white-space:nowrap; }
-.analytics-filter-result { color:var(--muted); font-size:.76rem; margin:8px 0 14px; }
-@media (max-width:800px) { .analytics-filter-bar { grid-template-columns:1fr 1fr; } .analytics-filter-actions { grid-column:1 / -1; } }
-@media (max-width:600px) { .analytics-filter-bar { grid-template-columns:1fr; } .analytics-filter-actions { grid-column:auto; } }
+.analytics-filter-result { color:var(--muted); font-size:.76rem; margin:8px 0 
+
+14px; }
+@media (max-width:800px) { .analytics-filter-bar { grid-template-columns:1fr 
+
+1fr; } .analytics-filter-actions { grid-column:1 / -1; } }
+@media (max-width:600px) { .analytics-filter-bar { grid-template-
+
+columns:1fr; } .analytics-filter-actions { grid-column:auto; } }
 
 
 /* لوحة التحليلات مستقلة وكاملة الشاشة — الهاتف والكمبيوتر */
@@ -1736,11 +1972,19 @@ dialog#analytics-dialog[open] .analytics-modal {
     overflow-x:hidden;
 }
 @media (max-width:600px) {
-    dialog#analytics-dialog[open] { height:100dvh !important; max-height:100dvh !important; }
-    dialog#analytics-dialog[open] .analytics-modal { height:100dvh; padding:10px; }
+    dialog#analytics-dialog[open] { height:100dvh !important; max-
+
+height:100dvh !important; }
+    dialog#analytics-dialog[open] .analytics-modal { height:100dvh; 
+
+padding:10px; }
     dialog#analytics-dialog[open] .modal-header { flex-wrap:wrap; gap:8px; }
-    dialog#analytics-dialog[open] .modal-header h2 { flex:1 1 100%; font-size:1rem; }
-    dialog#analytics-dialog[open] .modal-header > div { width:100%; justify-content:space-between; }
+    dialog#analytics-dialog[open] .modal-header h2 { flex:1 1 100%; font-
+
+size:1rem; }
+    dialog#analytics-dialog[open] .modal-header > div { width:100%; justify-
+
+content:space-between; }
 }
 
 
@@ -1749,24 +1993,50 @@ dialog#analytics-dialog[open] .analytics-modal {
     html, body { width:100%; max-width:100%; overflow-x:hidden; }
     .container { width:100%; max-width:100%; padding:14px 10px; }
     .panel { width:100%; max-width:100%; padding:12px; }
-    .form-grid { width:100%; max-width:100%; grid-template-columns:1fr !important; gap:10px; }
-    .form-grid > div, .form-grid .full-width { width:100%; max-width:100%; min-width:0; grid-column:auto !important; }
-    .form-grid input, .form-grid select, .form-grid textarea { width:100%; max-width:100%; min-width:0; }
-    .items-section, #items-editor { width:100%; max-width:100%; min-width:0; }
-    .item-editor-row { width:100% !important; max-width:100%; min-width:0; grid-template-columns:1fr 1fr !important; }
+    .form-grid { width:100%; max-width:100%; grid-template-columns:1fr !
+
+important; gap:10px; }
+    .form-grid > div, .form-grid .full-width { width:100%; max-width:100%; 
+
+min-width:0; grid-column:auto !important; }
+    .form-grid input, .form-grid select, .form-grid textarea { width:100%; 
+
+max-width:100%; min-width:0; }
+    .items-section, #items-editor { width:100%; max-width:100%; min-width:0; 
+
+}
+    .item-editor-row { width:100% !important; max-width:100%; min-width:0; 
+
+grid-template-columns:1fr 1fr !important; }
     .item-editor-row > div { min-width:0; max-width:100%; }
-    .item-editor-row > div:first-child, .item-editor-row .remove-item-button { grid-column:1 / -1; }
-    .item-editor-row input, .item-editor-row textarea { max-width:100%; min-width:0; }
+    .item-editor-row > div:first-child, .item-editor-row .remove-item-button { 
+
+grid-column:1 / -1; }
+    .item-editor-row input, .item-editor-row textarea { max-width:100%; min-
+
+width:0; }
     .actions { width:100%; max-width:100%; }
     .actions button { max-width:100%; }
 }
 
 
-.card-smart-summary { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; align-items:center; padding:10px 12px; margin-top:12px; border-radius:10px; background:#f4f8f6; border:1px solid #dcebe3; font-size:.82rem; }
+.card-smart-summary { display:grid; grid-template-columns:1fr 1fr; gap:8px 
+
+10px; align-items:center; padding:10px 12px; margin-top:12px; border-
+
+radius:10px; background:#f4f8f6; border:1px solid #dcebe3; font-
+
+size:.82rem; }
 .card-smart-summary > span { min-width:0; overflow-wrap:anywhere; }
 .card-smart-summary strong { color:#183b2b; }
-.card-smart-summary .card-first-item { grid-column:1 / -1; padding-top:7px; border-top:1px solid #dcebe3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.card-smart-summary .card-age { grid-column:1 / -1; color:#526176; font-size:.78rem; }
+.card-smart-summary .card-first-item { grid-column:1 / -1; padding-top:7px; 
+
+border-top:1px solid #dcebe3; white-space:nowrap; overflow:hidden; text-
+
+overflow:ellipsis; }
+.card-smart-summary .card-age { grid-column:1 / -1; color:#526176; font-
+
+size:.78rem; }
 .card .edit-document-button { min-height:42px; }
 .card .delete-document-button { min-height:40px; }
 @media (max-width:600px) {
@@ -1775,24 +2045,111 @@ dialog#analytics-dialog[open] .analytics-modal {
     .card-header { gap:8px; }
     .card-data { grid-template-columns:1fr 1fr; gap:8px; }
     .card-smart-summary { gap:8px; padding:10px; }
-    .card .details-button, .card .edit-document-button, .card .delete-document-button { min-height:44px; }
+    .card .details-button, .card .edit-document-button, .card .delete-
+
+document-button { min-height:44px; }
     .card-status-control { align-items:stretch; }
     .card-status-control select { min-width:0; flex:1; }
 }
 
-.plain-language-guide { margin-top:12px; border:1px solid #d6e2ef; border-radius:10px; background:#f8fbff; color:#334155; }
-.plain-language-guide summary { padding:10px 12px; cursor:pointer; color:#1d4ed8; font-weight:700; font-size:.85rem; }
-.plain-language-guide-content { padding:0 14px 10px; line-height:1.65; font-size:.8rem; }
+.plain-language-guide { margin-top:12px; border:1px solid #d6e2ef; border-
+
+radius:10px; background:#f8fbff; color:#334155; }
+.plain-language-guide summary { padding:10px 12px; cursor:pointer; 
+
+color:#1d4ed8; font-weight:700; font-size:.85rem; }
+.plain-language-guide-content { padding:0 14px 10px; line-height:1.65; 
+
+font-size:.8rem; }
 .plain-language-guide-content p { margin:7px 0; }
 
-.details-extra-fold { margin:12px 0; border:1px solid #dbe4ee; border-radius:10px; background:#f8fafc; }
-.details-extra-fold > summary { cursor:pointer; padding:12px 14px; color:#334e68; font-weight:700; list-style-position:inside; }
+.details-extra-fold { margin:12px 0; border:1px solid #dbe4ee; border-
+
+radius:10px; background:#f8fafc; }
+.details-extra-fold > summary { cursor:pointer; padding:12px 14px; 
+
+color:#334e68; font-weight:700; list-style-position:inside; }
 .details-extra-fold[open] > summary { border-bottom:1px solid #dbe4ee; }
 .details-extra-fold .details-section { border:0; margin:0; }
 @media print {
   .details-extra-fold > summary { display:none !important; }
   .details-extra-fold:not([open]) > :not(summary) { display:block !important; }
 }
+
+.details-action-advice { margin:12px 0 16px; padding:13px 15px; border:1px 
+
+solid #cfe0f1; border-right:4px solid #3978b8; border-radius:10px; 
+
+background:#f4f8fc; color:#243b53; }
+.details-action-advice > div { margin-top:5px; line-height:1.7; }
+.details-action-advice .secondary-button { margin-top:9px; }
+@media print { .details-action-advice { display:none !important; } }
+
+.filter-search-box { margin-bottom:16px; padding:14px; border:1px solid 
+
+#d8e3ef; border-radius:12px; background:linear-gradient
+
+(135deg,#f7faff,#fff); }
+.filter-workspace { display:grid; grid-template-columns:minmax
+
+(270px,330px) minmax(250px,1fr); gap:16px; direction:rtl; align-items:start; 
+
+}
+.filter-list-column,.filter-settings-column { min-width:0; }
+.filter-list-column { display:flex; flex-direction:column; gap:9px; }
+.filter-column-heading { display:flex; flex-direction:column; gap:3px; 
+
+margin-bottom:3px; color:#17324d; }
+.filter-column-heading strong { font-size:.92rem; }
+.filter-column-heading span { color:#66788a; font-size:.74rem; line-
+
+height:1.5; }
+.filter-item { display:flex; flex-direction:column; gap:6px; padding:11px; 
+
+border:1px solid #dbe5ef; border-radius:10px; background:#fbfdff; box-
+
+shadow:0 2px 7px #17324d08; }
+.filter-item label,.filter-settings-column label { margin:0; color:#304b65; 
+
+font-weight:700; }
+.filter-item select,.filter-settings-column select { min-width:0; }
+.filter-single-button { align-self:flex-start; border:1px solid #bfd0e3; border-
+
+radius:7px; padding:7px 11px; background:#edf4fb; color:#244b72; font-
+
+size:.76rem; font-weight:700; transition:background .15s ease, transform 
+
+.15s ease; }
+.filter-single-button:hover { background:#dceafa; transform:translateY(-
+
+1px); }
+.filter-settings-column { padding:14px; border:1px solid #dbe5ef; border-
+
+radius:12px; background:#f7f9fc; }
+.filter-settings-column > label { display:block; margin:12px 0 6px; }
+.filter-page-size-note { display:flex; flex-direction:column; gap:5px; margin-
+
+top:16px; padding:11px; border-radius:9px; background:#fff; border:1px 
+
+solid #e1e8f0; color:#40566c; }
+.filter-page-size-note span { font-size:.76rem; }
+.filter-page-size-note strong { color:#17324d; font-size:1rem; }
+.filter-page-size-note small { color:#66788a; line-height:1.5; }
+.filter-main-actions { display:flex; gap:9px; align-items:center; flex-
+
+wrap:wrap; margin-top:15px; padding-top:13px; border-top:1px solid 
+
+#e4ebf2; }
+.filter-main-actions .primary-button { min-width:230px; }
+.filter-main-actions .message { flex:1 1 100%; }
+@media (max-width:760px) { .filter-workspace { grid-template-columns:1fr; } 
+
+.filter-list-column { order:0; } .filter-settings-column { order:1; } .filter-main-
+
+actions > button { width:100%; } .filter-main-actions .primary-button { min-
+
+width:0; } }
+
 </style>
 </head>
 
@@ -2263,7 +2620,9 @@ dialog#analytics-dialog[open] .analytics-modal {
     "
 ></span>
 
-<button type="button" class="secondary-button" onclick="scrollToDocumentResults()" style="margin-top:8px;">
+<button type="button" class="secondary-button" 
+
+onclick="scrollToDocumentResults()" style="margin-top:8px;">
     اذهب إلى البطاقات
 </button>
 
@@ -2298,8 +2657,12 @@ dialog#analytics-dialog[open] .analytics-modal {
 
     <h2>إدخال مستند جديد</h2>
     <div class="quick-entry-toolbar">
-        <button type="button" id="quick-entry-button" class="secondary-button" onclick="toggleQuickEntry()">إضافة سريعة</button>
-        <span id="quick-entry-note" class="quick-entry-note">تسجيل أولي سريع: النوع والرقم والجهة والحالة فقط، ويمكن استكمال البيانات لاحقًا.</span>
+        <button type="button" id="quick-entry-button" class="secondary-button" 
+
+onclick="toggleQuickEntry()">إضافة سريعة</button>
+        <span id="quick-entry-note" class="quick-entry-note">تسجيل أولي سريع: النوع 
+
+والرقم والجهة والحالة فقط، ويمكن استكمال البيانات لاحقًا.</span>
     </div>
 
     <div class="form-grid">
@@ -2347,7 +2710,9 @@ dialog#analytics-dialog[open] .analytics-modal {
 
         <div class="quick-optional">
             <label>القيمة</label>
-            <input id="amount" type="text" inputmode="decimal" dir="ltr" autocomplete="off" aria-label="القيمة بالأرقام العربية">
+            <input id="amount" type="text" inputmode="decimal" dir="ltr" 
+
+autocomplete="off" aria-label="القيمة بالأرقام العربية">
         </div>
 
         <div class="quick-optional">
@@ -2363,11 +2728,43 @@ dialog#analytics-dialog[open] .analytics-modal {
         <div class="full-width print-settings-section quick-optional">
             <h3 class="print-fields-title">الهيدر — ثلاثة أجزاء مستقلة</h3>
             <div class="print-parts-grid">
-                <div><label for="header-right">الهيدر الأيمن</label><textarea id="header-right" placeholder="اسم الشركة أو الشعار أو العنوان"></textarea><select id="header-right-style"><option value="normal">عادي</option><option value="bold">عريض</option><option value="underline">تحته خط</option><option value="bold-underline">عريض وتحته خط</option></select></div>
-                <div><label for="header-center">الهيدر الأوسط</label><textarea id="header-center" placeholder="عنوان المستند أو بيانات وسط الصفحة"></textarea><select id="header-center-style"><option value="normal">عادي</option><option value="bold" selected>عريض</option><option value="underline">تحته خط</option><option value="bold-underline">عريض وتحته خط</option></select></div>
-                <div><label for="header-left">الهيدر الأيسر</label><textarea id="header-left" placeholder="الهاتف أو البريد أو الفرع"></textarea><select id="header-left-style"><option value="normal">عادي</option><option value="bold">عريض</option><option value="underline">تحته خط</option><option value="bold-underline">عريض وتحته خط</option></select></div>
+                <div><label for="header-right">الهيدر الأيمن</label><textarea 
+
+id="header-right" placeholder="اسم الشركة أو الشعار أو العنوان"></textarea><select 
+
+id="header-right-style"><option value="normal">عادي</option><option 
+
+value="bold">عريض</option><option value="underline">تحته 
+
+خط</option><option value="bold-underline">عريض وتحته 
+
+خط</option></select></div>
+                <div><label for="header-center">الهيدر الأوسط</label><textarea 
+
+id="header-center" placeholder="عنوان المستند أو بيانات وسط 
+
+الصفحة"></textarea><select id="header-center-style"><option 
+
+value="normal">عادي</option><option value="bold" selected>
+
+عريض</option><option value="underline">تحته خط</option><option 
+
+value="bold-underline">عريض وتحته خط</option></select></div>
+                <div><label for="header-left">الهيدر الأيسر</label><textarea 
+
+id="header-left" placeholder="الهاتف أو البريد أو الفرع"></textarea><select 
+
+id="header-left-style"><option value="normal">عادي</option><option 
+
+value="bold">عريض</option><option value="underline">تحته 
+
+خط</option><option value="bold-underline">عريض وتحته 
+
+خط</option></select></div>
             </div>
-            <small class="compatibility-note">المستندات القديمة التي تحتوي على الهيدر السابق ستظهر تلقائيًا في الجزء الأوسط.</small>
+            <small class="compatibility-note">المستندات القديمة التي تحتوي على الهيدر السابق 
+
+ستظهر تلقائيًا في الجزء الأوسط.</small>
         </div>
 
         <div class="full-width quick-optional">
@@ -2401,18 +2798,34 @@ dialog#analytics-dialog[open] .analytics-modal {
                 </div>
             </div>
             <label for="intro-text">نص المقدمة</label>
-            <textarea id="intro-text" placeholder="مثال: يسعدنا أن نقدم لكم عرض السعر التالي..."></textarea>
+            <textarea id="intro-text" placeholder="مثال: يسعدنا أن نقدم لكم عرض السعر 
+
+التالي..."></textarea>
         </div>
 
         <div class="full-width items-section quick-optional">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;align-
+
+items:center;gap:10px;margin-bottom:10px;">
         <label style="margin:0;">بنود المستند</label>
-        <button type="button" class="secondary-button" onclick="addItemRow()" style="padding:7px 10px;font-size:.78rem;">+ إضافة بند</button>
+        <button type="button" class="secondary-button" onclick="addItemRow
+
+()" style="padding:7px 10px;font-size:.78rem;">+ إضافة بند</button>
     </div>
-    <div id="items-editor" style="display:flex;flex-direction:column;gap:10px;"></div>
-    <div style="margin-top:12px;padding:12px;background:#eef6ff;border:1px solid #cfe1f5;border-radius:9px;text-align:right;">
-        <span style="color:#64748b;font-size:.75rem;">الإجمالي النهائي المحسوب</span>
-        <strong id="items-total-preview" style="display:block;color:var(--blue);font-size:1.15rem;margin-top:4px;">0.00</strong>
+    <div id="items-editor" style="display:flex;flex-
+
+direction:column;gap:10px;"></div>
+    <div style="margin-
+
+top:12px;padding:12px;background:#eef6ff;border:1px solid 
+
+#cfe1f5;border-radius:9px;text-align:right;">
+        <span style="color:#64748b;font-size:.75rem;">الإجمالي النهائي 
+
+المحسوب</span>
+        <strong id="items-total-preview" style="display:block;color:var(--
+
+blue);font-size:1.15rem;margin-top:4px;">0.00</strong>
     </div>
 </div>
 
@@ -2424,7 +2837,9 @@ dialog#analytics-dialog[open] .analytics-modal {
         <div class="full-width quick-optional source-guide-editor">
             <div class="source-guide-heading">
                 <h4>مساعد الوصول إلى المصدر — إضافة اختيارية</h4>
-                <button type="button" class="source-help-button" onclick="openSourceGuideHelp()">تعليمات وأهمية الاستخدام</button>
+                <button type="button" class="source-help-button" 
+
+onclick="openSourceGuideHelp()">تعليمات وأهمية الاستخدام</button>
             </div>
             <div class="source-guide-grid">
                 <div>
@@ -2444,7 +2859,9 @@ dialog#analytics-dialog[open] .analytics-modal {
                 </div>
                 <div>
                     <label for="source-page">رقم الصفحة</label>
-                    <input id="source-page" inputmode="numeric" placeholder="مثال: 7">
+                    <input id="source-page" inputmode="numeric" placeholder="مثال: 
+
+7">
                 </div>
                 <div>
                     <label for="source-bookmark">اسم Bookmark في Word</label>
@@ -2460,10 +2877,14 @@ dialog#analytics-dialog[open] .analytics-modal {
                 </div>
                 <div class="full-width" style="grid-column:span 2;">
                     <label for="source-access-note">تعليمات إضافية للوصول</label>
-                    <input id="source-access-note" placeholder="مثال: يجب الاتصال بشبكة الشركة أو VPN">
+                    <input id="source-access-note" placeholder="مثال: يجب الاتصال بشبكة 
+
+الشركة أو VPN">
                 </div>
             </div>
-            <div class="source-guide-note">الرابط القديم يبقى كما هو. هذه الخانات تضيف إرشادًا فقط ولا تمنح صلاحية جديدة ولا ترفع الملف إلى النظام.</div>
+            <div class="source-guide-note">الرابط القديم يبقى كما هو. هذه الخانات تضيف إرشادًا 
+
+فقط ولا تمنح صلاحية جديدة ولا ترفع الملف إلى النظام.</div>
         </div>
 
         <div class="full-width quick-optional">
@@ -2502,17 +2923,49 @@ dialog#analytics-dialog[open] .analytics-modal {
                     </select>
                 </div>
             </div>
-            <textarea id="conclusion-text" placeholder="وتقبلوا فائق الاحترام والتقدير"></textarea>
+            <textarea id="conclusion-text" placeholder="وتقبلوا فائق الاحترام 
+
+والتقدير"></textarea>
         </div>
 
         <div class="full-width print-settings-section quick-optional">
             <h3 class="print-fields-title">الفوتر — ثلاثة أجزاء مستقلة</h3>
             <div class="print-parts-grid">
-                <div><label for="footer-right">الفوتر الأيمن</label><textarea id="footer-right" placeholder="العنوان أو الهاتف"></textarea><select id="footer-right-style"><option value="normal">عادي</option><option value="bold">عريض</option><option value="underline">تحته خط</option><option value="bold-underline">عريض وتحته خط</option></select></div>
-                <div><label for="footer-center">الفوتر الأوسط</label><textarea id="footer-center" placeholder="عبارة ختامية أو بيانات الشركة"></textarea><select id="footer-center-style"><option value="normal">عادي</option><option value="bold">عريض</option><option value="underline">تحته خط</option><option value="bold-underline">عريض وتحته خط</option></select></div>
-                <div><label for="footer-left">الفوتر الأيسر</label><textarea id="footer-left" placeholder="الرقم الضريبي أو البريد"></textarea><select id="footer-left-style"><option value="normal">عادي</option><option value="bold">عريض</option><option value="underline">تحته خط</option><option value="bold-underline">عريض وتحته خط</option></select></div>
+                <div><label for="footer-right">الفوتر الأيمن</label><textarea 
+
+id="footer-right" placeholder="العنوان أو الهاتف"></textarea><select id="footer-
+
+right-style"><option value="normal">عادي</option><option value="bold">
+
+عريض</option><option value="underline">تحته خط</option><option 
+
+value="bold-underline">عريض وتحته خط</option></select></div>
+                <div><label for="footer-center">الفوتر الأوسط</label><textarea 
+
+id="footer-center" placeholder="عبارة ختامية أو بيانات الشركة"></textarea><select 
+
+id="footer-center-style"><option value="normal">عادي</option><option 
+
+value="bold">عريض</option><option value="underline">تحته 
+
+خط</option><option value="bold-underline">عريض وتحته 
+
+خط</option></select></div>
+                <div><label for="footer-left">الفوتر الأيسر</label><textarea 
+
+id="footer-left" placeholder="الرقم الضريبي أو البريد"></textarea><select 
+
+id="footer-left-style"><option value="normal">عادي</option><option 
+
+value="bold">عريض</option><option value="underline">تحته 
+
+خط</option><option value="bold-underline">عريض وتحته 
+
+خط</option></select></div>
             </div>
-            <small class="compatibility-note">الفوتر القديم سيظهر تلقائيًا في الجزء الأوسط.</small>
+            <small class="compatibility-note">الفوتر القديم سيظهر تلقائيًا في الجزء 
+
+الأوسط.</small>
         </div>
     </div>
 
@@ -2521,7 +2974,9 @@ dialog#analytics-dialog[open] .analytics-modal {
             حفظ المستند
         </button>
 
-        <button class="secondary-button" type="button" onclick="runSmartReview()">
+        <button class="secondary-button" type="button" 
+
+onclick="runSmartReview()">
             مراجعة ذكية قبل الحفظ
         </button>
 
@@ -2539,63 +2994,62 @@ dialog#analytics-dialog[open] .analytics-modal {
 <section class="panel">
     <h2>البحث والفلترة</h2>
 
-    <div class="form-grid">
+    <div class="filter-search-box">
+        <label for="search-text">بحث في قاعدة البيانات</label>
+        <input id="search-text" type="search" autocomplete="off" 
 
-        <div class="full-width">
-            <label for="search-text">بحث في قاعدة البيانات</label>
-            <input
-                id="search-text"
-                type="search"
-                autocomplete="off"
-                placeholder="بحث سريع برقم المستند أو اسم الجهة — اضغط Enter للبحث الموسّع">
-            <small class="search-help">البحث السريع في رقم المستند والجهة عبر قاعدة البيانات كلها. اضغط Enter لتوسيع البحث ليشمل النوع والحالة والملاحظات. النتائج تُجلب على صفحات.</small>
+placeholder="ابحث برقم المستند أو اسم الجهة — اضغط Enter للبحث الموسّع">
+        <small class="search-help">يُجلب البحث على صفحات محدودة. اترك البحث فارغًا إن لم ترد 
+
+البحث النصي.</small>
+    </div>
+
+    <div class="filter-workspace">
+        <div class="filter-list-column" aria-label="قوائم الفلاتر">
+            <div class="filter-column-heading"><strong>الفلاتر</strong><span>طبّق 
+
+معيارًا واحدًا أو اجمع عدة معايير</span></div>
+            <div class="filter-item"><label for="filter-type">نوع 
+
+المستند</label><select id="filter-type"><option value="">اختر نوع المستند — 
+
+اختياري</option></select><button type="button" class="filter-single-button" 
+
+onclick="applySingleFilter('type')">تطبيق النوع فقط</button></div>
+            <div class="filter-item"><label for="filter-status">حالة 
+
+المستند</label><select id="filter-status"><option value="">اختر الحالة — 
+
+اختياري</option></select><button type="button" class="filter-single-button" 
+
+onclick="applySingleFilter('status')">تطبيق الحالة فقط</button></div>
+            <div class="filter-item"><label for="filter-year">السنة</label><select 
+
+id="filter-year"><option value="">اختر السنة — اختياري</option></select><button 
+
+type="button" class="filter-single-button" onclick="applySingleFilter
+
+('year')">تطبيق السنة فقط</button></div>
+            <div class="filter-item"><label for="filter-month">الشهر</label><select 
+
+id="filter-month"><option value="">اختر الشهر — 
+
+اختياري</option></select><button type="button" class="filter-single-button" 
+
+onclick="applySingleFilter('month')">تطبيق الشهر فقط</button></div>
+            <div class="filter-item"><label for="filter-day">اليوم</label><select 
+
+id="filter-day"><option value="">اختر اليوم — اختياري</option></select><button 
+
+type="button" class="filter-single-button" onclick="applySingleFilter('day')">
+
+تطبيق اليوم فقط</button></div>
         </div>
+        <aside class="filter-settings-column">
+            <div class="filter-column-heading"><strong>طريقة 
 
-        <div>
-            <label>نوع المستند</label>
-            <select id="filter-type">
-                <option value="">كل الأنواع</option>
-            </select>
-        </div>
-
-        <div>
-            <label>الحالة</label>
-            <select id="filter-status">
-                <option value="">كل الحالات</option>
-            </select>
-        </div>
-
-        <div>
-            <label>اليوم</label>
-            <select id="filter-day">
-                <option value="">كل الأيام</option>
-            </select>
-        </div>
-
-        <div>
-            <label>الشهر</label>
-            <select id="filter-month">
-                <option value="">كل الشهور</option>
-            </select>
-        </div>
-
-        <div>
-            <label>السنة</label>
-            <select id="filter-year">
-                <option value="">كل السنوات</option>
-            </select>
-        </div>
-
-        <div>
-            <label>بطاقات الصفحة</label>
-            <select id="page-size" aria-label="عدد البطاقات في الصفحة" disabled hidden>
-                <option value="10" selected>10</option>
-            </select>
-            <span class="page-size-fixed" id="page-size-label"></span>
-        </div>
-
-        <div>
-            <label>ترتيب المستندات</label>
+العرض</strong><span>تغيير الترتيب لا يحمّل كل السجلات</span></div>
+            <label for="sort-documents">ترتيب المستندات</label>
             <select id="sort-documents">
                 <option value="newest">تاريخ المستند: الأحدث أولًا (بلا تاريخ أخيرًا)</option>
                 <option value="oldest">تاريخ المستند: الأقدم أولًا (بلا تاريخ أخيرًا)</option>
@@ -2604,57 +3058,98 @@ dialog#analytics-dialog[open] .analytics-modal {
                 <option value="status">حسب الحالة أبجديًا، ثم تاريخ المستند الأحدث</option>
                 <option value="number">رقم المستند ثم الجهة تصاعديًا (الفارغ أولًا)</option>
             </select>
-        </div>
+            <div class="filter-page-size-note"><span>حجم الصفحة</span><strong 
 
+id="page-size-label"></strong><small>تظهر هذه الدفعة فقط، ويمكنك التنقل بين 
+
+الصفحات.</small><select id="page-size" aria-label="عدد البطاقات في الصفحة" 
+
+disabled hidden><option value="10" selected>10</option></select></div>
+        </aside>
     </div>
 
-    <div class="actions">
+    <div class="filter-main-actions">
+        <button class="primary-button" type="button" 
 
-        <button class="primary-button" onclick="applyFilters()">
-            تطبيق الفلترة
-        </button>
+onclick="applyAllSelectedFilters()">تطبيق الاختيارات المحددة معًا</button>
+        <button class="secondary-button" type="button" 
 
-        <button class="secondary-button" onclick="showAllDocuments()">
-            عرض الكل
-        </button>
+onclick="showAllDocuments()">مسح الاختيارات وعرض النتائج</button>
+        <span id="filter-message" class="message" role="status" aria-
 
-        <span id="filter-message" class="message"></span>
+live="polite"></span>
     </div>
     <div class="quick-filter-bar" aria-label="فلاتر جاهزة">
-        <button type="button" data-quick-filter="all" onclick="applyQuickFilter('all')">كل المستندات</button>
-        <button type="button" data-quick-filter="open" onclick="applyQuickFilter('open')">مفتوح</button>
-        <button type="button" data-quick-filter="review" onclick="applyQuickFilter('review')">قيد المراجعة</button>
-        <button type="button" data-quick-filter="incomplete" onclick="applyQuickFilter('incomplete')">البيانات الناقصة</button>
-        <button type="button" data-quick-filter="stale" onclick="applyQuickFilter('stale')">القديمة</button>
-        <button type="button" data-quick-filter="recent7" onclick="applyQuickFilter('recent7')">آخر 7 أيام</button>
-        <button type="button" data-quick-filter="recent" onclick="applyQuickFilter('recent')">آخر 30 يومًا</button>
-        <button type="button" data-quick-filter="priority" onclick="applyQuickFilter('priority')">الأولوية اليوم</button>
+        <button type="button" data-quick-filter="all" onclick="applyQuickFilter
+
+('all')">مسح الفلاتر</button>
+        <button type="button" data-quick-filter="open" 
+
+onclick="applyQuickFilter('open')">مفتوح</button>
+        <button type="button" data-quick-filter="review" 
+
+onclick="applyQuickFilter('review')">قيد المراجعة</button>
+        <button type="button" data-quick-filter="incomplete" 
+
+onclick="applyQuickFilter('incomplete')">البيانات الناقصة</button>
+        <button type="button" data-quick-filter="stale" 
+
+onclick="applyQuickFilter('stale')">القديمة</button>
+        <button type="button" data-quick-filter="recent7" 
+
+onclick="applyQuickFilter('recent7')">آخر 7 أيام</button>
+        <button type="button" data-quick-filter="recent" 
+
+onclick="applyQuickFilter('recent')">آخر 30 يومًا</button>
+        <button type="button" data-quick-filter="priority" 
+
+onclick="applyQuickFilter('priority')">الأولوية اليوم</button>
     </div>
     <details class="plain-language-guide">
         <summary>دليل سريع: ماذا يحدث عند اختيار هذه الأدوات؟</summary>
         <div class="plain-language-guide-content">
-            <p><strong>البحث:</strong> اكتب رقم المستند أو اسم الجهة؛ يبدأ البحث بعد توقفك قليلًا. اضغط Enter لتوسيع البحث إلى النوع والحالة والملاحظات، وقد يستغرق وقتًا أطول.</p>
-            <p><strong>الفلترة والترتيب:</strong> اختر ما تريد ثم اضغط «تطبيق الفلترة». ستنتقل تلقائيًا إلى النتائج. «عرض الكل» يمسح اختيارات الفلترة والبحث ويعرض القائمة من جديد.</p>
-            <p><strong>الفلاتر الجاهزة وملخص المتابعة:</strong> اضغط الحالة أو الفترة لعرض المستندات المطابقة فقط؛ تُصفّر بعض الفلاتر السابقة عند اختيار فلاتر عمليات اليوم.</p>
-            <p><strong>البطاقات والصفحات:</strong> تظهر النتائج في صفحات محدودة، لا تُنزّل كل مستندات الشركة إلى جهازك. «السابق» و«التالي» ينقلانك تلقائيًا إلى الصفحة الجديدة.</p>
-            <p><strong>الحالة:</strong> اختيار حالة من البطاقة يحفظها مباشرة في قاعدة البيانات. «التفاصيل» تعرض المستند كاملًا، و«تعديل» ينقلك إلى نموذج الإدخال.</p>
-            <p><strong>الحذف:</strong> الحذف نهائي ولا يمكن التراجع عنه؛ سيطلب التطبيق تأكيدك قبل التنفيذ.</p>
+            <p><strong>البحث:</strong> اكتب رقم المستند أو اسم الجهة؛ يبدأ البحث بعد توقفك قليلًا. 
+
+اضغط Enter لتوسيع البحث إلى النوع والحالة والملاحظات، وقد يستغرق وقتًا أطول.</p>
+            <p><strong>الفلاتر:</strong> اختر قيمة واضغط زرها لتطبيق هذا المعيار وحده. أو اختر 
+
+قيمًا من عدة قوائم واضغط «تطبيق الاختيارات المحددة معًا». ترك القائمة على «اختر…» يعني عدم استخدام هذا 
+
+المعيار. النتائج تبقى مقسمة إلى صفحات؛ ولا يعني مسح الفلاتر تنزيل كل السجلات دفعة واحدة.</p>
+            <p><strong>الاختصارات الجاهزة:</strong> اضغط الحالة أو الفترة لعرض المستندات 
+
+المطابقة؛ هذه اختصارات مستقلة عن قوائم الفلاتر العمودية.</p>
+            <p><strong>البطاقات والصفحات:</strong> تظهر النتائج في صفحات محدودة، لا تُنزّل كل 
+
+مستندات الشركة إلى جهازك. «السابق» و«التالي» ينقلانك تلقائيًا إلى الصفحة الجديدة.</p>
+            <p><strong>الحالة:</strong> اختيار حالة من البطاقة يحفظها مباشرة في قاعدة البيانات. «
+
+التفاصيل» تعرض المستند كاملًا، و«تعديل» ينقلك إلى نموذج الإدخال.</p>
+            <p><strong>الحذف:</strong> الحذف نهائي ولا يمكن التراجع عنه؛ سيطلب التطبيق تأكيدك 
+
+قبل التنفيذ.</p>
         </div>
     </details>
 </section>
 
-<div id="document-list-anchor" style="display:flex;justify-content:space-between;scroll-margin-top:16px;">
+<div id="document-list-anchor" style="display:flex;justify-content:space-
+
+between;scroll-margin-top:16px;">
     <h2 style="color:var(--navy);">
         المستندات
     </h2>
 
     <span id="document-count"></span>
 </div>
-<p id="list-loading-status" class="loading-status hidden" role="status" aria-live="polite"></p>
+<p id="list-loading-status" class="loading-status hidden" role="status" aria-
+
+live="polite"></p>
 
 <div class="status-summary-wrap">
     <p class="status-summary-note">دليل ألوان الحالات في البطاقات:</p>
-    <div id="document-status-summary" class="status-legend" role="list" aria-label="دليل ألوان حالات المستندات"></div>
+    <div id="document-status-summary" class="status-legend" role="list" 
+
+aria-label="دليل ألوان حالات المستندات"></div>
 </div>
 
 <section id="cards" class="cards">
@@ -2682,7 +3177,9 @@ dialog#analytics-dialog[open] .analytics-modal {
             <h2>لوحة متابعة نشاط المستندات وجودة البيانات</h2>
             <div style="display:flex;gap:8px;align-items:center;">
                 <span id="analytics-updated" class="message"></span>
-                <button class="close-button" type="button" onclick="closeAnalytics()">إغلاق</button>
+                <button class="close-button" type="button" 
+
+onclick="closeAnalytics()">إغلاق</button>
             </div>
         </div>
         <div id="analytics-content" class="analytics-content">
@@ -2696,12 +3193,16 @@ dialog#analytics-dialog[open] .analytics-modal {
     <div class="smart-review-modal">
         <div class="modal-header">
             <h2>مراجعة ذكية قبل الحفظ</h2>
-            <button class="close-button" type="button" onclick="closeSmartReview()">إغلاق</button>
+            <button class="close-button" type="button" 
+
+onclick="closeSmartReview()">إغلاق</button>
         </div>
         <p id="smart-review-summary" class="smart-review-summary"></p>
         <div id="smart-review-list" class="smart-review-list"></div>
         <div class="actions">
-            <button class="secondary-button" type="button" onclick="closeSmartReview()">العودة للتعديل</button>
+            <button class="secondary-button" type="button" 
+
+onclick="closeSmartReview()">العودة للتعديل</button>
         </div>
     </div>
 </dialog>
@@ -2715,7 +3216,9 @@ dialog#analytics-dialog[open] .analytics-modal {
             <h2 id="modal-title"></h2>
 
             <div style="display:flex;gap:8px;align-items:center;">
-                <button class="close-button" onclick="closeDetails()">إغلاق</button>
+                <button class="close-button" onclick="closeDetails()">
+
+إغلاق</button>
             </div>
         </div>
 
@@ -2728,7 +3231,9 @@ dialog#analytics-dialog[open] .analytics-modal {
     <div class="modal">
         <div class="modal-header">
             <h2>مساعد الوصول إلى المصدر</h2>
-            <button class="close-button" type="button" onclick="closeSourceGuide()">إغلاق</button>
+            <button class="close-button" type="button" 
+
+onclick="closeSourceGuide()">إغلاق</button>
         </div>
         <div id="source-guide-body"></div>
     </div>
@@ -2739,53 +3244,103 @@ dialog#analytics-dialog[open] .analytics-modal {
     <div class="modal">
         <div class="modal-header">
             <h2>دليل مساعد الوصول إلى المصدر وأهميته</h2>
-            <button class="close-button" type="button" onclick="closeSourceGuideHelp()">إغلاق</button>
+            <button class="close-button" type="button" 
+
+onclick="closeSourceGuideHelp()">إغلاق</button>
         </div>
         <div class="source-guide-result">
             <div class="source-guide-row">
                 <strong>ما قيمة هذه الميزة مستقبلًا؟</strong>
-                <div>هذه الميزة تحول البطاقة من مجرد اسم ورقم إلى «خريطة وصول» للمستند الأصلي. فائدتها تظهر عندما يكبر عدد الملفات، أو يتغير الموظفون، أو يحتاج المدير إلى مراجعة المصدر بسرعة، أو يعود الفريق إلى مستند بعد عدة أشهر.</div>
-                <div>هي لا تنافس Word أو Excel ولا تستبدلهما؛ بل تحفظ مكان المعلومة داخل الملف الأصلي وتقلل وقت البحث والتخمين وتكرار إنشاء نفس المستند.</div>
+                <div>هذه الميزة تحول البطاقة من مجرد اسم ورقم إلى «خريطة وصول» للمستند الأصلي. فائدتها 
+
+تظهر عندما يكبر عدد الملفات، أو يتغير الموظفون، أو يحتاج المدير إلى مراجعة المصدر بسرعة، أو يعود الفريق 
+
+إلى مستند بعد عدة أشهر.</div>
+                <div>هي لا تنافس Word أو Excel ولا تستبدلهما؛ بل تحفظ مكان المعلومة داخل الملف 
+
+الأصلي وتقلل وقت البحث والتخمين وتكرار إنشاء نفس المستند.</div>
             </div>
             <div class="source-guide-row">
                 <strong>كيف تستخدمها بطريقة صحيحة؟</strong>
                 <div>1. ضع الرابط القديم إن كان متاحًا.</div>
                 <div>2. اختر نوع المصدر.</div>
-                <div>3. اكتب موضع المعلومة: العنوان أو القسم، الصفحة، Bookmark، ورقة Excel، أو الخلية والنطاق.</div>
+                <div>3. اكتب موضع المعلومة: العنوان أو القسم، الصفحة، Bookmark، ورقة Excel، أو 
+
+الخلية والنطاق.</div>
                 <div>4. أضف شرط الوصول إن كان مطلوبًا، مثل الاتصال بشبكة الشركة أو VPN.</div>
                 <div>5. اكتب الإرشاد بحيث يفهمه موظف آخر لم يشارك في إنشاء المستند.</div>
             </div>
             <div class="source-guide-row">
                 <strong>Word — ما هو Bookmark وكيف نستخدمه؟</strong>
-                <div>الـ Bookmark هو اسم يضعه المستخدم داخل مستند Word على موضع محدد، مثل فقرة أو جدول أو توصية مهمة. وهو أدق من قول «اذهب إلى منتصف المستند».</div>
-                <div><b>طريقة إنشائه في Word:</b> حدّد العنوان أو الفقرة أو موضع الجدول، ثم افتح تبويب <b>Insert / إدراج</b>، واختر <b>Bookmark / ارتباط تشعبي مرجعي</b>، اكتب اسمًا واضحًا بلا مسافات مثل <b>توصيات_المشروع</b>، ثم اضغط <b>Add / إضافة</b>.</div>
-                <div><b>ماذا نسجل هنا؟</b> اكتب نفس اسم Bookmark في خانة «اسم Bookmark في Word»، واكتب عنوان القسم ورقم الصفحة كإرشاد احتياطي.</div>
-                <div><b>مهم:</b> وجود Bookmark لا يعني أن كل متصفح سيفتح Word عند هذا الموضع تلقائيًا. افتح الملف أولًا، ثم استخدم نافذة البحث أو أمر Go To داخل Word للعثور على الاسم. وقد تختلف النتيجة حسب مكان الملف وصلاحيات الجهاز.</div>
+                <div>الـ Bookmark هو اسم يضعه المستخدم داخل مستند Word على موضع محدد، مثل 
+
+فقرة أو جدول أو توصية مهمة. وهو أدق من قول «اذهب إلى منتصف المستند».</div>
+                <div><b>طريقة إنشائه في Word:</b> حدّد العنوان أو الفقرة أو موضع الجدول، ثم افتح 
+
+تبويب <b>Insert / إدراج</b>، واختر <b>Bookmark / ارتباط تشعبي مرجعي</b>، اكتب اسمًا 
+
+واضحًا بلا مسافات مثل <b>توصيات_المشروع</b>، ثم اضغط <b>Add / إضافة</b>.</div>
+                <div><b>ماذا نسجل هنا؟</b> اكتب نفس اسم Bookmark في خانة «اسم Bookmark 
+
+في Word»، واكتب عنوان القسم ورقم الصفحة كإرشاد احتياطي.</div>
+                <div><b>مهم:</b> وجود Bookmark لا يعني أن كل متصفح سيفتح Word عند هذا 
+
+الموضع تلقائيًا. افتح الملف أولًا، ثم استخدم نافذة البحث أو أمر Go To داخل Word للعثور على الاسم. وقد 
+
+تختلف النتيجة حسب مكان الملف وصلاحيات الجهاز.</div>
             </div>
             <div class="source-guide-row">
                 <strong>Excel — البديل العملي للـ Bookmark</strong>
-                <div>Excel لا يستخدم Bookmark بنفس مفهوم Word عادة. البديل الواضح هو الجمع بين <b>اسم ورقة العمل</b> و<b>عنوان الخلية أو النطاق</b>، مثل: ورقة «المبيعات»، الخلية <b>B27</b>، أو النطاق <b>B27:F40</b>.</div>
-                <div>إذا كانت الشركة تستخدم <b>Named Range / نطاقًا مسمى</b>، يمكن كتابة اسمه في خانة «تعليمات إضافية»، مثل <b>إجمالي_الربع_الثاني</b>. هذا يساعد المستخدم على استعمال مربع الاسم في Excel للوصول إلى الموضع بسرعة.</div>
-                <div><b>أفضل ممارسة:</b> لا تكتب «الجدول الأزرق» أو «أسفل الصفحة». اكتب اسم الورقة ورقم الخلية أو النطاق، لأن الصفوف والأعمدة قد تتغير مع الوقت.</div>
+                <div>Excel لا يستخدم Bookmark بنفس مفهوم Word عادة. البديل الواضح هو الجمع 
+
+بين <b>اسم ورقة العمل</b> و<b>عنوان الخلية أو النطاق</b>، مثل: ورقة «المبيعات»، الخلية 
+
+<b>B27</b>، أو النطاق <b>B27:F40</b>.</div>
+                <div>إذا كانت الشركة تستخدم <b>Named Range / نطاقًا مسمى</b>، يمكن كتابة 
+
+اسمه في خانة «تعليمات إضافية»، مثل <b>إجمالي_الربع_الثاني</b>. هذا يساعد المستخدم على استعمال مربع 
+
+الاسم في Excel للوصول إلى الموضع بسرعة.</div>
+                <div><b>أفضل ممارسة:</b> لا تكتب «الجدول الأزرق» أو «أسفل الصفحة». اكتب اسم 
+
+الورقة ورقم الخلية أو النطاق، لأن الصفوف والأعمدة قد تتغير مع الوقت.</div>
             </div>
             <div class="source-guide-row">
                 <strong>PDF والمصادر الأخرى</strong>
-                <div><b>PDF:</b> اكتب رقم الصفحة والعنوان. سيحاول النظام إضافة رقم الصفحة إلى الرابط، لكن الانتقال يعتمد على برنامج أو متصفح فتح PDF.</div>
-                <div><b>نظام داخلي أو SharePoint أو شبكة الشركة:</b> اكتب اسم النظام والمسار أو اسم المجلد، وأوضح هل يلزم VPN أو حساب شركة. النظام لا يتجاوز هذه الصلاحيات.</div>
-                <div><b>رابط محلي file:///:</b> يعمل عادة على الجهاز الذي يوجد عليه الملف فقط، لذلك ليس رابطًا تجاريًا عامًا بين أجهزة الشركة.</div>
+                <div><b>PDF:</b> اكتب رقم الصفحة والعنوان. سيحاول النظام إضافة رقم الصفحة إلى 
+
+الرابط، لكن الانتقال يعتمد على برنامج أو متصفح فتح PDF.</div>
+                <div><b>نظام داخلي أو SharePoint أو شبكة الشركة:</b> اكتب اسم النظام والمسار أو 
+
+اسم المجلد، وأوضح هل يلزم VPN أو حساب شركة. النظام لا يتجاوز هذه الصلاحيات.</div>
+                <div><b>رابط محلي file:///:</b> يعمل عادة على الجهاز الذي يوجد عليه الملف فقط، 
+
+لذلك ليس رابطًا تجاريًا عامًا بين أجهزة الشركة.</div>
             </div>
             <div class="source-guide-row">
                 <strong>مثال جاهز لإرشاد جيد</strong>
-                <div>المصدر: Word — القسم: التوصيات النهائية — الصفحة: 7 — Bookmark: توصيات_المشروع — يلزم فتح الملف من مجلد الشركة أو الاتصال بـ VPN.</div>
-                <div>ومثال Excel: ورقة «المبيعات الشهرية» — النطاق B27:F40 — النطاق المسمى: إجمالي_نوفمبر.</div>
+                <div>المصدر: Word — القسم: التوصيات النهائية — الصفحة: 7 — Bookmark: 
+
+توصيات_المشروع — يلزم فتح الملف من مجلد الشركة أو الاتصال بـ VPN.</div>
+                <div>ومثال Excel: ورقة «المبيعات الشهرية» — النطاق B27:F40 — النطاق المسمى: 
+
+إجمالي_نوفمبر.</div>
             </div>
             <div class="source-guide-row">
                 <strong>ما الذي لا يفعله هذا المساعد؟</strong>
-                <div>لا يرفع الملفات إلى قاعدة البيانات، ولا ينشئ نسخة احتياطية، ولا يمنح صلاحية جديدة، ولا يتجاوز حماية Word أو Excel أو SharePoint أو شبكة الشركة. الملفات الأصلية تبقى لدى الشركة، والمستخدم يجب أن يملك الصلاحية أصلًا.</div>
+                <div>لا يرفع الملفات إلى قاعدة البيانات، ولا ينشئ نسخة احتياطية، ولا يمنح صلاحية جديدة، ولا 
+
+يتجاوز حماية Word أو Excel أو SharePoint أو شبكة الشركة. الملفات الأصلية تبقى لدى الشركة، 
+
+والمستخدم يجب أن يملك الصلاحية أصلًا.</div>
             </div>
             <div class="source-guide-row">
                 <strong>قاعدة المراجعة المستقبلية</strong>
-                <div>عند نقل الملف أو إعادة تسمية ورقة Excel أو حذف Bookmark، عدّل إرشاد المصدر في البطاقة. راجع الإرشادات المهمة دوريًا حتى لا تصبح قديمة. وإذا لم يوجد موضع محدد، اكتب عنوان المستند والمجلد أو النظام بدل ترك الحقل غامضًا.</div>
+                <div>عند نقل الملف أو إعادة تسمية ورقة Excel أو حذف Bookmark، عدّل إرشاد المصدر 
+
+في البطاقة. راجع الإرشادات المهمة دوريًا حتى لا تصبح قديمة. وإذا لم يوجد موضع محدد، اكتب عنوان المستند 
+
+والمجلد أو النظام بدل ترك الحقل غامضًا.</div>
             </div>
         </div>
     </div>
@@ -2798,7 +3353,15 @@ const SUPABASE_URL =
     "https://jhnggomihzdtexiwtwwb.supabase.co";
 
 const SUPABASE_ANON_KEY =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impobmdnb21paHpkdGV4aXd0d3diIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4OTYwOTMsImV4cCI6MjEwOTQ3MjA5M30.TV0_1-wrXnQJG29HUZiEJQKxJcQdW3AyjITKhSgn0JQ";
+    
+
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZi
+
+I6Impobmdnb21paHpkdGV4aXd0d3diIiwicm9sZSI6ImFub24iLCJpYXQiOjE3
+
+OTM4OTYwOTMsImV4cCI6MjEwOTQ3MjA5M30.TV0_1-
+
+wrXnQJG29HUZiEJQKxJcQdW3AyjITKhSgn0JQ";
 
 
 const db = supabase.createClient(
@@ -2826,6 +3389,7 @@ let currentOrganizationRole = null;
 let currentCanDelete = false;
 let quickEntryMode = false;
 let activeQuickFilter = "all";
+let appliedFilterValues = {type:"", status:"", year:"", month:"", day:""};
 let activeSort = "newest";
 let followupSummaryCache = null;
 let followupSummaryRequest = 0;
@@ -2854,14 +3418,32 @@ function friendlyErrorMessage(error, action = "إتمام العملية") {
     console.error(`[${action}]`, error);
     const code = String(error?.code || "");
     const raw = String(error?.message || "").toLowerCase();
-    if (raw.includes("invalid login credentials") || code === "invalid_credentials") return "البريد الإلكتروني أو كلمة المرور غير صحيحة. راجع البيانات وحاول مرة أخرى.";
-    if (raw.includes("email not confirmed")) return "لم يتم تأكيد البريد الإلكتروني بعد. افتح رسالة التأكيد ثم حاول تسجيل الدخول.";
-    if (raw.includes("user already registered")) return "هذا البريد مسجل من قبل. جرّب تسجيل الدخول أو استعادة كلمة المرور.";
-    if (code === "23505") return "توجد بيانات مسجلة مسبقًا بهذه القيمة. راجع الرقم أو البريد وحاول مرة أخرى.";
-    if (["42501", "PGRST301", "PGRST302"].includes(code)) return "ليست لديك الصلاحية اللازمة لهذه العملية. تواصل مع مدير الشركة إذا كنت ترى أن هذا غير صحيح.";
-    if (raw.includes("failed to fetch") || raw.includes("network") || raw.includes("fetch")) return "تعذر الاتصال بالخدمة الآن. تحقق من الإنترنت ثم أعد المحاولة.";
-    if (code === "PGRST202" || code === "PGRST204") return "إعداد الخدمة لم يكتمل بعد. أبلغ مسؤول النظام ليتحقق من تحديث قاعدة البيانات.";
-    return `تعذر ${action} الآن. تحقق من الاتصال وحاول مرة أخرى. إذا استمرت المشكلة، تواصل مع مسؤول النظام.`;
+    if (raw.includes("invalid login credentials") || code === 
+
+"invalid_credentials") return "البريد الإلكتروني أو كلمة المرور غير صحيحة. راجع البيانات وحاول 
+
+مرة أخرى.";
+    if (raw.includes("email not confirmed")) return "لم يتم تأكيد البريد الإلكتروني بعد. افتح 
+
+رسالة التأكيد ثم حاول تسجيل الدخول.";
+    if (raw.includes("user already registered")) return "هذا البريد مسجل من قبل. جرّب 
+
+تسجيل الدخول أو استعادة كلمة المرور.";
+    if (code === "23505") return "توجد بيانات مسجلة مسبقًا بهذه القيمة. راجع الرقم أو البريد وحاول 
+
+مرة أخرى.";
+    if (["42501", "PGRST301", "PGRST302"].includes(code)) return "ليست لديك 
+
+الصلاحية اللازمة لهذه العملية. تواصل مع مدير الشركة إذا كنت ترى أن هذا غير صحيح.";
+    if (raw.includes("failed to fetch") || raw.includes("network") || 
+
+raw.includes("fetch")) return "تعذر الاتصال بالخدمة الآن. تحقق من الإنترنت ثم أعد المحاولة.";
+    if (code === "PGRST202" || code === "PGRST204") return "إعداد الخدمة لم يكتمل 
+
+بعد. أبلغ مسؤول النظام ليتحقق من تحديث قاعدة البيانات.";
+    return `تعذر ${action} الآن. تحقق من الاتصال وحاول مرة أخرى. إذا استمرت المشكلة، تواصل مع 
+
+مسؤول النظام.`;
 }
 
 function todayDate() {
@@ -3123,7 +3705,9 @@ async function updateUserPassword() {
         console.error(result.error);
 
         message.style.color = "#b42318";
-        message.textContent = friendlyErrorMessage(result.error, "تغيير كلمة المرور");
+        message.textContent = friendlyErrorMessage(result.error, "تغيير كلمة 
+
+المرور");
 
         return;
     }
@@ -3163,9 +3747,13 @@ function parseLocalizedNumber(value) {
     return Number.isFinite(number) ? number : NaN;
 }
 function arabicDigitInput(value) {
-    return String(value ?? "").replace(/[0-9]/g, digit => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]).replace(/\./g, "٫");
+    return String(value ?? "").replace(/[0-9]/g, digit => "٠١٢٣٤٥٦٧٨٩"[Number
+
+(digit)]).replace(/\./g, "٫");
 }
-function formatArabicNumber(value, minimumFractionDigits = 0, maximumFractionDigits = 2) {
+function formatArabicNumber(value, minimumFractionDigits = 0, 
+
+maximumFractionDigits = 2) {
     const number = Number(value);
     if (!Number.isFinite(number)) return "٠";
     return number.toLocaleString("ar-EG", {
@@ -3189,10 +3777,18 @@ function bindArabicNumberInput(input) {
 function calculateItemsTotal() {
     let total = 0;
     document.querySelectorAll(".item-editor-row").forEach(row => {
-        const quantity = parseLocalizedNumber(row.querySelector(".item-quantity-input").value);
-        const price = parseLocalizedNumber(row.querySelector(".item-price-input").value);
-        const lineTotal = (Number.isFinite(quantity) ? quantity : 0) * (Number.isFinite(price) ? price : 0);
-        row.querySelector(".item-line-total").textContent = formatArabicNumber(lineTotal, 2, 2);
+        const quantity = parseLocalizedNumber(row.querySelector(".item-
+
+quantity-input").value);
+        const price = parseLocalizedNumber(row.querySelector(".item-price-
+
+input").value);
+        const lineTotal = (Number.isFinite(quantity) ? quantity : 0) * 
+
+(Number.isFinite(price) ? price : 0);
+        row.querySelector(".item-line-total").textContent = formatArabicNumber
+
+(lineTotal, 2, 2);
         total += lineTotal;
     });
     const amount = $("amount");
@@ -3204,7 +3800,15 @@ function calculateItemsTotal() {
 function createItemRow(item = {}) {
     const row = document.createElement("div");
     row.className = "item-editor-row";
-    row.style.cssText = "display:grid;grid-template-columns:minmax(340px,3fr) minmax(95px,.75fr) minmax(130px,1fr) minmax(145px,1.1fr) auto;gap:10px;align-items:end;padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;";
+    row.style.cssText = "display:grid;grid-template-columns:minmax
+
+(340px,3fr) minmax(95px,.75fr) minmax(130px,1fr) minmax(145px,1.1fr) 
+
+auto;gap:10px;align-
+
+items:end;padding:14px;background:#f8fafc;border:1px solid 
+
+#e2e8f0;border-radius:10px;";
 
     row.innerHTML = `
         <div>
@@ -3246,7 +3850,9 @@ function createItemRow(item = {}) {
             <label>إجمالي البند</label>
             <strong
                 class="item-line-total"
-                style="display:block;padding:10px;color:var(--blue);background:#eef6ff;border-radius:8px;min-height:20px;"
+                style="display:block;padding:10px;color:var(--
+
+blue);background:#eef6ff;border-radius:8px;min-height:20px;"
             >
                 0.00
             </strong>
@@ -3298,14 +3904,26 @@ function createItemRow(item = {}) {
 
     return row;
 }
-function addItemRow(item = {}) { const editor = $("items-editor"); if (!editor) return; editor.appendChild(createItemRow(item)); calculateItemsTotal(); }
-function setItemsEditor(items) { const editor = $("items-editor"); if (!editor) return; editor.innerHTML = ""; if (!Array.isArray(items) || items.length === 0) addItemRow(); else items.forEach(item => editor.appendChild(createItemRow(item))); calculateItemsTotal(); }
+function addItemRow(item = {}) { const editor = $("items-editor"); if (!editor) 
+
+return; editor.appendChild(createItemRow(item)); calculateItemsTotal(); }
+function setItemsEditor(items) { const editor = $("items-editor"); if (!editor) 
+
+return; editor.innerHTML = ""; if (!Array.isArray(items) || items.length === 
+
+0) addItemRow(); else items.forEach(item => editor.appendChild
+
+(createItemRow(item))); calculateItemsTotal(); }
 function getItemsFromEditor() {
     const items = [];
     document.querySelectorAll(".item-editor-row").forEach(row => {
         const name = row.querySelector(".item-name-input").value.trim();
-        const quantity = parseLocalizedNumber(row.querySelector(".item-quantity-input").value);
-        const price = parseLocalizedNumber(row.querySelector(".item-price-input").value);
+        const quantity = parseLocalizedNumber(row.querySelector(".item-
+
+quantity-input").value);
+        const price = parseLocalizedNumber(row.querySelector(".item-price-
+
+input").value);
         if (!Number.isFinite(quantity) || !Number.isFinite(price)) {
             throw new Error("اكتب الكمية وسعر الوحدة بأرقام صحيحة، مثل ١٢ أو ١٢٫٥٠");
         }
@@ -3546,7 +4164,9 @@ function buildQuery() {
     business_document_first_item_name
 `, { count: "estimated" });
     // تضييق النطاق في PostgreSQL قبل الفلاتر؛ RLS يظل الحاجز الأمني الأساسي.
-    if (currentOrganizationId) query = query.eq("organization_id", currentOrganizationId);
+    if (currentOrganizationId) query = query.eq("organization_id", 
+
+currentOrganizationId);
     if (activeSort === "oldest") {
         query = query
             .order("document_date", { ascending: true, nullsFirst: false })
@@ -3583,27 +4203,38 @@ function buildQuery() {
     }
 
     const search = $("search-text").value.trim();
-    const type = $("filter-type").value;
-    const status = $("filter-status").value;
-    const day = $("filter-day").value;
-    const month = $("filter-month").value;
-    const year = $("filter-year").value;
+    // لا تُستخدم قيم القوائم قبل أن يعتمدها المستخدم بزر التطبيق.
+    const type = appliedFilterValues.type;
+    const status = appliedFilterValues.status;
+    const day = appliedFilterValues.day;
+    const month = appliedFilterValues.month;
+    const year = appliedFilterValues.year;
 
     if (search) {
-        const safeSearch = search.replace(/[(),%"\\]/g, " ").replace(/\s+/g, " ").trim();
+        const safeSearch = search.replace(/[(),%"\\]/g, " ").replace(/\s+/g, " 
+
+").trim();
         if (safeSearch) {
             const terms = [safeSearch];
             if (/^[0-9٠-٩۰-۹]+$/.test(safeSearch)) {
-                const western = safeSearch.replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+                const western = safeSearch.replace(/[٠-٩]/g, digit => String
+
+("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
                     .replace(/[۰-۹]/g, digit => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
-                const arabic = western.replace(/[0-9]/g, digit => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]);
+                const arabic = western.replace(/[0-9]/g, digit => 
+
+"٠١٢٣٤٥٦٧٨٩"[Number(digit)]);
                 if (!terms.includes(western)) terms.push(western);
                 if (!terms.includes(arabic)) terms.push(arabic);
             }
             const searchableColumns = expandedDatabaseSearch
-                ? ["document_number", "entity_name", "document_type", "status", "notes"]
+                ? ["document_number", "entity_name", "document_type", "status", 
+
+"notes"]
                 : ["document_number", "entity_name"];
-            const searchFilters = terms.flatMap(term => searchableColumns.map(column => `${column}.ilike.%${term}%`));
+            const searchFilters = terms.flatMap(term => 
+
+searchableColumns.map(column => `${column}.ilike.%${term}%`));
             query = query.or(searchFilters.join(","));
         }
     }
@@ -3618,7 +4249,9 @@ function buildQuery() {
     if (activeQuickFilter === "review") query = query.eq("status", "قيد المراجعة");
     if (activeQuickFilter === "recent" || activeQuickFilter === "recent7") {
         const cutoff = new Date();
-        cutoff.setDate(cutoff.getDate() - (activeQuickFilter === "recent7" ? 7 : 30));
+        cutoff.setDate(cutoff.getDate() - (activeQuickFilter === "recent7" ? 7 : 
+
+30));
         query = query.gte("document_date", cutoff.toISOString().slice(0, 10));
     }
     if (activeQuickFilter === "stale") {
@@ -3627,39 +4260,71 @@ function buildQuery() {
         query = query.lte("updated_at", cutoff.toISOString());
     }
     if (activeQuickFilter === "priority") {
-        // هذا OR يُنفّذ في Supabase لا في المتصفح؛ فروع الحالة والتاريخ تستفيد من فهارسها عند اختيار المخطط.
+        // هذا OR يُنفّذ في Supabase لا في المتصفح؛ فروع الحالة والتاريخ تستفيد من فهارسها عند 
+
+اختيار المخطط.
         const cutoff = new Date();
         cutoff.setDate(cutoff.getDate() - 30);
-        query = query.or(`status.eq.قيد المراجعة,updated_at.lte.${cutoff.toISOString()},document_number.is.null,entity_name.is.null`);
+        query = query.or(`status.eq.قيد المراجعة,updated_at.lte.
+
+${cutoff.toISOString()},document_number.is.null,entity_name.is.null`);
     }
-    if (["today-new","today-updated","today-incomplete","today-open","today-review","today-valid","today-closed","today-cancelled"].includes(activeQuickFilter)) {
+    if (["today-new","today-updated","today-incomplete","today-open","today-
+
+review","today-valid","today-closed","today-cancelled"].includes
+
+(activeQuickFilter)) {
         const range = localTodayRange();
-        if (activeQuickFilter === "today-new") query = query.gte("created_at", range.start).lt("created_at", range.end);
+        if (activeQuickFilter === "today-new") query = query.gte("created_at", 
+
+range.start).lt("created_at", range.end);
         else {
-            query = query.gte("updated_at", range.start).lt("updated_at", range.end);
-            const statuses = {"today-open":"مفتوح","today-review":"قيد المراجعة","today-valid":"ساري","today-closed":"مغلق","today-cancelled":"ملغي"};
-            if (statuses[activeQuickFilter]) query = query.eq("status", statuses[activeQuickFilter]);
-            if (activeQuickFilter === "today-incomplete") query = query.or("document_number.is.null,document_number.eq.\"\",entity_name.is.null,entity_name.eq.\"\",items.is.null,items.eq.[]");
+            query = query.gte("updated_at", range.start).lt("updated_at", 
+
+range.end);
+            const statuses = {"today-open":"مفتوح","today-review":"قيد 
+
+المراجعة","today-valid":"ساري","today-closed":"مغلق","today-cancelled":"ملغي"};
+            if (statuses[activeQuickFilter]) query = query.eq("status", statuses
+
+[activeQuickFilter]);
+            if (activeQuickFilter === "today-incomplete") query = query.or
+
+("document_number.is.null,document_number.eq.
+
+\"\",entity_name.is.null,entity_name.eq.\"\",items.is.null,items.eq.[]");
         }
     }
     if (activeQuickFilter === "incomplete") {
-        // التصفية تتم على الخادم؛ عدد الصفحة محدود، لكن فرع القيم الفارغة قد يحتاج فهرسًا جزئيًا إن أثبت EXPLAIN ذلك.
-        query = query.or("document_number.is.null,document_number.eq.\"\",entity_name.is.null,entity_name.eq.\"\",items.is.null,items.eq.[]");
+        // التصفية تتم على الخادم؛ عدد الصفحة محدود، لكن فرع القيم الفارغة قد يحتاج فهرسًا جزئيًا إن أثبت 
+
+EXPLAIN ذلك.
+        query = query.or("document_number.is.null,document_number.eq.
+
+\"\",entity_name.is.null,entity_name.eq.\"\",items.is.null,items.eq.[]");
     }
     return query;
 }
 
 /*
  * Keyset/cursor pagination for the common newest-first list.
- * Search and OR-heavy filters retain the existing offset pagination until separately tested.
+ * Search and OR-heavy filters retain the existing offset pagination until 
+
+separately tested.
  */
 function canUseCursorPagination() {
     const search = $("search-text")?.value.trim() || "";
-    const incompatibleQuickFilters = ["priority", "incomplete", "today-incomplete"];
-    return !cursorPaginationDisabledForView && activeSort === "newest" && !search && !incompatibleQuickFilters.includes(activeQuickFilter);
+    const incompatibleQuickFilters = ["priority", "incomplete", "today-
+
+incomplete"];
+    return !cursorPaginationDisabledForView && activeSort === "newest" && 
+
+!search && !incompatibleQuickFilters.includes(activeQuickFilter);
 }
 function makeDocumentCursor(row) {
-    if (!row || row.id === null || row.id === undefined || !/^(?:[0-9a-f-]{36}|\d+)$/i.test(String(row.id))) return null;
+    if (!row || row.id === null || row.id === undefined || !/^(?:[0-9a-f-]
+
+{36}|\d+)$/i.test(String(row.id))) return null;
     return {
         document_date: row.document_date || null,
         created_at: row.created_at || null,
@@ -3678,18 +4343,28 @@ function applyNewestDocumentCursor(query, cursor) {
         clauses.push("document_date.is.null");
         if (created) {
             if (!Number.isFinite(Date.parse(created))) return query;
-            clauses.push(`and(document_date.eq.${date},created_at.lt.${created})`);
+            clauses.push(`and(document_date.eq.${date},created_at.lt.
+
+${created})`);
             clauses.push(`and(document_date.eq.${date},created_at.is.null)`);
-            clauses.push(`and(document_date.eq.${date},created_at.eq.${created},id.gt.${id})`);
+            clauses.push(`and(document_date.eq.${date},created_at.eq.
+
+${created},id.gt.${id})`);
         } else {
-            clauses.push(`and(document_date.eq.${date},created_at.is.null,id.gt.${id})`);
+            clauses.push(`and(document_date.eq.
+
+${date},created_at.is.null,id.gt.${id})`);
         }
     } else {
-        clauses.push("and(document_date.is.null,created_at.is.null,id.gt." + id + ")");
+        clauses.push("and(document_date.is.null,created_at.is.null,id.gt." + id + 
+
+")");
         if (created) {
             if (!Number.isFinite(Date.parse(created))) return query;
             clauses.push(`and(document_date.is.null,created_at.lt.${created})`);
-            clauses.push(`and(document_date.is.null,created_at.eq.${created},id.gt.${id})`);
+            clauses.push(`and(document_date.is.null,created_at.eq.
+
+${created},id.gt.${id})`);
         }
     }
     return query.or(clauses.join(","));
@@ -3698,10 +4373,16 @@ function applyNewestDocumentCursor(query, cursor) {
 const DOCUMENT_PAGE_SIZE = 24;
 let listLoadingStatusTimer = null;
 function scrollToDocumentResults() {
-    const target = document.getElementById("document-list-anchor") || $("cards");
+    const target = document.getElementById("document-list-anchor") || 
+
+$("cards");
     if (!target) return;
-    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block: "start"});
+    const reducedMotion = window.matchMedia && window.matchMedia
+
+("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block: 
+
+"start"});
 }
 function setListLoadingStatus(text, loading = false, hideAfterMs = 0) {
     const element = $("list-loading-status");
@@ -3709,18 +4390,32 @@ function setListLoadingStatus(text, loading = false, hideAfterMs = 0) {
     clearTimeout(listLoadingStatusTimer);
     element.classList.remove("hidden");
     element.innerHTML = loading
-        ? `<span class="loading-inline"><span class="loading-spinner" aria-hidden="true"></span><span>${escapeHtml(text)}<span class="loading-dots"></span></span></span>`
+        ? `<span class="loading-inline"><span class="loading-spinner" aria-
+
+hidden="true"></span><span>${escapeHtml(text)}<span class="loading-
+
+dots"></span></span></span>`
         : escapeHtml(text);
-    if (hideAfterMs > 0) listLoadingStatusTimer = setTimeout(() => element.classList.add("hidden"), hideAfterMs);
+    if (hideAfterMs > 0) listLoadingStatusTimer = setTimeout(() => 
+
+element.classList.add("hidden"), hideAfterMs);
 }
 function renderDocumentLoadingSkeleton(count = 6) {
-    return Array.from({length:count}, () => `<div class="loading-skeleton-card" aria-hidden="true"><div class="loading-skeleton-line short"></div><div class="loading-skeleton-line medium"></div><div class="loading-skeleton-box"></div><div class="loading-skeleton-line"></div></div>`).join("");
+    return Array.from({length:count}, () => `<div class="loading-skeleton-card" 
+
+aria-hidden="true"><div class="loading-skeleton-line short"></div><div 
+
+class="loading-skeleton-line medium"></div><div class="loading-skeleton-
+
+box"></div><div class="loading-skeleton-line"></div></div>`).join("");
 }
 
 /* تحميل صفحة واحدة فقط مع سجل إضافي لمعرفة هل توجد صفحة تالية.
    عدد الإجمالي تقريبي من PostgreSQL، ولا ننتظر COUNT دقيقًا لكل صفحة. */
 async function loadDocuments(autoNavigate = false) {
-    if (typeof databaseSearchTimer !== "undefined" && databaseSearchTimer) {
+    if (typeof databaseSearchTimer !== "undefined" && 
+
+databaseSearchTimer) {
         clearTimeout(databaseSearchTimer);
         databaseSearchTimer = null;
     }
@@ -3729,7 +4424,9 @@ async function loadDocuments(autoNavigate = false) {
     const start = currentPage * pageSize;
     const end = start + pageSize; // pageSize + سجل احتياطي لمعرفة وجود الصفحة التالية
     setListLoadingStatus("يجري البحث في قاعدة البيانات وتحميل النتائج", true);
-    $("cards").innerHTML = renderDocumentLoadingSkeleton(Math.min(6, pageSize));
+    $("cards").innerHTML = renderDocumentLoadingSkeleton(Math.min(6, 
+
+pageSize));
     $("previous-button").disabled = true;
     $("next-button").disabled = true;
     let result;
@@ -3739,43 +4436,67 @@ async function loadDocuments(autoNavigate = false) {
         let query = buildQuery();
         if (cursorRequested) {
             const cursor = documentPageCursors[currentPage];
-            if (!cursor) throw new Error("Cursor position missing; retry with offset pagination.");
+            if (!cursor) throw new Error("Cursor position missing; retry with 
+
+offset pagination.");
             query = applyNewestDocumentCursor(query, cursor);
             result = await query.range(0, pageSize);
             const returned = result.data || [];
-            const duplicateCursor = returned.some(row => String(row.id) === String(cursor.id));
+            const duplicateCursor = returned.some(row => String(row.id) === 
+
+String(cursor.id));
             if (result.error || returned.length === 0 || duplicateCursor) {
-                console.warn("Cursor page was rejected or did not advance; falling back to offset pagination.", result.error || "empty/duplicate cursor page");
+                console.warn("Cursor page was rejected or did not advance; 
+
+falling back to offset pagination.", result.error || "empty/duplicate cursor 
+
+page");
                 cursorPaginationDisabledForView = true;
                 result = await buildQuery().range(start, end);
             }
         } else {
-            // Cursor mode for the first page starts at zero; other modes retain the existing offset behavior.
+            // Cursor mode for the first page starts at zero; other modes retain 
+
+the existing offset behavior.
             result = useCursorPagination
                 ? await query.range(0, pageSize)
                 : await query.range(start, end);
         }
     } catch (error) {
         if (cursorRequested) {
-            console.warn("Cursor request failed; retrying this page with the existing offset method.", error);
+            console.warn("Cursor request failed; retrying this page with the 
+
+existing offset method.", error);
             cursorPaginationDisabledForView = true;
             try {
                 result = await buildQuery().range(start, end);
             } catch (fallbackError) {
                 if (requestId !== documentsLoadRequestId) return;
                 hasNextDocumentPage = false;
-                const friendly = friendlyErrorMessage(fallbackError, "تحميل المستندات");
-                $("cards").innerHTML = `<div class="empty">${escapeHtml(friendly)}</div>`;
-                setListLoadingStatus("تعذر تحميل النتائج. أعد المحاولة بعد التحقق من الاتصال.", false);
-                if (autoNavigate) requestAnimationFrame(scrollToDocumentResults);
+                const friendly = friendlyErrorMessage(fallbackError, "تحميل 
+
+المستندات");
+                $("cards").innerHTML = `<div class="empty">${escapeHtml
+
+(friendly)}</div>`;
+                setListLoadingStatus("تعذر تحميل النتائج. أعد المحاولة بعد التحقق من الاتصال.", 
+
+false);
+                if (autoNavigate) requestAnimationFrame
+
+(scrollToDocumentResults);
                 return;
             }
         } else {
             if (requestId !== documentsLoadRequestId) return;
             hasNextDocumentPage = false;
             const friendly = friendlyErrorMessage(error, "تحميل المستندات");
-            $("cards").innerHTML = `<div class="empty">${escapeHtml(friendly)}</div>`;
-            setListLoadingStatus("تعذر تحميل النتائج. أعد المحاولة بعد التحقق من الاتصال.", false);
+            $("cards").innerHTML = `<div class="empty">${escapeHtml
+
+(friendly)}</div>`;
+            setListLoadingStatus("تعذر تحميل النتائج. أعد المحاولة بعد التحقق من الاتصال.", 
+
+false);
             if (autoNavigate) requestAnimationFrame(scrollToDocumentResults);
             return;
         }
@@ -3784,7 +4505,9 @@ async function loadDocuments(autoNavigate = false) {
     if (result.error) {
         hasNextDocumentPage = false;
         const friendly = friendlyErrorMessage(result.error, "تحميل المستندات");
-        $("cards").innerHTML = `<div class="empty">${escapeHtml(friendly)}</div>`;
+        $("cards").innerHTML = `<div class="empty">${escapeHtml(friendly)}
+
+</div>`;
         $("next-button").disabled = true;
         $("previous-button").disabled = currentPage === 0;
         setListLoadingStatus("تعذر تحميل النتائج. أعد المحاولة بعد التحقق من الاتصال.", false);
@@ -3799,12 +4522,16 @@ async function loadDocuments(autoNavigate = false) {
 
     const approxText = totalDocuments === null
         ? `${currentDocuments.length.toLocaleString("ar-EG")} مستند في الصفحة`
-        : `نحو ${totalDocuments.toLocaleString("ar-EG")} مستند في النتائج تقريبا وليس اجمالا`;
+        : `نحو ${totalDocuments.toLocaleString("ar-EG")} مستند في النتائج تقريبا وليس 
+
+اجملا`;
     $("document-count").textContent = approxText;
     $("page-info").textContent = `صفحة ${currentPage + 1} — إجمالي تقريبي`;
     $("previous-button").disabled = currentPage === 0;
     $("next-button").disabled = !hasNextDocumentPage;
-    setListLoadingStatus(`تم تحديث الصفحة ${currentPage + 1} وعرض ${currentDocuments.length} مستند`, false, 1400);
+    setListLoadingStatus(`تم تحديث الصفحة ${currentPage + 1} وعرض 
+
+${currentDocuments.length} مستند`, false, 1400);
     if (autoNavigate) requestAnimationFrame(scrollToDocumentResults);
 }
 
@@ -3815,18 +4542,46 @@ async function loadFilters() {
     const selectedYear = $("filter-year").value;
     const typeSource = $("document-type");
     const statusSource = $("document-status");
-    const types = typeSource ? [...typeSource.options].map(option => option.value || option.textContent.trim()).filter(Boolean) : [];
-    const statuses = statusSource ? [...statusSource.options].map(option => option.value || option.textContent.trim()).filter(Boolean) : [];
-    const currentYear = new Date().getFullYear();
-    const years = Array.from({length: currentYear - 1900 + 2}, (_, index) => String(currentYear + 1 - index));
+    const types = typeSource ? [...typeSource.options].map(option => 
 
-    $("filter-type").innerHTML = `<option value="">كل الأنواع</option>` + [...new Set(types)].map(type => `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`).join("");
-    $("filter-status").innerHTML = `<option value="">كل الحالات</option>` + [...new Set(statuses)].map(status => `<option value="${escapeHtml(status)}">${escapeHtml(status)}</option>`).join("");
-    $("filter-year").innerHTML = `<option value="">كل السنوات</option>` + years.map(year => `<option value="${year}">${year}</option>`).join("");
-    $("filter-month").innerHTML = `<option value="">كل الشهور</option>` + Array.from({length:12}, (_,index) => { const month=String(index+1).padStart(2,"0"); return `<option value="${month}">${month}</option>`; }).join("");
-    $("filter-day").innerHTML = `<option value="">كل الأيام</option>` + Array.from({length:31}, (_,index) => { const day=String(index+1).padStart(2,"0"); return `<option value="${day}">${day}</option>`; }).join("");
+option.value || option.textContent.trim()).filter(Boolean) : [];
+    const statuses = statusSource ? [...statusSource.options].map(option => 
+
+option.value || option.textContent.trim()).filter(Boolean) : [];
+    const currentYear = new Date().getFullYear();
+    const years = Array.from({length: 6}, (_, index) => String(currentYear - 
+
+index));
+
+    $("filter-type").innerHTML = `<option value="">اختر نوع المستند — 
+
+اختياري</option>` + [...new Set(types)].map(type => `<option 
+
+value="${escapeHtml(type)}">${escapeHtml(type)}</option>`).join("");
+    $("filter-status").innerHTML = `<option value="">اختر الحالة — 
+
+اختياري</option>` + [...new Set(statuses)].map(status => `<option 
+
+value="${escapeHtml(status)}">${escapeHtml(status)}</option>`).join("");
+    $("filter-year").innerHTML = `<option value="">اختر السنة — اختياري</option>` 
+
++ years.map(year => `<option value="${year}">${year}</option>`).join("");
+    $("filter-month").innerHTML = `<option value="">اختر الشهر — 
+
+اختياري</option>` + Array.from({length:12}, (_,index) => { const month=String
+
+(index+1).padStart(2,"0"); return `<option value="${month}">${month}
+
+</option>`; }).join("");
+    $("filter-day").innerHTML = `<option value="">اختر اليوم — اختياري</option>` + 
+
+Array.from({length:31}, (_,index) => { const day=String(index+1).padStart
+
+(2,"0"); return `<option value="${day}">${day}</option>`; }).join("");
     if (types.includes(selectedType)) $("filter-type").value = selectedType;
-    if (statuses.includes(selectedStatus)) $("filter-status").value = selectedStatus;
+    if (statuses.includes(selectedStatus)) $("filter-status").value = 
+
+selectedStatus;
     if (years.includes(selectedYear)) $("filter-year").value = selectedYear;
     $("connection").textContent = "متصل بالمستندات";
 }
@@ -3939,9 +4694,13 @@ function toggleQuickEntry() {
 }
 function documentMissingFields(document) {
     const missing = [];
-    if (!String(document.document_number || "").trim()) missing.push("الرقم الداخلي");
+    if (!String(document.document_number || "").trim()) missing.push("الرقم 
+
+الداخلي");
     if (!String(document.entity_name || "").trim()) missing.push("الجهة");
-    if (Number(document.business_document_item_count || 0) === 0) missing.push("بنود المستند");
+    if (Number(document.business_document_item_count || 0) === 0) 
+
+missing.push("بنود المستند");
     return missing;
 }
 function documentActionAdvice(document, ageDays) {
@@ -3949,32 +4708,48 @@ function documentActionAdvice(document, ageDays) {
     if (missing.length) return {
         title: "الإجراء المقترح: استكمال البيانات",
         detail: `ينقص هذا المستند: ${missing.join("، ")}.`,
-        button: `<button type="button" class="secondary-button" onclick="startEditDocument('${document.id}')">استكمال الآن</button>`
+        button: `<button type="button" class="secondary-button" 
+
+onclick="startEditDocument('${document.id}')">استكمال الآن</button>`
     };
     const status = String(document.status || "");
-    if ((status === "مفتوح" || status === "قيد المراجعة") && ageDays !== null && ageDays >= 30) return {
+    if ((status === "مفتوح" || status === "قيد المراجعة") && ageDays !== null && 
+
+ageDays >= 30) return {
         title: "الإجراء المقترح: المتابعة",
-        detail: `المستند ${status} ولم يُحدّث منذ ${ageDays.toLocaleString("ar-EG")} يومًا. راجعه وحدّث حالته عند الحاجة.`,
-        button: `<button type="button" class="secondary-button" onclick="openDetails('${document.id}')">مراجعة المستند</button>`
+        detail: `المستند ${status} ولم يُحدّث منذ ${ageDays.toLocaleString("ar-EG")} يومًا. 
+
+راجعه وحدّث حالته عند الحاجة.`,
+        button: `<button type="button" class="secondary-button" 
+
+onclick="openDetails('${document.id}')">مراجعة المستند</button>`
     };
     if (status === "مفتوح") return {
         title: "الإجراء المقترح: متابعة الإجراء المفتوح",
         detail: "تحقق من الخطوة التالية، ثم حدّث الحالة عند اكتمالها.",
-        button: `<button type="button" class="secondary-button" onclick="openDetails('${document.id}')">عرض التفاصيل</button>`
+        button: `<button type="button" class="secondary-button" 
+
+onclick="openDetails('${document.id}')">عرض التفاصيل</button>`
     };
     if (status === "قيد المراجعة") return {
         title: "الإجراء المقترح: إكمال المراجعة",
         detail: "راجع البنود والملاحظات، ثم غيّر الحالة عند انتهاء المراجعة.",
-        button: `<button type="button" class="secondary-button" onclick="openDetails('${document.id}')">فتح للمراجعة</button>`
+        button: `<button type="button" class="secondary-button" 
+
+onclick="openDetails('${document.id}')">فتح للمراجعة</button>`
     };
     return {
         title: "لا يوجد إجراء عاجل ظاهر",
         detail: `الحالة الحالية: ${status || "غير محددة"}. يمكنك فتح التفاصيل عند الحاجة.`,
-        button: `<button type="button" class="secondary-button" onclick="openDetails('${document.id}')">عرض التفاصيل</button>`
+        button: `<button type="button" class="secondary-button" 
+
+onclick="openDetails('${document.id}')">عرض التفاصيل</button>`
     };
 }
 function clearDocumentFiltersForQuickAction() {
-    if (typeof databaseSearchTimer !== "undefined" && databaseSearchTimer) {
+    if (typeof databaseSearchTimer !== "undefined" && 
+
+databaseSearchTimer) {
         clearTimeout(databaseSearchTimer);
         databaseSearchTimer = null;
     }
@@ -3984,14 +4759,21 @@ function clearDocumentFiltersForQuickAction() {
     $("filter-day").value = "";
     $("filter-month").value = "";
     $("filter-year").value = "";
+    commitFilterSelectionFromControls();
     expandedDatabaseSearch = false;
 }
 function applyTodayOperationFilter(filter) {
     clearDocumentFiltersForQuickAction();
     activeQuickFilter = filter;
-    document.querySelectorAll("[data-quick-filter]").forEach(button => button.classList.remove("active"));
-    document.querySelectorAll("[data-today-operation-filter]").forEach(button => {
-        button.classList.toggle("active", button.dataset.todayOperationFilter === filter);
+    document.querySelectorAll("[data-quick-filter]").forEach(button => 
+
+button.classList.remove("active"));
+    document.querySelectorAll("[data-today-operation-filter]").forEach(button 
+
+=> {
+        button.classList.toggle("active", button.dataset.todayOperationFilter 
+
+=== filter);
     });
     resetDocumentPagination();
     const labels = {
@@ -4004,19 +4786,30 @@ function applyTodayOperationFilter(filter) {
         "today-closed": "المستندات التي عُدّلت اليوم وحالتها مغلق",
         "today-cancelled": "المستندات التي عُدّلت اليوم وحالتها ملغي"
     };
-    $("filter-message").textContent = `تم تصفير فلاتر البحث السابقة. ${labels[filter] || "تم تطبيق فلتر عمليات اليوم"}.`;
+    $("filter-message").textContent = `تم تصفير فلاتر البحث السابقة. ${labels[filter] || 
+
+"تم تطبيق فلتر عمليات اليوم"}.`;
     loadDocuments(true);
 }
 function applyQuickFilter(filter) {
     activeQuickFilter = filter || "all";
-    document.querySelectorAll("[data-quick-filter]").forEach(button => button.classList.toggle("active", button.dataset.quickFilter === activeQuickFilter));
-    document.querySelectorAll("[data-today-operation-filter]").forEach(button => button.classList.remove("active"));
+    document.querySelectorAll("[data-quick-filter]").forEach(button => 
+
+button.classList.toggle("active", button.dataset.quickFilter === 
+
+activeQuickFilter));
+    document.querySelectorAll("[data-today-operation-filter]").forEach(button 
+
+=> button.classList.remove("active"));
     resetDocumentPagination();
     if (filter === "all") {
         clearDocumentFiltersForQuickAction();
     } else if (filter === "open") $("filter-status").value = "مفتوح";
     else if (filter === "review") $("filter-status").value = "قيد المراجعة";
-    $("filter-message").textContent = filter === "all" ? "تم عرض كل المستندات" : "تم تطبيق الفلتر الجاهز";
+    commitFilterSelectionFromControls();
+    $("filter-message").textContent = filter === "all" ? "تم عرض النتائج دون فلاتر القوائم، 
+
+على صفحات محدودة" : "تم تطبيق الفلتر الجاهز";
     loadDocuments(true);
 }
 function dateDaysAgo(days) {
@@ -4029,10 +4822,14 @@ function localTodayRange() {
     start.setHours(0, 0, 0, 0);
     const end = new Date(start);
     end.setDate(end.getDate() + 1);
-    return { start: start.toISOString(), end: end.toISOString(), date: start.toISOString().slice(0, 10) };
+    return { start: start.toISOString(), end: end.toISOString(), date: 
+
+start.toISOString().slice(0, 10) };
 }
 
-const DOCUMENT_STATUS_OPTIONS = ["مفتوح", "قيد المراجعة", "ساري", "مغلق", "ملغي"];
+const DOCUMENT_STATUS_OPTIONS = ["مفتوح", "قيد المراجعة", "ساري", "مغلق", "
+
+ملغي"];
 let dashboardMetricsRequestId = 0;
 let dashboardMetricsRefreshTimer = null;
 function scheduleDashboardMetricsRefresh(_delay = 650) {
@@ -4050,54 +4847,112 @@ function renderStatusIndicators() {
     const container = $("document-status-summary");
     if (!container) return;
     container.innerHTML = DOCUMENT_STATUS_OPTIONS.map(status =>
-        `<span class="status-legend-item" data-status="${escapeHtml(status)}" role="listitem"><span class="status-legend-swatch" aria-hidden="true"></span><span>${escapeHtml(status)}</span></span>`
+        `<span class="status-legend-item" data-status="${escapeHtml(status)}" 
+
+role="listitem"><span class="status-legend-swatch" aria-
+
+hidden="true"></span><span>${escapeHtml(status)}</span></span>`
     ).join("");
 }
 
 function renderFollowupNumbers(counts) {
     Object.entries(counts || {}).forEach(([key, value]) => {
         const element = $("followup-" + key);
-        if (element) element.textContent = Number(value || 0).toLocaleString("ar-EG");
+        if (element) element.textContent = Number(value || 0).toLocaleString
+
+("ar-EG");
     });
     const message = $("followup-message");
     const signals = [];
-    if (counts?.open) signals.push(`يوجد ${Number(counts.open).toLocaleString("ar-EG")} مستند مفتوح`);
-    if (counts?.review) signals.push(`${Number(counts.review).toLocaleString("ar-EG")} مستند قيد المراجعة`);
-    if (counts?.incomplete) signals.push(`${Number(counts.incomplete).toLocaleString("ar-EG")} مستند يحتاج استكمالًا`);
-    if (counts?.stale) signals.push(`${Number(counts.stale).toLocaleString("ar-EG")} مستند لم يُحدّث منذ 30 يومًا`);
-    if (counts?.priority) signals.push(`${Number(counts.priority).toLocaleString("ar-EG")} مستند ضمن الأولوية اليوم`);
-    if (message) message.textContent = signals.length ? signals.join(" — ") + "." : "تم تحديث ملخص المتابعة من قاعدة البيانات.";
+    if (counts?.open) signals.push(`يوجد ${Number(counts.open).toLocaleString
+
+("ar-EG")} مستند مفتوح`);
+    if (counts?.review) signals.push(`${Number(counts.review).toLocaleString
+
+("ar-EG")} مستند قيد المراجعة`);
+    if (counts?.incomplete) signals.push(`${Number
+
+(counts.incomplete).toLocaleString("ar-EG")} مستند يحتاج استكمالًا`);
+    if (counts?.stale) signals.push(`${Number(counts.stale).toLocaleString
+
+("ar-EG")} مستند لم يُحدّث منذ 30 يومًا`);
+    if (counts?.priority) signals.push(`${Number
+
+(counts.priority).toLocaleString("ar-EG")} مستند ضمن الأولوية اليوم`);
+    if (message) message.textContent = signals.length ? signals.join(" — ") + 
+
+"." : "تم تحديث ملخص المتابعة من قاعدة البيانات.";
 }
 function todayOperationCard(label, value, filter, className = "") {
-    return `<button type="button" class="operation-card ${className}" data-today-operation-filter="${filter}" title="اضغط لعرض السجلات المطابقة بعد تصفير فلاتر البحث السابقة" onclick="applyTodayOperationFilter('${filter}')"><span>${label}</span><strong>${Number(value || 0).toLocaleString("ar-EG")}</strong></button>`;
+    return `<button type="button" class="operation-card ${className}" data-
+
+today-operation-filter="${filter}" title="اضغط لعرض السجلات المطابقة بعد تصفير فلاتر البحث 
+
+السابقة" onclick="applyTodayOperationFilter('${filter}')"><span>${label}
+
+</span><strong>${Number(value || 0).toLocaleString("ar-EG")}
+
+</strong></button>`;
 }
 function renderTodayOperations(counts) {
     const grid = $("today-operations-grid");
     if (!grid) return;
     grid.innerHTML = [
-        todayOperationCard("أُضيفت اليوم", counts.newToday, "today-new", "new-operation"),
-        todayOperationCard("عُدّلت اليوم", counts.updatedToday, "today-updated", "edit-operation"),
-        todayOperationCard("عُدّلت اليوم وتحتاج استكمالًا*", counts.incompleteToday, "today-incomplete", "status-operation"),
-        todayOperationCard("عُدّل اليوم — مفتوح", counts.openToday, "today-open", "status-operation"),
-        todayOperationCard("عُدّل اليوم — قيد المراجعة", counts.reviewToday, "today-review", "status-operation"),
-        todayOperationCard("عُدّل اليوم — ساري", counts.validToday, "today-valid", "status-operation"),
-        todayOperationCard("عُدّل اليوم — مغلق", counts.closedToday, "today-closed", "status-operation"),
-        todayOperationCard("عُدّل اليوم — ملغي", counts.cancelledToday, "today-cancelled", "status-operation")
+        todayOperationCard("أُضيفت اليوم", counts.newToday, "today-new", 
+
+"new-operation"),
+        todayOperationCard("عُدّلت اليوم", counts.updatedToday, "today-updated", 
+
+"edit-operation"),
+        todayOperationCard("عُدّلت اليوم وتحتاج استكمالًا*", counts.incompleteToday, 
+
+"today-incomplete", "status-operation"),
+        todayOperationCard("عُدّل اليوم — مفتوح", counts.openToday, "today-open", 
+
+"status-operation"),
+        todayOperationCard("عُدّل اليوم — قيد المراجعة", counts.reviewToday, 
+
+"today-review", "status-operation"),
+        todayOperationCard("عُدّل اليوم — ساري", counts.validToday, "today-valid", 
+
+"status-operation"),
+        todayOperationCard("عُدّل اليوم — مغلق", counts.closedToday, "today-
+
+closed", "status-operation"),
+        todayOperationCard("عُدّل اليوم — ملغي", counts.cancelledToday, "today-
+
+cancelled", "status-operation")
     ].join("");
     const message = $("today-operations-message");
-    if (message) message.textContent = "الحالات تعني مستندات عُدّلت اليوم وحالتها الحالية كما هو موضح. اضغط أي بطاقة لعرض سجلاتها بعد مسح الفلاتر السابقة. *الاستكمال: رقم المستند أو الجهة أو البنود مفقود/فارغ.";
+    if (message) message.textContent = "الحالات تعني مستندات عُدّلت اليوم وحالتها الحالية كما 
+
+هو موضح. اضغط أي بطاقة لعرض سجلاتها بعد مسح الفلاتر السابقة. *الاستكمال: رقم المستند أو الجهة أو البنود 
+
+مفقود/فارغ.";
 }
 
 async function fetchDashboardMetrics(force = false) {
     if (!currentOrganizationId) return null;
     const now = Date.now();
-    if (!force && followupSummaryCache && now - followupSummaryCache.time < 60000) return followupSummaryCache.metrics;
+    if (!force && followupSummaryCache && now - 
+
+followupSummaryCache.time < 60000) return 
+
+followupSummaryCache.metrics;
     if (dashboardMetricsInFlight) return dashboardMetricsInFlight;
     const today = localTodayRange();
     const requestId = ++dashboardMetricsRequestId;
-    const metricsLoading = `<span class="loading-inline"><span class="loading-spinner" aria-hidden="true"></span><span>يجري تحديث الأرقام من قاعدة البيانات<span class="loading-dots"></span></span></span>`;
-    if ($("followup-message")) $("followup-message").innerHTML = metricsLoading;
-    if ($("today-operations-message")) $("today-operations-message").innerHTML = metricsLoading;
+    const metricsLoading = `<span class="loading-inline"><span 
+
+class="loading-spinner" aria-hidden="true"></span><span>يجري تحديث الأرقام من 
+
+قاعدة البيانات<span class="loading-dots"></span></span></span>`;
+    if ($("followup-message")) $("followup-message").innerHTML = 
+
+metricsLoading;
+    if ($("today-operations-message")) $("today-operations-
+
+message").innerHTML = metricsLoading;
     const args = {
         p_today_start: today.start,
         p_today_end: today.end,
@@ -4106,49 +4961,77 @@ async function fetchDashboardMetrics(force = false) {
         p_recent30: dateDaysAgo(30).toISOString().slice(0, 10)
     };
     const pendingRequest = (async () => {
-        const {data, error} = await db.rpc("get_my_business_document_metrics", args);
+        const {data, error} = await db.rpc
+
+("get_my_business_document_metrics", args);
         if (error) throw error;
         const metrics = data || {};
         if (requestId !== dashboardMetricsRequestId) return metrics;
         followupSummaryCache = {time: Date.now(), metrics};
         renderFollowupNumbers(metrics.followup || {});
         renderTodayOperations(metrics.today || {});
-        const timeText = `آخر تحديث: ${new Date().toLocaleTimeString("ar-EG", {hour:"2-digit", minute:"2-digit"})}`;
+        const timeText = `آخر تحديث: ${new Date().toLocaleTimeString("ar-EG", 
+
+{hour:"2-digit", minute:"2-digit"})}`;
         if ($("followup-updated")) $("followup-updated").textContent = timeText;
-        if ($("today-operations-updated")) $("today-operations-updated").textContent = timeText;
+        if ($("today-operations-updated")) $("today-operations-
+
+updated").textContent = timeText;
         return metrics;
     })();
     dashboardMetricsInFlight = pendingRequest;
     try {
         return await pendingRequest;
     } finally {
-        if (dashboardMetricsInFlight === pendingRequest) dashboardMetricsInFlight = null;
+        if (dashboardMetricsInFlight === pendingRequest) 
+
+dashboardMetricsInFlight = null;
     }
 }
 async function refreshFollowupSummary(force = false) {
     const message = $("followup-message");
-    if (message) message.innerHTML = `<span class="loading-inline"><span class="loading-spinner" aria-hidden="true"></span><span>يجري تحديث ملخص المتابعة<span class="loading-dots"></span></span></span>`;
+    if (message) message.innerHTML = `<span class="loading-inline"><span 
+
+class="loading-spinner" aria-hidden="true"></span><span>يجري تحديث ملخص 
+
+المتابعة<span class="loading-dots"></span></span></span>`;
     try { await fetchDashboardMetrics(force); }
     catch (error) {
         console.error("Dashboard metrics error", error);
-        if (message) message.textContent = "تعذر تحديث الأرقام الآن. لم يتم تحميل المستندات؛ حاول التحديث مرة أخرى.";
+        if (message) message.textContent = "تعذر تحديث الأرقام الآن. لم يتم تحميل المستندات؛ 
+
+حاول التحديث مرة أخرى.";
     }
 }
 async function loadTodayOperations(force = false) {
     const message = $("today-operations-message");
-    if (message) message.innerHTML = `<span class="loading-inline"><span class="loading-spinner" aria-hidden="true"></span><span>يجري تحديث مؤشرات اليوم<span class="loading-dots"></span></span></span>`;
+    if (message) message.innerHTML = `<span class="loading-inline"><span 
+
+class="loading-spinner" aria-hidden="true"></span><span>يجري تحديث مؤشرات 
+
+اليوم<span class="loading-dots"></span></span></span>`;
     try { await fetchDashboardMetrics(force); }
     catch (error) {
         console.error("Today operations error", error);
-        if (message) message.textContent = "تعذر تحديث عمليات اليوم. لم يتم تحميل قائمة المستندات كاملة.";
+        if (message) message.textContent = "تعذر تحديث عمليات اليوم. لم يتم تحميل قائمة 
+
+المستندات كاملة.";
     }
 }
 
 async function updateDocumentStatus(documentId, newStatus) {
-    const record = currentDocuments.find(row => String(row.id) === String(documentId));
+    const record = currentDocuments.find(row => String(row.id) === String
+
+(documentId));
     if (!record || !newStatus) return;
-    const result = await db.from("business_documents").update({status:newStatus}).eq("id", documentId).eq("organization_id", currentOrganizationId);
-    if (result.error) { alert(friendlyErrorMessage(result.error, "تغيير حالة المستند")); renderCards(); return; }
+    const result = await db.from("business_documents").update
+
+({status:newStatus}).eq("id", documentId).eq("organization_id", 
+
+currentOrganizationId);
+    if (result.error) { alert(friendlyErrorMessage(result.error, "تغيير حالة المستند")); 
+
+renderCards(); return; }
     invalidateDashboardMetrics();
     await loadDocuments(true);
     scheduleDashboardMetricsRefresh();
@@ -4171,8 +5054,12 @@ async function getFullDocument(documentId) {
         alert("تعذر تحميل المستند. تحقق من الاتصال والصلاحية ثم حاول مرة أخرى.");
         return null;
     }
-    const index = currentDocuments.findIndex(row => String(row.id) === String(documentId));
-    if (index >= 0) currentDocuments[index] = { ...currentDocuments[index], ...data };
+    const index = currentDocuments.findIndex(row => String(row.id) === 
+
+String(documentId));
+    if (index >= 0) currentDocuments[index] = { ...currentDocuments[index], 
+
+...data };
     return data;
 }
 
@@ -4209,10 +5096,16 @@ function renderCards() {
                 document.updated_at
                     ? new Date(document.updated_at).toLocaleString("ar-EG")
                     : createdTime;
-            const lastActivityDate = document.updated_at || document.created_at;
-            const lastActivityMs = lastActivityDate ? new Date(lastActivityDate).getTime() : NaN;
+            const lastActivityDate = document.updated_at || 
+
+document.created_at;
+            const lastActivityMs = lastActivityDate ? new Date
+
+(lastActivityDate).getTime() : NaN;
             const ageDays = Number.isFinite(lastActivityMs)
-                ? Math.max(0, Math.floor((Date.now() - lastActivityMs) / 86400000))
+                ? Math.max(0, Math.floor((Date.now() - lastActivityMs) / 
+
+86400000))
                 : null;
             const ageLabel = ageDays === null
                 ? "وقت التحديث غير متاح"
@@ -4257,12 +5150,20 @@ function renderCards() {
                             </div>
                         </div>
 
-                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                        <div style="display:flex;align-items:center;gap:6px;flex-
+
+wrap:wrap;justify-content:flex-end;">
                             <span class="status ${statusClass}">
                                 ${escapeHtml(document.status)}
                             </span>
                             ${documentMissingFields(document).length ? `
-                                <span title="بيانات تحتاج إلى استكمال" style="display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#fff1e8;color:#a94412;border:1px solid #f2c7aa;font-size:.78rem;font-weight:700;white-space:nowrap;">
+                                <span title="بيانات تحتاج إلى استكمال" style="display:inline-
+
+flex;align-items:center;padding:5px 9px;border-
+
+radius:999px;background:#fff1e8;color:#a94412;border:1px solid 
+
+#f2c7aa;font-size:.78rem;font-weight:700;white-space:nowrap;">
                                     يحتاج استكمال
                                 </span>` : ""}
                         </div>
@@ -4279,25 +5180,45 @@ function renderCards() {
                             ${escapeHtml(document.document_date)}
                         </div>
 
-                        <div>
-                            <span>وقت التسجيل</span>
-                            ${escapeHtml(createdTime)}
-                        </div>
-
-                        <div>
-                            <span>آخر تعديل</span>
-                            ${escapeHtml(updatedTime)}
-                        </div>
                     </div>
 
                     <div class="card-smart-summary">
-                        <span>عدد البنود <strong>${Number(document.business_document_item_count || 0).toLocaleString("ar-EG")}</strong></span>
-                        <span>الإجمالي <strong>${formatNumber(document.amount)}</strong></span>
-                        <span class="card-first-item" title="${escapeHtml(document.business_document_first_item_name || "")}">أول بند: <strong>${escapeHtml(document.business_document_first_item_name || (Number(document.business_document_item_count || 0) ? "غير مسمى" : "لا توجد بنود"))}</strong></span>
-                        <span class="card-age" title="${escapeHtml(updatedTime)}">${escapeHtml(ageLabel)}</span>
+                        <span>عدد البنود <strong>${Number
+
+(document.business_document_item_count || 0).toLocaleString("ar-EG")}
+
+</strong></span>
+                        <span>الإجمالي <strong>${formatNumber(document.amount)}
+
+</strong></span>
+                        <span class="card-first-item" title="${escapeHtml
+
+(document.business_document_first_item_name || "")}">أول بند: <strong>
+
+${escapeHtml(document.business_document_first_item_name || (Number
+
+(document.business_document_item_count || 0) ? "غير مسمى" : "لا توجد بنود"))}
+
+</strong></span>
+                        <span class="card-age" title="${escapeHtml
+
+(updatedTime)}">${escapeHtml(ageLabel)}</span>
                     </div>
 
-                    <button type="button" class="source-guide-button" onclick="openSourceGuide('${document.id}')">مساعد الوصول إلى المصدر</button>
+                    ${(() => { const advice = documentActionAdvice(document, 
+
+ageDays); return `<div class="data-quality-box ${documentMissingFields
+
+(document).length ? "" : "complete"}"><strong>${escapeHtml(advice.title)}
+
+</strong><div style="margin-top:5px;line-height:1.6;">${escapeHtml
+
+(advice.detail)}</div><div style="margin-top:8px;">${advice.button}
+
+</div></div>`; })()}
+                    <button type="button" class="source-guide-button" 
+
+onclick="openSourceGuide('${document.id}')">مساعد الوصول إلى المصدر</button>
 
                     <button
                         class="details-button"
@@ -4325,12 +5246,17 @@ function renderCards() {
 
                     <div class="card-status-control">
                         <label for="card-status-${document.id}">الحالة</label>
-                        <select id="card-status-${document.id}" onchange="updateDocumentStatus('${document.id}', this.value)">
-                            ${["مفتوح","قيد المراجعة","ساري","مغلق","ملغي"].map(status => `<option value="${status}" ${status === document.status ? "selected" : ""}>${status}</option>`).join("")}
+                        <select id="card-status-${document.id}" 
+
+onchange="updateDocumentStatus('${document.id}', this.value)">
+                            ${["مفتوح","قيد المراجعة","ساري","مغلق","ملغي"].map(status => 
+
+`<option value="${status}" ${status === document.status ? "selected" : ""}>
+
+${status}</option>`).join("")}
                         </select>
                     </div>
 
-                    ${(() => { const advice = documentActionAdvice(document, ageDays); return `<div class="data-quality-box ${documentMissingFields(document).length ? "" : "complete"}"><strong>${escapeHtml(advice.title)}</strong><div style="margin-top:5px;line-height:1.6;">${escapeHtml(advice.detail)}</div><div style="margin-top:8px;">${advice.button}</div></div>`; })()}
 
                     ${
                         currentOrganizationRole === "owner" ||
@@ -4365,12 +5291,18 @@ function renderCards() {
 function getSourceGuideFromNotes(notes) {
     const text = String(notes || "");
     const start = text.indexOf(SOURCE_GUIDE_START);
-    const end = text.indexOf(SOURCE_GUIDE_END, start + SOURCE_GUIDE_START.length);
+    const end = text.indexOf(SOURCE_GUIDE_END, start + 
+
+SOURCE_GUIDE_START.length);
     if (start === -1 || end === -1) return { cleanNotes: text, guide: {} };
     const json = text.slice(start + SOURCE_GUIDE_START.length, end).trim();
     let guide = {};
-    try { guide = JSON.parse(json) || {}; } catch (error) { console.warn("تعذر قراءة إرشاد المصدر", error); }
-    const cleanNotes = (text.slice(0, start) + text.slice(end + SOURCE_GUIDE_END.length)).replace(/\n{3,}/g, "\n\n").trim();
+    try { guide = JSON.parse(json) || {}; } catch (error) { console.warn("تعذر قراءة 
+
+إرشاد المصدر", error); }
+    const cleanNotes = (text.slice(0, start) + text.slice(end + 
+
+SOURCE_GUIDE_END.length)).replace(/\n{3,}/g, "\n\n").trim();
     return { cleanNotes, guide };
 }
 function getSourceGuideFromForm() {
@@ -4384,16 +5316,30 @@ function getSourceGuideFromForm() {
         accessNote: $("source-access-note")?.value.trim() || ""
     };
 }
-function sourceGuideHasData(guide) { return Object.values(guide || {}).some(value => String(value || "").trim()); }
+function sourceGuideHasData(guide) { return Object.values(guide || 
+
+{}).some(value => String(value || "").trim()); }
 function buildNotesWithSourceGuide(notes, guide) {
     const cleanNotes = getSourceGuideFromNotes(notes).cleanNotes.trim();
     if (!sourceGuideHasData(guide)) return cleanNotes || null;
     const payload = JSON.stringify(guide);
-    return [cleanNotes, `${SOURCE_GUIDE_START}${payload}${SOURCE_GUIDE_END}`].filter(Boolean).join("\n\n");
+    return [cleanNotes, `
+
+${SOURCE_GUIDE_START}${payload}${SOURCE_GUIDE_END}`].filter
+
+(Boolean).join("\n\n");
 }
 function fillSourceGuideForm(guide = {}) {
-    const values = { "source-type":guide.type || "", "source-section":guide.section || "", "source-page":guide.page || "", "source-bookmark":guide.bookmark || "", "source-sheet":guide.sheet || "", "source-cell":guide.cell || "", "source-access-note":guide.accessNote || "" };
-    Object.entries(values).forEach(([id, value]) => { if ($(id)) $(id).value = value; });
+    const values = { "source-type":guide.type || "", "source-
+
+section":guide.section || "", "source-page":guide.page || "", "source-
+
+bookmark":guide.bookmark || "", "source-sheet":guide.sheet || "", "source-
+
+cell":guide.cell || "", "source-access-note":guide.accessNote || "" };
+    Object.entries(values).forEach(([id, value]) => { if ($(id)) $(id).value = 
+
+value; });
 }
 function sourceGuideInstruction(guide) {
     const type = guide.type || "مصدر خارجي أو داخلي";
@@ -4408,7 +5354,11 @@ function sourceGuideInstruction(guide) {
 }
 function sourceLinkWithPage(url, guide) {
     if (!url) return "";
-    if (String(guide.type).toLowerCase() === "pdf" && guide.page && !String(url).includes("#")) return `${url}#page=${encodeURIComponent(guide.page)}`;
+    if (String(guide.type).toLowerCase() === "pdf" && guide.page && !String
+
+(url).includes("#")) return `${url}#page=${encodeURIComponent
+
+(guide.page)}`;
     return url;
 }
 async function openSourceGuide(documentId) {
@@ -4420,20 +5370,46 @@ async function openSourceGuide(documentId) {
     const link = sourceLinkWithPage(record.source_url || "", guide);
     const lines = sourceGuideInstruction(guide);
     body.innerHTML = `<div class="source-guide-result">
-        ${link ? `<div class="source-guide-row"><span>الرابط الأصلي</span><strong>${escapeHtml(record.source_url)}</strong></div>` : `<div class="source-guide-row"><span>الرابط الأصلي</span><strong>لا يوجد رابط محفوظ — سيظهر الإرشاد النصي فقط.</strong></div>`}
-        ${lines.map(line => `<div class="source-guide-row"><strong>${escapeHtml(line)}</strong></div>`).join("")}
-        <div class="source-guide-row"><span>تنبيه الصلاحيات</span><strong>الرابط لا يمنح صلاحية جديدة. يجب أن يكون المستخدم مخولًا للوصول إلى ملف الشركة أو شبكتها.</strong></div>
+        ${link ? `<div class="source-guide-row"><span>الرابط 
+
+الأصلي</span><strong>${escapeHtml(record.source_url)}</strong></div>` : 
+
+`<div class="source-guide-row"><span>الرابط الأصلي</span><strong>لا يوجد رابط 
+
+محفوظ — سيظهر الإرشاد النصي فقط.</strong></div>`}
+        ${lines.map(line => `<div class="source-guide-row"><strong>
+
+${escapeHtml(line)}</strong></div>`).join("")}
+        <div class="source-guide-row"><span>تنبيه الصلاحيات</span><strong>الرابط 
+
+لا يمنح صلاحية جديدة. يجب أن يكون المستخدم مخولًا للوصول إلى ملف الشركة أو 
+
+شبكتها.</strong></div>
         <div class="source-guide-actions">
-            ${link ? `<a class="primary-button" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">فتح الرابط الأصلي</a>` : ""}
-            <button type="button" class="secondary-button" onclick="copySourceGuide('${record.id}')">نسخ إرشاد الوصول</button>
+            ${link ? `<a class="primary-button" href="${escapeHtml(link)}" 
+
+target="_blank" rel="noopener noreferrer">فتح الرابط الأصلي</a>` : ""}
+            <button type="button" class="secondary-button" 
+
+onclick="copySourceGuide('${record.id}')">نسخ إرشاد الوصول</button>
         </div>
     </div>`;
-    window.currentSourceGuideText = [record.source_url ? `الرابط: ${record.source_url}` : "", ...lines, "الرابط لا يمنح صلاحية جديدة، وتبقى صلاحيات الملف لدى الشركة."].filter(Boolean).join("\n");
+    window.currentSourceGuideText = [record.source_url ? `الرابط: 
+
+${record.source_url}` : "", ...lines, "الرابط لا يمنح صلاحية جديدة، وتبقى صلاحيات الملف لدى 
+
+الشركة."].filter(Boolean).join("\n");
     $("source-guide-dialog").showModal();
 }
-function closeSourceGuide() { const dialog = $("source-guide-dialog"); if (dialog?.open) dialog.close(); }
-function openSourceGuideHelp() { const dialog = $("source-help-dialog"); if (dialog && !dialog.open) dialog.showModal(); }
-function closeSourceGuideHelp() { const dialog = $("source-help-dialog"); if (dialog?.open) dialog.close(); }
+function closeSourceGuide() { const dialog = $("source-guide-dialog"); if 
+
+(dialog?.open) dialog.close(); }
+function openSourceGuideHelp() { const dialog = $("source-help-dialog"); if 
+
+(dialog && !dialog.open) dialog.showModal(); }
+function closeSourceGuideHelp() { const dialog = $("source-help-dialog"); if 
+
+(dialog?.open) dialog.close(); }
 async function copySourceGuide(documentId) {
     const text = window.currentSourceGuideText || "";
     try { await navigator.clipboard.writeText(text); alert("تم نسخ إرشاد الوصول"); }
@@ -4478,7 +5454,9 @@ async function startEditDocument(documentId) {
     fillSourceGuideForm(parsedSource.guide);
 
         $("header-right").value = record.header_right || "";
-    $("header-center").value = record.header_center || record.header_text || "";
+    $("header-center").value = record.header_center || record.header_text || 
+
+"";
     $("header-left").value = record.header_left || "";
     $("header-right-style").value = record.header_right_style || "normal";
     $("header-center-style").value = record.header_center_style || "bold";
@@ -4527,29 +5505,79 @@ function closeAnalytics() {
     if (dialog && dialog.open) dialog.close();
 }
 
-function analyticsBarRows(entries, formatter = value => Number(value).toLocaleString("ar-EG")) {
-    if (!entries || !entries.length) return `<div class="analytics-empty">لا توجد بيانات كافية للعرض.</div>`;
-    const max = Math.max(...entries.map(entry => Number(entry.value) || 0), 1);
-    return entries.map(entry => `<div class="analytics-row"><span class="analytics-row-label" title="${escapeHtml(entry.label)}">${escapeHtml(entry.label)}</span><div class="analytics-bar"><span style="width:${Math.max(3, Math.round(Number(entry.value) / max * 100))}%"></span></div><span class="analytics-row-value">${formatter(Number(entry.value) || 0)}</span></div>`).join("");
+function analyticsBarRows(entries, formatter = value => Number
+
+(value).toLocaleString("ar-EG")) {
+    if (!entries || !entries.length) return `<div class="analytics-empty">لا توجد 
+
+بيانات كافية للعرض.</div>`;
+    const max = Math.max(...entries.map(entry => Number(entry.value) || 0), 
+
+1);
+    return entries.map(entry => `<div class="analytics-row"><span 
+
+class="analytics-row-label" title="${escapeHtml(entry.label)}">${escapeHtml
+
+(entry.label)}</span><div class="analytics-bar"><span style="width:
+
+${Math.max(3, Math.round(Number(entry.value) / max * 
+
+100))}%"></span></div><span class="analytics-row-value">${formatter
+
+(Number(entry.value) || 0)}</span></div>`).join("");
 }
 function analyticsFilterControls(typeEntries, statusEntries, filters) {
     const types = (typeEntries || []).map(entry => entry.label);
     const statuses = (statusEntries || []).map(entry => entry.label);
-    const typeOptions = [...new Set([...types, ...(filters.type ? [filters.type] : [])])].sort((a,b)=>a.localeCompare(b,"ar"));
-    const statusOptions = [...new Set([...statuses, ...(filters.status ? [filters.status] : [])])].sort((a,b)=>a.localeCompare(b,"ar"));
+    const typeOptions = [...new Set([...types, ...(filters.type ? [filters.type] : 
+
+[])])].sort((a,b)=>a.localeCompare(b,"ar"));
+    const statusOptions = [...new Set([...statuses, ...(filters.status ? 
+
+[filters.status] : [])])].sort((a,b)=>a.localeCompare(b,"ar"));
     return `<div class="analytics-filter-bar">
-        <div><label for="analytics-from">من تاريخ</label><input id="analytics-from" type="date" value="${escapeHtml(filters.from)}"></div>
-        <div><label for="analytics-to">إلى تاريخ</label><input id="analytics-to" type="date" value="${escapeHtml(filters.to)}"></div>
-        <div><label for="analytics-type">نوع المستند</label><select id="analytics-type"><option value="">كل الأنواع</option>${typeOptions.map(type=>`<option value="${escapeHtml(type)}" ${filters.type===type?"selected":""}>${escapeHtml(type)}</option>`).join("")}</select></div>
-        <div><label for="analytics-status">الحالة</label><select id="analytics-status"><option value="">كل الحالات</option>${statusOptions.map(status=>`<option value="${escapeHtml(status)}" ${filters.status===status?"selected":""}>${escapeHtml(status)}</option>`).join("")}</select></div>
-        <div class="analytics-filter-actions"><button class="primary-button" type="button" onclick="applyAnalyticsFilters()">تطبيق</button><button class="secondary-button" type="button" onclick="resetAnalyticsFilters()">مسح</button></div>
+        <div><label for="analytics-from">من تاريخ</label><input id="analytics-
+
+from" type="date" value="${escapeHtml(filters.from)}"></div>
+        <div><label for="analytics-to">إلى تاريخ</label><input id="analytics-to" 
+
+type="date" value="${escapeHtml(filters.to)}"></div>
+        <div><label for="analytics-type">نوع المستند</label><select id="analytics-
+
+type"><option value="">كل الأنواع</option>${typeOptions.map(type=>`<option 
+
+value="${escapeHtml(type)}" ${filters.type===type?"selected":""}>
+
+${escapeHtml(type)}</option>`).join("")}</select></div>
+        <div><label for="analytics-status">الحالة</label><select id="analytics-
+
+status"><option value="">كل الحالات</option>${statusOptions.map
+
+(status=>`<option value="${escapeHtml(status)}" 
+
+${filters.status===status?"selected":""}>${escapeHtml(status)}
+
+</option>`).join("")}</select></div>
+        <div class="analytics-filter-actions"><button class="primary-button" 
+
+type="button" onclick="applyAnalyticsFilters()">تطبيق</button><button 
+
+class="secondary-button" type="button" onclick="resetAnalyticsFilters()">
+
+مسح</button></div>
     </div>`;
 }
 function currentAnalyticsFilters() {
-    return {from:$("analytics-from")?.value || "", to:$("analytics-to")?.value || "", type:$("analytics-type")?.value || "", status:$("analytics-status")?.value || ""};
+    return {from:$("analytics-from")?.value || "", to:$("analytics-to")?.value || 
+
+"", type:$("analytics-type")?.value || "", status:$("analytics-status")?.value 
+
+|| ""};
 }
 async function requestAnalyticsSummary(filters) {
-    const {data,error} = await db.rpc("get_my_business_document_analytics", {
+    const {data,error} = await db.rpc("get_my_business_document_analytics", 
+
+{
         p_from: filters.from || null,
         p_to: filters.to || null,
         p_document_type: filters.type || null,
@@ -4563,7 +5591,11 @@ function renderAnalyticsDashboard(summary, filters) {
     const types = summary.type_counts || [];
     const statuses = summary.status_counts || [];
     const entities = summary.top_entities || [];
-    const monthlyEntries = (summary.monthly_counts || []).map(entry=>({label:String(entry.label || "").replace("-","/"),value:Number(entry.value)||0}));
+    const monthlyEntries = (summary.monthly_counts || []).map(entry=>
+
+({label:String(entry.label || "").replace("-","/"),value:Number(entry.value)||
+
+0}));
     const total = Number(summary.total_documents || 0);
     const recentCount = Number(summary.recent_30_days || 0);
     const quality = summary.quality || {};
@@ -4577,46 +5609,152 @@ function renderAnalyticsDashboard(summary, filters) {
         {label:"بدون رابط مصدر",value:Number(quality.no_source||0)},
         {label:"بدون ملاحظات",value:Number(quality.no_notes||0)}
     ];
-    const activeFilters = [filters.from && `من ${filters.from}`, filters.to && `إلى ${filters.to}`, filters.type, filters.status].filter(Boolean).join(" — ");
+    const activeFilters = [filters.from && `من ${filters.from}`, filters.to && `إلى 
+
+${filters.to}`, filters.type, filters.status].filter(Boolean).join(" — ");
     const monthlyCoverageNote = filters.from || filters.to
         ? "النشاط الشهري محسوب ضمن الفترة المحددة."
         : "افتراضيًا: يعرض الجدول آخر 24 شهرًا، والرسم آخر 12 شهرًا.";
-    const currentMonth = monthlyEntries.length ? monthlyEntries[monthlyEntries.length-1] : {label:"—",value:0};
+    const currentMonth = monthlyEntries.length ? monthlyEntries
+
+[monthlyEntries.length-1] : {label:"—",value:0};
     const topType = types[0] || {label:"—",value:0};
     const topEntity = entities[0] || {label:"—",value:0};
     content.innerHTML = `${analyticsFilterControls(types,statuses,filters)}
-        <div class="analytics-filter-result">${activeFilters ? `نتيجة الفلترة: ${escapeHtml(activeFilters)}` : "التحليل على كل مستندات الشركة"} — الأرقام محسوبة داخل قاعدة البيانات. ${monthlyCoverageNote}</div>
-        <div class="analytics-kpis"><div class="analytics-kpi"><span>إجمالي المستندات</span><strong>${total.toLocaleString("ar-EG")}</strong></div><div class="analytics-kpi"><span>المستندات خلال آخر 30 يومًا</span><strong>${recentCount.toLocaleString("ar-EG")}</strong></div></div>
-        <section class="analytics-panel"><h3>ملخص النشاط الذكي</h3><div class="analytics-financial-grid">
-            <div class="analytics-financial-card"><span>أكثر نوع استخدامًا</span><strong>${escapeHtml(topType.label)} (${Number(topType.value||0).toLocaleString("ar-EG")})</strong></div>
-            <div class="analytics-financial-card"><span>أكثر جهة نشاطًا</span><strong>${escapeHtml(topEntity.label)} (${Number(topEntity.value||0).toLocaleString("ar-EG")})</strong></div>
-            <div class="analytics-financial-card"><span>نشاط آخر شهر مسجل</span><strong>${escapeHtml(currentMonth.label)} (${currentMonth.value.toLocaleString("ar-EG")})</strong></div>
-            <div class="analytics-financial-card"><span>مجموعات الأرقام المكررة</span><strong>${duplicateGroups.toLocaleString("ar-EG")}</strong></div>
+        <div class="analytics-filter-result">${activeFilters ? `نتيجة الفلترة: 
+
+${escapeHtml(activeFilters)}` : "التحليل على كل مستندات الشركة"} — الأرقام محسوبة داخل 
+
+قاعدة البيانات. ${monthlyCoverageNote}</div>
+        <div class="analytics-kpis"><div class="analytics-kpi"><span>إجمالي 
+
+المستندات</span><strong>${total.toLocaleString("ar-EG")}</strong></div><div 
+
+class="analytics-kpi"><span>المستندات خلال آخر 30 يومًا</span><strong>
+
+${recentCount.toLocaleString("ar-EG")}</strong></div></div>
+        <section class="analytics-panel"><h3>ملخص النشاط الذكي</h3><div 
+
+class="analytics-financial-grid">
+            <div class="analytics-financial-card"><span>أكثر نوع 
+
+استخدامًا</span><strong>${escapeHtml(topType.label)} (${Number
+
+(topType.value||0).toLocaleString("ar-EG")})</strong></div>
+            <div class="analytics-financial-card"><span>أكثر جهة 
+
+نشاطًا</span><strong>${escapeHtml(topEntity.label)} (${Number
+
+(topEntity.value||0).toLocaleString("ar-EG")})</strong></div>
+            <div class="analytics-financial-card"><span>نشاط آخر شهر 
+
+مسجل</span><strong>${escapeHtml(currentMonth.label)} 
+
+(${currentMonth.value.toLocaleString("ar-EG")})</strong></div>
+            <div class="analytics-financial-card"><span>مجموعات الأرقام 
+
+المكررة</span><strong>${duplicateGroups.toLocaleString("ar-EG")}
+
+</strong></div>
         </div></section>
-        <div class="analytics-grid"><section class="analytics-panel"><h3>توزيع المستندات حسب النوع</h3>${analyticsBarRows(types)}</section><section class="analytics-panel"><h3>توزيع المستندات حسب الحالة</h3>${analyticsBarRows(statuses)}</section><section class="analytics-panel"><h3>النشاط الشهري بعدد المستندات</h3>${analyticsBarRows(monthlyEntries.slice(-12))}</section><section class="analytics-panel"><h3>أكثر الجهات نشاطًا — أعلى 10</h3>${analyticsBarRows(entities)}</section></div>
-        <section class="analytics-panel" style="margin-top:14px;"><h3>جودة واكتمال البيانات</h3>${analyticsBarRows(qualityEntries)}</section>
-        <section class="analytics-panel" style="margin-top:14px;"><h3>جدول النشاط الشهري</h3><div class="analytics-table-wrap"><table class="analytics-table"><thead><tr><th>الشهر</th><th>عدد المستندات</th><th>النسبة من النشاط</th></tr></thead><tbody>${monthlyEntries.length ? monthlyEntries.slice().reverse().map(entry=>`<tr><td>${escapeHtml(entry.label)}</td><td class="number">${entry.value.toLocaleString("ar-EG")}</td><td class="analytics-share"><span class="analytics-share-bar"><span style="width:${total?Math.max(3,Math.round(entry.value/total*100)):0}%"></span></span>${total?(entry.value/total*100).toFixed(1):"0.0"}%</td></tr>`).join("") : `<tr><td colspan="3" class="analytics-empty">لا توجد بيانات شهرية.</td></tr>`}</tbody></table></div></section>
-        <section class="analytics-panel" style="margin-top:14px;"><h3>تنبيهات المتابعة</h3><div class="smart-review-list">
-            <div class="smart-review-item ${quality.no_number?"warning":"ok"}"><strong>الأرقام الداخلية</strong>${quality.no_number?`يوجد ${Number(quality.no_number).toLocaleString("ar-EG")} مستندًا بلا رقم داخلي.`:"كل المستندات تحتوي على رقم داخلي."}</div>
-            <div class="smart-review-item ${duplicateGroups?"warning":"ok"}"><strong>التكرار المحتمل</strong>${duplicateGroups?`تم العثور على ${duplicateGroups.toLocaleString("ar-EG")} رقمًا مكررًا، بإجمالي ${duplicateCards.toLocaleString("ar-EG")} بطاقة.`:"لا توجد أرقام داخلية مكررة ضمن البيانات المحددة."}</div>
-            <div class="smart-review-item ${quality.no_items?"warning":"ok"}"><strong>البنود</strong>${quality.no_items?`يوجد ${Number(quality.no_items).toLocaleString("ar-EG")} مستندًا بلا بنود.`:"كل المستندات تحتوي على بنود مسجلة."}</div>
+        <div class="analytics-grid"><section class="analytics-panel"><h3>توزيع 
+
+المستندات حسب النوع</h3>${analyticsBarRows(types)}</section><section 
+
+class="analytics-panel"><h3>توزيع المستندات حسب الحالة</h3>
+
+${analyticsBarRows(statuses)}</section><section class="analytics-
+
+panel"><h3>النشاط الشهري بعدد المستندات</h3>${analyticsBarRows
+
+(monthlyEntries.slice(-12))}</section><section class="analytics-panel"><h3>
+
+أكثر الجهات نشاطًا — أعلى 10</h3>${analyticsBarRows(entities)}</section></div>
+        <section class="analytics-panel" style="margin-top:14px;"><h3>جودة 
+
+واكتمال البيانات</h3>${analyticsBarRows(qualityEntries)}</section>
+        <section class="analytics-panel" style="margin-top:14px;"><h3>جدول 
+
+النشاط الشهري</h3><div class="analytics-table-wrap"><table class="analytics-
+
+table"><thead><tr><th>الشهر</th><th>عدد المستندات</th><th>النسبة من 
+
+النشاط</th></tr></thead><tbody>${monthlyEntries.length ? 
+
+monthlyEntries.slice().reverse().map(entry=>`<tr><td>${escapeHtml
+
+(entry.label)}</td><td class="number">${entry.value.toLocaleString("ar-
+
+EG")}</td><td class="analytics-share"><span class="analytics-share-
+
+bar"><span style="width:${total?Math.max(3,Math.round
+
+(entry.value/total*100)):0}%"></span></span>${total?
+
+(entry.value/total*100).toFixed(1):"0.0"}%</td></tr>`).join("") : `<tr><td 
+
+colspan="3" class="analytics-empty">لا توجد بيانات شهرية.</td></tr>`}
+
+</tbody></table></div></section>
+        <section class="analytics-panel" style="margin-top:14px;"><h3>تنبيهات 
+
+المتابعة</h3><div class="smart-review-list">
+            <div class="smart-review-item 
+
+${quality.no_number?"warning":"ok"}"><strong>الأرقام الداخلية</strong>
+
+${quality.no_number?`يوجد ${Number(quality.no_number).toLocaleString
+
+("ar-EG")} مستندًا بلا رقم داخلي.`:"كل المستندات تحتوي على رقم داخلي."}</div>
+            <div class="smart-review-item 
+
+${duplicateGroups?"warning":"ok"}"><strong>التكرار المحتمل</strong>
+
+${duplicateGroups?`تم العثور على ${duplicateGroups.toLocaleString("ar-EG")} 
+
+رقمًا مكررًا، بإجمالي ${duplicateCards.toLocaleString("ar-EG")} بطاقة.`:"لا توجد أرقام 
+
+داخلية مكررة ضمن البيانات المحددة."}</div>
+            <div class="smart-review-item 
+
+${quality.no_items?"warning":"ok"}"><strong>البنود</strong>
+
+${quality.no_items?`يوجد ${Number(quality.no_items).toLocaleString("ar-EG")} 
+
+مستندًا بلا بنود.`:"كل المستندات تحتوي على بنود مسجلة."}</div>
         </div></section>`;
 }
 async function loadAnalyticsSummary(filters = currentAnalyticsFilters()) {
     const content = $("analytics-content");
-    if (content) content.innerHTML = `<div class="empty"><span class="loading-inline"><span class="loading-spinner" aria-hidden="true"></span><span>يجري حساب الملخص داخل قاعدة البيانات وإرسال الأرقام فقط<span class="loading-dots"></span></span></span></div>`;
+    if (content) content.innerHTML = `<div class="empty"><span 
+
+class="loading-inline"><span class="loading-spinner" aria-
+
+hidden="true"></span><span>يجري حساب الملخص داخل قاعدة البيانات وإرسال الأرقام 
+
+فقط<span class="loading-dots"></span></span></span></div>`;
     try {
         const summary = await requestAnalyticsSummary(filters);
         renderAnalyticsDashboard(summary, filters);
         const updated = $("analytics-updated");
-        if (updated) updated.textContent = `عدد السجلات: ${Number(summary.total_documents||0).toLocaleString("ar-EG")}`;
+        if (updated) updated.textContent = `عدد السجلات: ${Number
+
+(summary.total_documents||0).toLocaleString("ar-EG")}`;
     } catch (error) {
         const friendly = friendlyErrorMessage(error, "تحميل لوحة التحليلات");
-        if (content) content.innerHTML = `<div class="smart-review-item critical"><strong>تعذر تحميل لوحة التحليلات</strong>${escapeHtml(friendly)}</div>`;
+        if (content) content.innerHTML = `<div class="smart-review-item 
+
+critical"><strong>تعذر تحميل لوحة التحليلات</strong>${escapeHtml(friendly)}
+
+</div>`;
     }
 }
-async function applyAnalyticsFilters() { await loadAnalyticsSummary(currentAnalyticsFilters()); }
-async function resetAnalyticsFilters() { await loadAnalyticsSummary({from:"",to:"",type:"",status:""}); }
+async function applyAnalyticsFilters() { await loadAnalyticsSummary
+
+(currentAnalyticsFilters()); }
+async function resetAnalyticsFilters() { await loadAnalyticsSummary
+
+({from:"",to:"",type:"",status:""}); }
 async function openAnalytics() {
     if (!currentOrganizationId) { alert("لا توجد شركة مرتبطة بهذا المستخدم"); return; }
     const dialog = $("analytics-dialog");
@@ -4639,29 +5777,55 @@ async function runSmartReview() {
     const sourceUrl = $("source-url").value.trim();
     const enteredAmount = parseLocalizedNumber($("amount").value);
 
-    if (!entity) issues.push({type:"critical", title:"اسم الجهة ناقص", text:"اكتب اسم العميل أو الجهة قبل الحفظ."});
-    if (!documentNumber) issues.push({type:"warning", title:"الرقم الداخلي غير موجود", text:"يمكن الحفظ بدونه، لكن وجوده يسهل البحث ومنع التكرار."});
-    if (sourceUrl && !/^https?:\/\//i.test(sourceUrl)) issues.push({type:"warning", title:"رابط المصدر يحتاج مراجعة", text:"يفضل أن يبدأ الرابط بـ https:// أو http://."});
+    if (!entity) issues.push({type:"critical", title:"اسم الجهة ناقص", text:"اكتب اسم العميل أو 
+
+الجهة قبل الحفظ."});
+    if (!documentNumber) issues.push({type:"warning", title:"الرقم الداخلي غير 
+
+موجود", text:"يمكن الحفظ بدونه، لكن وجوده يسهل البحث ومنع التكرار."});
+    if (sourceUrl && !/^https?:\/\//i.test(sourceUrl)) issues.push
+
+({type:"warning", title:"رابط المصدر يحتاج مراجعة", text:"يفضل أن يبدأ الرابط بـ https:// أو 
+
+http://."});
 
     try {
         items = getItemsFromEditor();
         if (!items.length) {
-            issues.push({type:"critical", title:"لا توجد بنود", text:"أضف بندًا واحدًا على الأقل."});
+            issues.push({type:"critical", title:"لا توجد بنود", text:"أضف بندًا واحدًا على 
+
+الأقل."});
         } else {
             items.forEach((item, index) => {
-                if (!item.name) issues.push({type:"warning", title:`البند ${index + 1} بلا بيان`, text:"اكتب اسم الصنف أو وصف البند."});
-                if (!(Number(item.quantity) > 0)) issues.push({type:"warning", title:`كمية البند ${index + 1}`, text:"الكمية صفر أو غير مكتملة."});
-                if (!(Number(item.price) >= 0)) issues.push({type:"warning", title:`سعر البند ${index + 1}`, text:"راجع سعر الوحدة."});
+                if (!item.name) issues.push({type:"warning", title:`البند ${index + 1} 
+
+بلا بيان`, text:"اكتب اسم الصنف أو وصف البند."});
+                if (!(Number(item.quantity) > 0)) issues.push({type:"warning", 
+
+title:`كمية البند ${index + 1}`, text:"الكمية صفر أو غير مكتملة."});
+                if (!(Number(item.price) >= 0)) issues.push({type:"warning", title:`
+
+سعر البند ${index + 1}`, text:"راجع سعر الوحدة."});
             });
         }
     } catch (error) {
         console.error("Document items review error", error);
-        issues.push({type:"critical", title:"تعذر قراءة جدول البنود", text:"تحقق من إدخال الكمية والسعر لكل بند ثم حاول مرة أخرى."});
+        issues.push({type:"critical", title:"تعذر قراءة جدول البنود", text:"تحقق من إدخال الكمية 
+
+والسعر لكل بند ثم حاول مرة أخرى."});
     }
 
-    const calculatedTotal = items.reduce((sum, item) => sum + Number(item.total || 0), 0);
-    if (Number.isFinite(enteredAmount) && enteredAmount > 0 && Math.abs(enteredAmount - calculatedTotal) > 0.01) {
-        issues.push({type:"warning", title:"اختلاف في الإجمالي", text:`القيمة المدخلة ${enteredAmount.toFixed(2)} بينما مجموع البنود ${calculatedTotal.toFixed(2)}. سيتم اعتماد مجموع البنود عند الحفظ.`});
+    const calculatedTotal = items.reduce((sum, item) => sum + Number
+
+(item.total || 0), 0);
+    if (Number.isFinite(enteredAmount) && enteredAmount > 0 && Math.abs
+
+(enteredAmount - calculatedTotal) > 0.01) {
+        issues.push({type:"warning", title:"اختلاف في الإجمالي", text:`القيمة المدخلة 
+
+${enteredAmount.toFixed(2)} بينما مجموع البنود ${calculatedTotal.toFixed(2)}. سيتم 
+
+اعتماد مجموع البنود عند الحفظ.`});
     }
 
     if (documentNumber && currentOrganizationId) {
@@ -4671,17 +5835,33 @@ async function runSmartReview() {
             .eq("document_number", documentNumber)
             .limit(5);
         if (result.error) {
-            issues.push({type:"warning", title:"تعذر فحص التكرار", text:"لم يتم تغيير أي بيانات، لكن تعذر الاتصال بفحص المستندات المتشابهة."});
+            issues.push({type:"warning", title:"تعذر فحص التكرار", text:"لم يتم تغيير أي 
+
+بيانات، لكن تعذر الاتصال بفحص المستندات المتشابهة."});
         } else {
-            const duplicates = (result.data || []).filter(row => String(row.id) !== String(editingDocumentId || ""));
-            if (duplicates.length) issues.push({type:"warning", title:"احتمال وجود مستند مكرر", text:`يوجد مستند آخر بنفس الرقم الداخلي (${documentNumber}) للجهة: ${duplicates.map(row => row.entity_name || "غير محددة").join("، ")}.`});
+            const duplicates = (result.data || []).filter(row => String(row.id) !== 
+
+String(editingDocumentId || ""));
+            if (duplicates.length) issues.push({type:"warning", title:"احتمال وجود مستند 
+
+مكرر", text:`يوجد مستند آخر بنفس الرقم الداخلي (${documentNumber}) للجهة: 
+
+${duplicates.map(row => row.entity_name || "غير محددة").join("، ")}.`});
         }
     }
 
-    if (!issues.length) issues.push({type:"ok", title:"المستند جاهز مبدئيًا", text:"لم تظهر مشكلات واضحة في الحقول أو جدول البنود."});
+    if (!issues.length) issues.push({type:"ok", title:"المستند جاهز مبدئيًا", text:"لم تظهر 
+
+مشكلات واضحة في الحقول أو جدول البنود."});
     const criticalCount = issues.filter(issue => issue.type === "critical").length;
-    summary.textContent = criticalCount ? `تم العثور على ${criticalCount} ملاحظة أساسية. أصلحها قبل الحفظ.` : "تمت المراجعة دون تعديل أو حفظ تلقائي. يمكنك العودة للنموذج واتخاذ القرار.";
-    list.innerHTML = issues.map(issue => `<div class="smart-review-item ${issue.type}"><strong>${escapeHtml(issue.title)}</strong>${escapeHtml(issue.text)}</div>`).join("");
+    summary.textContent = criticalCount ? `تم العثور على ${criticalCount} ملاحظة 
+
+أساسية. أصلحها قبل الحفظ.` : "تمت المراجعة دون تعديل أو حفظ تلقائي. يمكنك العودة للنموذج واتخاذ القرار.";
+    list.innerHTML = issues.map(issue => `<div class="smart-review-item 
+
+${issue.type}"><strong>${escapeHtml(issue.title)}</strong>${escapeHtml
+
+(issue.text)}</div>`).join("");
     const dialog = $("smart-review-dialog");
     if (dialog && !dialog.open) dialog.showModal();
 }
@@ -4719,10 +5899,14 @@ if (!currentOrganizationId) {
     }
     if (items.length === 0 && !quickEntryMode) {
         message.style.color = "var(--red)";
-        message.textContent = "أضف بندًا واحدًا على الأقل، أو استخدم الإضافة السريعة للتسجيل الأولي";
+        message.textContent = "أضف بندًا واحدًا على الأقل، أو استخدم الإضافة السريعة للتسجيل 
+
+الأولي";
         return;
     }
-    const amount = items.length ? items.reduce((sum, item) => sum + item.total, 0) : null;
+    const amount = items.length ? items.reduce((sum, item) => sum + 
+
+item.total, 0) : null;
     const data = {
         organization_id:
     currentOrganizationId,
@@ -4750,7 +5934,9 @@ if (!currentOrganizationId) {
             $("source-url").value.trim() || null,
 
         notes:
-            buildNotesWithSourceGuide($("notes").value, getSourceGuideFromForm()),
+            buildNotesWithSourceGuide($("notes").value, 
+
+getSourceGuideFromForm()),
 
                 header_text: null,
         header_align: "center",
@@ -4840,9 +6026,23 @@ if (editingDocumentId) {
 
 /* مسح النموذج */
 function clearForm() {
-    ["document-number", "entity-name", "period-from", "period-to", "source-url", "notes", "source-section", "source-page", "source-bookmark", "source-sheet", "source-cell", "source-access-note", "header-right", "header-center", "header-left", "intro-title", "intro-text", "conclusion-text", "footer-right", "footer-center", "footer-left"].forEach(id => { const field = $(id); if (field) field.value = ""; });
+    ["document-number", "entity-name", "period-from", "period-to", "source-
+
+url", "notes", "source-section", "source-page", "source-bookmark", "source-
+
+sheet", "source-cell", "source-access-note", "header-right", "header-center", 
+
+"header-left", "intro-title", "intro-text", "conclusion-text", "footer-right", 
+
+"footer-center", "footer-left"].forEach(id => { const field = $(id); if (field) 
+
+field.value = ""; });
     if ($("source-type")) $("source-type").value = "";
-    ["header-right-style", "header-left-style", "footer-right-style", "footer-center-style", "footer-left-style"].forEach(id => { const field = $(id); if (field) field.value = "normal"; });
+    ["header-right-style", "header-left-style", "footer-right-style", "footer-
+
+center-style", "footer-left-style"].forEach(id => { const field = $(id); if (field) 
+
+field.value = "normal"; });
     if ($("header-center-style")) $("header-center-style").value = "bold";
     if ($("intro-title-style")) $("intro-title-style").value = "normal";
     if ($("intro-title-size")) $("intro-title-size").value = "normal";
@@ -4863,12 +6063,34 @@ function arabicAmountWords(value) {
     const integer = Math.floor(Math.abs(number));
     const piastres = Math.round((Math.abs(number) - integer) * 100);
     const ones = ["", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة"];
-    const teens = ["عشرة", "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر"];
-    const tens = ["", "", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون"];
-    const hundreds = ["", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", "ثمانمائة", "تسعمائة"];
-    function under100(n) { if (n < 10) return ones[n]; if (n < 20) return teens[n-10]; const t=Math.floor(n/10), o=n%10; return o ? `${ones[o]} و${tens[t]}` : tens[t]; }
-    function under1000(n) { if (n < 100) return under100(n); const h=Math.floor(n/100), r=n%100; return r ? `${hundreds[h]} و${under100(r)}` : hundreds[h]; }
-    function group(n) { if (n < 1000) return under1000(n); const out=[]; const m=Math.floor(n/1000000), k=Math.floor((n%1000000)/1000), r=n%1000; if(m) out.push(m===1?"مليون":m===2?"مليونان":`${under1000(m)} مليون`); if(k) out.push(k===1?"ألف":k===2?"ألفان":k>=3 && k<=10?`${under1000(k)} آلاف`:`${under1000(k)} ألفًا`); if(r) out.push(under1000(r)); return out.join(" و"); }
+    const teens = ["عشرة", "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة 
+
+عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر"];
+    const tens = ["", "", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "
+
+تسعون"];
+    const hundreds = ["", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", 
+
+"ثمانمائة", "تسعمائة"];
+    function under100(n) { if (n < 10) return ones[n]; if (n < 20) return teens
+
+[n-10]; const t=Math.floor(n/10), o=n%10; return o ? `${ones[o]} و${tens[t]}` : 
+
+tens[t]; }
+    function under1000(n) { if (n < 100) return under100(n); const 
+
+h=Math.floor(n/100), r=n%100; return r ? `${hundreds[h]} و${under100(r)}` : 
+
+hundreds[h]; }
+    function group(n) { if (n < 1000) return under1000(n); const out=[]; const 
+
+m=Math.floor(n/1000000), k=Math.floor((n%1000000)/1000), r=n%1000; 
+
+if(m) out.push(m===1?"مليون":m===2?"مليونان":`${under1000(m)} مليون`); if(k) 
+
+out.push(k===1?"ألف":k===2?"ألفان":k>=3 && k<=10?`${under1000(k)} آلاف`:`
+
+${under1000(k)} ألفًا`); if(r) out.push(under1000(r)); return out.join(" و"); }
     let result = integer === 0 ? "صفر" : group(integer);
     result += " جنيه";
     if (piastres) result += ` و${group(piastres)} قرشًا`;
@@ -4883,7 +6105,9 @@ function normalizeTextAlign(value) {
 function normalizeTextStyle(value) {
     if (value === "bold") return "font-weight:700;";
     if (value === "underline") return "text-decoration:underline;";
-    if (value === "bold-underline") return "font-weight:700;text-decoration:underline;";
+    if (value === "bold-underline") return "font-weight:700;text-
+
+decoration:underline;";
     return "";
 }
 const INTRO_TEXT_PREFIX = "[[INTRO_FORMAT_V1]]";
@@ -4894,16 +6118,22 @@ function parseIntroText(value) {
             const data = JSON.parse(raw.slice(INTRO_TEXT_PREFIX.length));
             return {
                 title: typeof data.title === "string" ? data.title : "",
-                titleStyle: ["normal", "bold", "underline", "bold-underline"].includes(data.titleStyle) ? data.titleStyle : "normal",
+                titleStyle: ["normal", "bold", "underline", "bold-underline"].includes
+
+(data.titleStyle) ? data.titleStyle : "normal",
                 titleSize: data.titleSize === "large" ? "large" : "normal",
-                titleAlign: ["right", "center", "left"].includes(data.titleAlign) ? data.titleAlign : "right",
+                titleAlign: ["right", "center", "left"].includes(data.titleAlign) ? 
+
+data.titleAlign : "right",
                 text: typeof data.text === "string" ? data.text : ""
             };
         } catch (error) {
             console.warn("تعذر قراءة تنسيق المقدمة؛ سيُعرض النص كما هو.", error);
         }
     }
-    return { title: "", titleStyle: "normal", titleSize: "normal", titleAlign: "right", text: raw };
+    return { title: "", titleStyle: "normal", titleSize: "normal", titleAlign: "right", 
+
+text: raw };
 }
 function serializeIntroText(data) {
     const title = String(data.title || "").trim();
@@ -4911,9 +6141,13 @@ function serializeIntroText(data) {
     if (!title && !text) return null;
     return INTRO_TEXT_PREFIX + JSON.stringify({
         title,
-        titleStyle: ["normal", "bold", "underline", "bold-underline"].includes(data.titleStyle) ? data.titleStyle : "normal",
+        titleStyle: ["normal", "bold", "underline", "bold-underline"].includes
+
+(data.titleStyle) ? data.titleStyle : "normal",
         titleSize: data.titleSize === "large" ? "large" : "normal",
-        titleAlign: ["right", "center", "left"].includes(data.titleAlign) ? data.titleAlign : "right",
+        titleAlign: ["right", "center", "left"].includes(data.titleAlign) ? 
+
+data.titleAlign : "right",
         text
     });
 }
@@ -4923,11 +6157,17 @@ function parseConclusionText(value) {
     const raw = String(value || "");
     if (raw.startsWith(CONCLUSION_TEXT_PREFIX)) {
         try {
-            const data = JSON.parse(raw.slice(CONCLUSION_TEXT_PREFIX.length));
+            const data = JSON.parse(raw.slice
+
+(CONCLUSION_TEXT_PREFIX.length));
             return {
                 text: typeof data.text === "string" ? data.text : "",
-                align: ["right", "center", "left"].includes(data.align) ? data.align : "right",
-                style: ["normal", "bold", "underline", "bold-underline"].includes(data.style) ? data.style : "bold",
+                align: ["right", "center", "left"].includes(data.align) ? data.align : 
+
+"right",
+                style: ["normal", "bold", "underline", "bold-underline"].includes
+
+(data.style) ? data.style : "bold",
                 size: data.size === "large" ? "large" : "normal"
             };
         } catch (error) {
@@ -4942,7 +6182,9 @@ function serializeConclusionText(data) {
     return CONCLUSION_TEXT_PREFIX + JSON.stringify({
         text,
         align: ["right", "center", "left"].includes(data.align) ? data.align : "right",
-        style: ["normal", "bold", "underline", "bold-underline"].includes(data.style) ? data.style : "bold",
+        style: ["normal", "bold", "underline", "bold-underline"].includes
+
+(data.style) ? data.style : "bold",
         size: data.size === "large" ? "large" : "normal"
     });
 }
@@ -4951,6 +6193,49 @@ let currentDetailsRecord = null;
 const SOURCE_GUIDE_START = "[[SOURCE_GUIDE_V1]]";
 const SOURCE_GUIDE_END = "[[/SOURCE_GUIDE_V1]]";
 
+
+function detailsActionAdvice(record, items) {
+    const missing = [];
+    if (!String(record.document_number || "").trim()) missing.push("رقم المستند");
+    if (!String(record.entity_name || "").trim()) missing.push("الجهة");
+    if (!items.length) missing.push("البنود");
+    const ageSource = record.updated_at || record.created_at;
+    const ageMs = ageSource ? Date.now() - new Date(ageSource).getTime() : 
+
+NaN;
+    const ageDays = Number.isFinite(ageMs) ? Math.max(0, Math.floor(ageMs 
+
+/ 86400000)) : null;
+    const status = String(record.status || "");
+    let title, message;
+    if (missing.length) {
+        title = "الإجراء المقترح: استكمال البيانات";
+        message = `المعلومات الناقصة: ${missing.join("، ")}.`;
+    } else if ((status === "مفتوح" || status === "قيد المراجعة") && ageDays !== null 
+
+&& ageDays >= 30) {
+        title = "الإجراء المقترح: متابعة المستند";
+        message = `حالته ${status} ولم يُحدّث منذ ${ageDays.toLocaleString("ar-EG")} 
+
+يومًا. راجع آخر إجراء وحدّث الحالة عند الحاجة.`;
+    } else if (status === "مفتوح") {
+        title = "الإجراء المقترح: متابعة الإجراء المفتوح";
+        message = "تحقق من الخطوة التالية، ثم حدّث الحالة عند اكتمالها.";
+    } else if (status === "قيد المراجعة") {
+        title = "الإجراء المقترح: إكمال المراجعة";
+        message = "راجع البنود والملاحظات، ثم حدّث الحالة عند انتهاء المراجعة.";
+    } else {
+        title = "لا يظهر إجراء عاجل";
+        message = `الحالة الحالية: ${status || "غير محددة"}. يمكنك تعديل المستند عند الحاجة.`;
+    }
+    return `<aside class="details-action-advice" role="note"><strong>
+
+${escapeHtml(title)}</strong><div>${escapeHtml(message)}</div><button 
+
+type="button" class="secondary-button" onclick="startEditDocument
+
+('${record.id}')">فتح التعديل</button></aside>`;
+}
 
 async function openDetails(id) {
     const record = await getFullDocument(id);
@@ -5002,9 +6287,15 @@ async function openDetails(id) {
         <div class="details-document">
             ${hasHeaderParts ? `
                 <div class="print-header print-three-parts">
-                    <div style="${normalizeTextStyle(record.header_right_style)}">${escapeHtml(headerRight)}</div>
-                    <div style="${normalizeTextStyle(record.header_center_style)}">${escapeHtml(headerCenter)}</div>
-                    <div style="${normalizeTextStyle(record.header_left_style)}">${escapeHtml(headerLeft)}</div>
+                    <div style="${normalizeTextStyle(record.header_right_style)}">
+
+${escapeHtml(headerRight)}</div>
+                    <div style="${normalizeTextStyle
+
+(record.header_center_style)}">${escapeHtml(headerCenter)}</div>
+                    <div style="${normalizeTextStyle(record.header_left_style)}">
+
+${escapeHtml(headerLeft)}</div>
                 </div>` : ""}
             <div class="details-document-header">
                 <div>
@@ -5012,13 +6303,17 @@ async function openDetails(id) {
                         ${escapeHtml(record.document_type || "مستند")}
                     </div>
                     <div class="details-document-number">
-                        رقم المستند: ${escapeHtml(record.document_number || "بدون رقم")}
+                        رقم المستند: ${escapeHtml(record.document_number || "بدون 
+
+رقم")}
                     </div>
                 </div>
                 <div class="details-status-badge">
                     ${escapeHtml(record.status || "—")}
                 </div>
             </div>
+
+            ${detailsActionAdvice(record, items)}
 
             <section class="details-section">
                 <h3 class="details-section-title">البيانات الأساسية</h3>
@@ -5034,7 +6329,19 @@ async function openDetails(id) {
                 </div>
             </section>
 
-            ${record.intro_text ? (() => { const intro = parseIntroText(record.intro_text); return `<div class="print-intro">${intro.title ? `<strong class="print-intro-title" style="text-align:${["right", "center", "left"].includes(intro.titleAlign) ? intro.titleAlign : "right"};${normalizeTextStyle(intro.titleStyle)}${intro.titleSize === "large" ? "font-size:1.25em;" : ""}">${escapeHtml(intro.title)}</strong>` : ""}${intro.text ? `<div>${escapeHtml(intro.text)}</div>` : ""}</div>`; })() : ""}
+            ${record.intro_text ? (() => { const intro = parseIntroText
+
+(record.intro_text); return `<div class="print-intro">${intro.title ? `<strong 
+
+class="print-intro-title" style="text-align:${["right", "center", "left"].includes
+
+(intro.titleAlign) ? intro.titleAlign : "right"};${normalizeTextStyle
+
+(intro.titleStyle)}${intro.titleSize === "large" ? "font-size:1.25em;" : ""}">
+
+${escapeHtml(intro.title)}</strong>` : ""}${intro.text ? `<div>${escapeHtml
+
+(intro.text)}</div>` : ""}</div>`; })() : ""}
 
             <section class="details-section">
                 <h3 class="details-section-title">تفاصيل البنود المالية</h3>
@@ -5056,15 +6363,23 @@ async function openDetails(id) {
                                     ${items.map((item, index) => {
                                         const lineTotal = Number(
                                             item.total ??
-                                            Number(item.quantity || 0) * Number(item.price || 0)
+                                            Number(item.quantity || 0) * Number(item.price 
+
+|| 0)
                                         );
                                         return `
                                             <tr>
                                                 <td class="item-index">${index + 1}</td>
                                                 <td>${escapeHtml(item.name || "—")}</td>
-                                                <td class="item-quantity">${formatArabicNumber(item.quantity ?? 0, 0, 6)}</td>
-                                                <td class="item-price">${formatNumber(item.price)}</td>
-                                                <td class="item-total">${formatNumber(lineTotal)}</td>
+                                                <td class="item-quantity">
+
+${formatArabicNumber(item.quantity ?? 0, 0, 6)}</td>
+                                                <td class="item-price">${formatNumber
+
+(item.price)}</td>
+                                                <td class="item-total">${formatNumber
+
+(lineTotal)}</td>
                                             </tr>
                                         `;
                                     }).join("")}
@@ -5097,18 +6412,30 @@ async function openDetails(id) {
                 <section class="details-section">
                     <h3 class="details-section-title">بيانات إدارية ومصدر المستند</h3>
                     <div class="details-additional-grid">
-                        <div class="details-additional-cell"><span>تاريخ التسجيل</span>${record.created_at ? escapeHtml(new Date(record.created_at).toLocaleString("ar-EG")) : "—"}</div>
-                        <div class="details-additional-cell"><span>الفترة</span>${escapeHtml([record.period_from, record.period_to].filter(Boolean).join(" — ") || "—")}</div>
+                        <div class="details-additional-cell"><span>تاريخ 
+
+التسجيل</span>${record.created_at ? escapeHtml(new Date
+
+(record.created_at).toLocaleString("ar-EG")) : "—"}</div>
+                        <div class="details-additional-cell"><span>الفترة</span>
+
+${escapeHtml([record.period_from, record.period_to].filter(Boolean).join(" — 
+
+") || "—")}</div>
                     <div class="details-additional-cell">
                         <span>رابط المصدر أو المرفق</span>
                         ${record.source_url
-                            ? `<a class="details-source-link" href="${escapeHtml(record.source_url)}" target="_blank" rel="noopener noreferrer">فتح الرابط</a>`
+                            ? `<a class="details-source-link" href="${escapeHtml
+
+(record.source_url)}" target="_blank" rel="noopener noreferrer">فتح الرابط</a>`
                             : "—"}
                     </div>
                     <div class="details-additional-cell">
                         <span>آخر تعديل</span>
                         ${record.updated_at
-                            ? escapeHtml(new Date(record.updated_at).toLocaleString("ar-EG"))
+                            ? escapeHtml(new Date(record.updated_at).toLocaleString
+
+("ar-EG"))
                             : "—"}
                     </div>
                 </div>
@@ -5116,8 +6443,14 @@ async function openDetails(id) {
                     <div class="details-notes-box" style="margin-top:12px;">
                         <span class="details-notes-label">إرشاد الوصول إلى المصدر</span>
                         <div class="source-guide-result">
-                            ${sourceGuideInstruction(sourceGuide).map(line => `<div class="source-guide-row"><strong>${escapeHtml(line)}</strong></div>`).join("")}
-                            <button type="button" class="source-guide-button" onclick="openSourceGuide('${record.id}')">فتح مساعد الوصول إلى المصدر</button>
+                            ${sourceGuideInstruction(sourceGuide).map(line => `<div 
+
+class="source-guide-row"><strong>${escapeHtml(line)}
+
+</strong></div>`).join("")}
+                            <button type="button" class="source-guide-button" 
+
+onclick="openSourceGuide('${record.id}')">فتح مساعد الوصول إلى المصدر</button>
                         </div>
                     </div>` : ""}
                 <div class="details-notes-box">
@@ -5127,12 +6460,30 @@ async function openDetails(id) {
                 </section>
             </details>
 
-            ${record.conclusion_text ? (() => { const conclusion = parseConclusionText(record.conclusion_text); const style = conclusion.style === "normal" ? "font-weight:400;text-decoration:none;" : normalizeTextStyle(conclusion.style); return conclusion.text ? `<div class="print-conclusion" style="text-align:${normalizeTextAlign(conclusion.align)};${style}${conclusion.size === "large" ? "font-size:1.2em;" : ""}">${escapeHtml(conclusion.text)}</div>` : ""; })() : ""}
+            ${record.conclusion_text ? (() => { const conclusion = 
+
+parseConclusionText(record.conclusion_text); const style = conclusion.style 
+
+=== "normal" ? "font-weight:400;text-decoration:none;" : normalizeTextStyle
+
+(conclusion.style); return conclusion.text ? `<div class="print-conclusion" 
+
+style="text-align:${normalizeTextAlign(conclusion.align)};
+
+${style}${conclusion.size === "large" ? "font-size:1.2em;" : ""}">
+
+${escapeHtml(conclusion.text)}</div>` : ""; })() : ""}
             ${hasFooterParts ? `
                 <div class="print-footer print-three-parts">
-                    <div style="${normalizeTextStyle(record.footer_right_style)}">${escapeHtml(footerRight)}</div>
-                    <div style="${normalizeTextStyle(record.footer_center_style)}">${escapeHtml(footerCenter)}</div>
-                    <div style="${normalizeTextStyle(record.footer_left_style)}">${escapeHtml(footerLeft)}</div>
+                    <div style="${normalizeTextStyle(record.footer_right_style)}">
+
+${escapeHtml(footerRight)}</div>
+                    <div style="${normalizeTextStyle
+
+(record.footer_center_style)}">${escapeHtml(footerCenter)}</div>
+                    <div style="${normalizeTextStyle(record.footer_left_style)}">
+
+${escapeHtml(footerLeft)}</div>
                 </div>` : ""}
         </div>
     `;
@@ -5144,17 +6495,60 @@ function closeDetails() {
     $("details-dialog").close();
 }
 
-/* تطبيق الفلاتر */
-function applyFilters() {
+const FILTER_CONTROL_IDS = {type:"filter-type", status:"filter-status", 
+
+year:"filter-year", month:"filter-month", day:"filter-day"};
+function commitFilterSelectionFromControls() {
+    for (const [key, id] of Object.entries(FILTER_CONTROL_IDS)) 
+
+appliedFilterValues[key] = $(id)?.value || "";
+}
+function resetQuickFilterSelection() {
     activeQuickFilter = "all";
-    document.querySelectorAll("[data-quick-filter]").forEach(button => button.classList.remove("active"));
+    document.querySelectorAll("[data-quick-filter], [data-today-operation-
+
+filter]").forEach(button => button.classList.remove("active"));
+}
+function runChosenFilters(message) {
+    commitFilterSelectionFromControls();
+    resetQuickFilterSelection();
     resetDocumentPagination();
-
-    $("filter-message").textContent =
-        "تم تطبيق الفلترة";
-
+    $("filter-message").textContent = message;
     loadDocuments(true);
 }
+function applySingleFilter(key) {
+    const selectedId = FILTER_CONTROL_IDS[key];
+    if (!selectedId) return;
+    const selectedValue = $(selectedId).value;
+    if (!selectedValue) {
+        $("filter-message").textContent = "اختر قيمة من هذه القائمة أولًا، ثم اضغط زر تطبيقها.";
+        $(selectedId).focus();
+        return;
+    }
+    Object.entries(FILTER_CONTROL_IDS).forEach(([otherKey, id]) => {
+        if (otherKey !== key) $(id).value = "";
+    });
+    const names = {type:"النوع",status:"الحالة",year:"السنة",month:"الشهر",day:"اليوم"};
+    runChosenFilters(`تم تطبيق فلتر ${names[key]} وحده. البحث النصي الحالي، إن وُجد، ما زال 
+
+فعالًا.`);
+}
+function applyAllSelectedFilters() {
+    const selected = Object.values(FILTER_CONTROL_IDS).filter(id => 
+
+Boolean($(id).value));
+    if (!selected.length) {
+        $("filter-message").textContent = "اختر قيمة واحدة على الأقل من القوائم، أو استخدم زر 
+
+مسح الاختيارات لعرض النتائج دون هذه الفلاتر.";
+        return;
+    }
+    runChosenFilters(`تم تطبيق ${selected.length.toLocaleString("ar-EG")} معيارًا 
+
+معًا. النتائج تُعرض على صفحات محدودة.`);
+}
+/* للتوافق مع أي استدعاء قديم: زر التطبيق العام يطبق كل الاختيارات المحددة. */
+function applyFilters() { applyAllSelectedFilters(); }
 
 /* عرض كل المستندات مع بقاء التقسيم */
 function showAllDocuments() {
@@ -5163,18 +6557,21 @@ function showAllDocuments() {
         databaseSearchTimer = null;
     }
     activeQuickFilter = "all";
-    document.querySelectorAll("[data-quick-filter]").forEach(button => button.classList.remove("active"));
+    document.querySelectorAll("[data-quick-filter]").forEach(button => 
+
+button.classList.remove("active"));
     $("search-text").value = "";
     $("filter-type").value = "";
     $("filter-status").value = "";
     $("filter-day").value = "";
     $("filter-month").value = "";
     $("filter-year").value = "";
+    commitFilterSelectionFromControls();
 
     resetDocumentPagination();
 
     $("filter-message").textContent =
-        "تم عرض كل المستندات";
+        "تم مسح الاختيارات؛ ستظهر النتائج على صفحات محدودة";
 
     loadDocuments(true);
 }
@@ -5186,7 +6583,9 @@ function changePage(number) {
         const lastRow = currentDocuments[currentDocuments.length - 1];
         const cursor = makeDocumentCursor(lastRow);
         if (!cursor) {
-            console.warn("Unsupported primary-key format; using offset pagination for this view.");
+            console.warn("Unsupported primary-key format; using offset 
+
+pagination for this view.");
             cursorPaginationDisabledForView = true;
         } else {
             documentPageCursors[currentPage + 1] = cursor;
@@ -5202,14 +6601,18 @@ function scheduleDatabaseSearch(immediate = false, expanded = false) {
     clearTimeout(databaseSearchTimer);
     expandedDatabaseSearch = expanded;
     documentsLoadRequestId++;
-    const runSearch = () => { resetDocumentPagination(); loadDocuments(true); };
+    const runSearch = () => { resetDocumentPagination(); loadDocuments
+
+(true); };
     if (immediate) runSearch();
     else {
         setListLoadingStatus("سيبدأ البحث بمجرد توقفك عن الكتابة", true);
         databaseSearchTimer = setTimeout(runSearch, 450);
     }
 }
-$("search-text").addEventListener("input", () => scheduleDatabaseSearch(false, false));
+$("search-text").addEventListener("input", () => scheduleDatabaseSearch
+
+(false, false));
 $("search-text").addEventListener("keydown", event => {
     if (event.key === "Enter") {
         event.preventDefault();
@@ -5236,7 +6639,9 @@ $("sort-documents").addEventListener(
 
 /* بدء النظام */
 const pageSizeLabel = $("page-size-label");
-if (pageSizeLabel) pageSizeLabel.textContent = `${DOCUMENT_PAGE_SIZE} بطاقات في كل صفحة`;
+if (pageSizeLabel) pageSizeLabel.textContent = `${DOCUMENT_PAGE_SIZE} 
+
+بطاقات في كل صفحة`;
 async function startApplication() {
     const session =
         await db.auth.getSession();
@@ -5388,7 +6793,9 @@ if (saveCompanyButton) {
                 message.style.color =
                     "#b42318";
 
-                message.textContent = friendlyErrorMessage(result.error, "إنشاء الشركة");
+                message.textContent = friendlyErrorMessage(result.error, "إنشاء 
+
+الشركة");
 
                 return;
             }
@@ -5475,20 +6882,46 @@ async function loadOrganizationMembers() {
 
     list.innerHTML =
         result.data.map(member => `
-            <div style="padding:10px 0;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.85rem;flex-wrap:wrap;">
-                <span style="overflow-wrap:anywhere;">${escapeHtml(member.member_email)}</span>
+            <div style="padding:10px 0;border-bottom:1px solid 
+
+#e5e7eb;display:flex;justify-content:space-between;align-
+
+items:center;gap:10px;font-size:.85rem;flex-wrap:wrap;">
+                <span style="overflow-wrap:anywhere;">${escapeHtml
+
+(member.member_email)}</span>
                 <div style="text-align:left;">
                     <b style="color:#17324d;">
-                        ${member.member_role === "owner" ? "مالك الشركة" : member.member_role === "admin" ? "مدير" : "موظف"}
+                        ${member.member_role === "owner" ? "مالك الشركة" : 
+
+member.member_role === "admin" ? "مدير" : "موظف"}
                     </b>
                     ${member.member_role === "member" ? `
-                        <label style="display:block;margin-top:6px;font-size:.72rem;color:#6b7280;cursor:pointer;">
-                            <input type="checkbox" class="member-delete-permission" data-member-id="${member.member_user_id}" ${member.member_can_delete ? "checked" : ""}>
+                        <label style="display:block;margin-top:6px;font-
+
+size:.72rem;color:#6b7280;cursor:pointer;">
+                            <input type="checkbox" class="member-delete-permission" 
+
+data-member-id="${member.member_user_id}" 
+
+${member.member_can_delete ? "checked" : ""}>
                             السماح بالحذف
                         </label>
                     ` : ""}
-                    ${member.member_role !== "owner" && (currentOrganizationRole === "owner" || member.member_role === "member") ? `
-                        <button type="button" class="remove-organization-member-button" data-member-id="${member.member_user_id}" data-member-email="${escapeHtml(member.member_email)}" style="margin-top:7px;border:1px solid #f0b8b3;border-radius:7px;padding:6px 9px;background:#fff5f4;color:#b42318;font-size:.75rem;font-weight:bold;">
+                    ${member.member_role !== "owner" && 
+
+(currentOrganizationRole === "owner" || member.member_role === 
+
+"member") ? `
+                        <button type="button" class="remove-organization-member-
+
+button" data-member-id="${member.member_user_id}" data-member-
+
+email="${escapeHtml(member.member_email)}" style="margin-
+
+top:7px;border:1px solid #f0b8b3;border-radius:7px;padding:6px 
+
+9px;background:#fff5f4;color:#b42318;font-size:.75rem;font-weight:bold;">
                             إزالة من الشركة
                         </button>
                     ` : ""}
@@ -5496,16 +6929,22 @@ async function loadOrganizationMembers() {
             </div>
         `).join("");
 
-    document.querySelectorAll(".remove-organization-member-button").forEach(function (button) {
+    document.querySelectorAll(".remove-organization-member-
+
+button").forEach(function (button) {
         button.addEventListener("click", async function () {
             const memberId = button.dataset.memberId;
             const memberEmail = button.dataset.memberEmail || "هذا العضو";
             const confirmed = window.confirm(
-                `هل تريد إزالة ${memberEmail} من شركتك؟\n\nسيُزال وصوله إلى الشركة فقط. لن يُحذف حسابه أو أي مستند أو بيانات محفوظة.`
+                `هل تريد إزالة ${memberEmail} من شركتك؟\n\nسيُزال وصوله إلى الشركة فقط. لن 
+
+يُحذف حسابه أو أي مستند أو بيانات محفوظة.`
             );
             if (!confirmed) return;
 
-            const message = document.getElementById("employees-window-message");
+            const message = document.getElementById("employees-window-
+
+message");
             button.disabled = true;
             if (message) {
                 message.style.color = "#a76500";
@@ -5513,13 +6952,17 @@ async function loadOrganizationMembers() {
             }
 
             try {
-                const removalResult = await db.rpc("remove_organization_member", {
+                const removalResult = await db.rpc
+
+("remove_organization_member", {
                     p_member_user_id: memberId
                 });
                 if (removalResult.error) throw removalResult.error;
                 if (message) {
                     message.style.color = "#16845b";
-                    message.textContent = "تمت إزالة العضوية. بقي حساب الموظف ومستندات الشركة محفوظة.";
+                    message.textContent = "تمت إزالة العضوية. بقي حساب الموظف ومستندات 
+
+الشركة محفوظة.";
                 }
                 await loadOrganizationMembers();
             } catch (error) {
@@ -5527,7 +6970,9 @@ async function loadOrganizationMembers() {
                 button.disabled = false;
                 if (message) {
                     message.style.color = "#b42318";
-                    message.textContent = friendlyErrorMessage(error, "إزالة عضوية الموظف");
+                    message.textContent = friendlyErrorMessage(error, "إزالة عضوية 
+
+الموظف");
                 }
             }
         });
@@ -5719,7 +7164,9 @@ if (addEmployeeButton) {
                 message.style.color =
                     "#b42318";
 
-                message.textContent = friendlyErrorMessage(result.error, "إضافة الموظف");
+                message.textContent = friendlyErrorMessage(result.error, "إضافة 
+
+الموظف");
 
                 return;
             }
