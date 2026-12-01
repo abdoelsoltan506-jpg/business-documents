@@ -3579,7 +3579,7 @@ function buildQuery() {
     source_url,
     business_document_item_count,
     business_document_first_item_name
-`, { count: "estimated" });
+`); // نسخة اختبار تشخيصية: لا تطلب تقدير إجمالي السجلات في استعلام القائمة.
     // تضييق النطاق في PostgreSQL قبل الفلاتر؛ RLS يظل الحاجز الأمني الأساسي.
     if (currentOrganizationId) query = query.eq("organization_id", currentOrganizationId);
     if (activeSort === "oldest") {
