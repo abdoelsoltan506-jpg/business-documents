@@ -2533,38 +2533,7 @@ dialog#analytics-dialog[open] .analytics-modal {
     </div>
 </section>
 
-<!-- لوحة ما يحتاج إلى متابعة -->
-<section class="panel followup-panel">
-    <h2>ما يحتاج إلى متابعة</h2>
-    <div class="followup-grid">
-        <button type="button" class="followup-card" onclick="applyQuickFilter('all')"><span>كل المستندات</span><strong id="followup-all">—</strong></button>
-        <button type="button" class="followup-card warning" onclick="applyQuickFilter('open')"><span>مفتوح</span><strong id="followup-open">—</strong></button>
-        <button type="button" class="followup-card warning" onclick="applyQuickFilter('review')"><span>قيد المراجعة</span><strong id="followup-review">—</strong></button>
-        <button type="button" class="followup-card danger" onclick="applyQuickFilter('incomplete')"><span>بيانات ناقصة</span><strong id="followup-incomplete">—</strong></button>
-        <button type="button" class="followup-card danger" onclick="applyQuickFilter('stale')"><span>لم تُحدّث منذ 30 يومًا</span><strong id="followup-stale">—</strong></button>
-        <button type="button" class="followup-card" onclick="applyQuickFilter('recent7')"><span>أُضيف خلال 7 أيام</span><strong id="followup-recent7">—</strong></button>
-        <button type="button" class="followup-card" onclick="applyQuickFilter('recent')"><span>أُضيف خلال 30 يومًا</span><strong id="followup-recent">—</strong></button>
-        <button type="button" class="followup-card priority-card" onclick="applyQuickFilter('priority')"><span>الأولوية اليوم</span><strong id="followup-priority">—</strong></button>
-    </div>
-    <div class="actions" style="margin-top:12px;">
-        <button type="button" class="primary-button" onclick="refreshFollowupSummary(true)">تحديث ملخص المتابعة</button>
-        <button type="button" class="secondary-button" onclick="openAnalytics()">تحليل تفصيلي عند الطلب</button>
-        <span id="followup-updated" class="message"></span>
-    </div>
-    <div id="followup-message" class="message" style="margin-top:10px;">اضغط «تحديث ملخص المتابعة» لتحميل أرقام فقط.</div>
-    <section class="activity-panel today-operations-panel">
-        <div class="actions" style="margin-top:8px;">
-            <h3 style="margin:0;color:var(--navy);font-size:.95rem;">عمليات اليوم</h3>
-            <button type="button" class="secondary-button" onclick="loadTodayOperations(true)">تحديث عمليات اليوم</button>
-            <span id="today-operations-updated" class="message"></span>
-        </div>
-        <p class="compatibility-note" style="margin:8px 0 12px;">تصنيف تشغيلي خفيف مبني على سجلات أُضيفت أو عُدّلت اليوم، مع توزيعها حسب الحالة الحالية. لا يتم تحميل كل المستندات.</p>
-        <div id="today-operations-grid" class="followup-grid">
-            <div class="empty" style="padding:18px;grid-column:1/-1;">اضغط «تحديث عمليات اليوم» لطلب أرقام اليوم فقط.</div>
-        </div>
-        <div id="today-operations-message" class="message" style="margin-top:10px;"></div>
-    </section>
-</section>
+<!-- تم إخفاء لوحات الإحصاءات مؤقتًا لتجنب استعلامات تتجاوز المهلة. -->
 
 <!-- الفلاتر -->
 <section class="panel">
@@ -2647,10 +2616,6 @@ dialog#analytics-dialog[open] .analytics-modal {
 
         <button class="secondary-button" onclick="showAllDocuments()">
             عرض الكل
-        </button>
-
-        <button class="secondary-button" type="button" onclick="openAnalytics()">
-            لوحة متابعة نشاط المستندات وجودة البيانات
         </button>
 
         <span id="filter-message" class="message"></span>
@@ -3579,7 +3544,7 @@ function buildQuery() {
     source_url,
     business_document_item_count,
     business_document_first_item_name
-`); // نسخة اختبار تشخيصية: لا تطلب تقدير إجمالي السجلات في استعلام القائمة.
+`, { count: "estimated" });
     // تضييق النطاق في PostgreSQL قبل الفلاتر؛ RLS يظل الحاجز الأمني الأساسي.
     if (currentOrganizationId) query = query.eq("organization_id", currentOrganizationId);
     if (activeSort === "oldest") {
@@ -3834,7 +3799,7 @@ async function loadDocuments(autoNavigate = false) {
 
     const approxText = totalDocuments === null
         ? `${currentDocuments.length.toLocaleString("ar-EG")} مستند في الصفحة`
-        : `نحو ${totalDocuments.toLocaleString("ar-EG")} مستند في النتائج`;
+        : `نحو ${totalDocuments.toLocaleString("ar-EG")} مستند في النتائج تقريبا وليس اجمالا`;
     $("document-count").textContent = approxText;
     $("page-info").textContent = `صفحة ${currentPage + 1} — إجمالي تقريبي`;
     $("previous-button").disabled = currentPage === 0;
@@ -4070,12 +4035,11 @@ function localTodayRange() {
 const DOCUMENT_STATUS_OPTIONS = ["مفتوح", "قيد المراجعة", "ساري", "مغلق", "ملغي"];
 let dashboardMetricsRequestId = 0;
 let dashboardMetricsRefreshTimer = null;
-function scheduleDashboardMetricsRefresh(delay = 650) {
+function scheduleDashboardMetricsRefresh(_delay = 650) {
+    // تم إيقاف استدعاءات لوحة المؤشرات مؤقتًا بعد تجاوز دالتها مهلة قاعدة البيانات.
+    // لا يؤثر ذلك على تحميل المستندات أو الإضافة أو التعديل أو الحذف أو الصلاحيات.
     clearTimeout(dashboardMetricsRefreshTimer);
-    dashboardMetricsRefreshTimer = setTimeout(() => {
-        dashboardMetricsRefreshTimer = null;
-        void refreshFollowupSummary(true);
-    }, delay);
+    dashboardMetricsRefreshTimer = null;
 }
 function invalidateDashboardMetrics() {
     followupSummaryCache = null;
