@@ -1,0 +1,200 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الالتزامات والمتابعة — DocFlow</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#17324d;--blue:#2563eb;--bg:#f4f7fb;--line:#dbe3ee;--text:#1f2937;--muted:#64748b;--green:#16845b;--red:#b42318;--orange:#a76500}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}header{background:var(--navy);color:#fff;padding:18px 20px;position:sticky;top:0;z-index:2}.header-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px}h1{font-size:1.25rem;margin:0}header p{margin:5px 0 0;color:#dbeafe;font-size:.82rem}.container{max-width:1180px;margin:auto;padding:20px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 5px 18px #17324d10}h2{font-size:1rem;color:var(--navy);margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}label{display:block;color:var(--navy);font-weight:bold;font-size:.78rem;margin-bottom:5px}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--text);font:inherit}textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.button{border:0;border-radius:8px;padding:10px 15px;color:#fff;background:var(--blue);cursor:pointer;font:inherit;font-weight:bold}.button.secondary{background:#e8eef5;color:var(--navy)}.button.green{background:var(--green)}.button.red{background:#fbe9e7;color:var(--red)}.message{min-height:20px;margin-top:10px;font-size:.82rem}.hidden{display:none!important}.toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.toolbar>div{flex:1 1 180px}.obligation{border:2px solid #1d4ed8;border-right:10px solid #1d4ed8;border-radius:12px;padding:14px;margin-top:10px;background:#bfdbfe;box-shadow:0 6px 16px #17324d24}.obligation.completed{border-color:#0f9f68;border-right-color:#087f55;background:#a7f3d0;opacity:1}.obligation.overdue{border-color:#dc2626;border-right-color:#b91c1c;background:#fecaca}.obligation.cancelled{border-color:#64748b;border-right-color:#475569;background:#cbd5e1}.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:16px}.pager span{color:var(--muted);font-size:.8rem}.pager .button{padding:8px 13px}.obligation-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.obligation-title{font-weight:bold;color:var(--navy);font-size:1rem}.linked-document{margin-top:12px;padding:11px 12px;border:1px solid #b8c9da;border-radius:9px;background:rgba(255,255,255,.82)}.linked-document strong{display:block;color:var(--navy);font-size:.8rem;margin-bottom:5px}.linked-document span{color:#405a73;font-size:.76rem;line-height:1.7}.badge{border-radius:999px;padding:4px 9px;font-size:.72rem;font-weight:bold;background:#eaf2fb;color:#1d4e89;white-space:nowrap}.badge.completed{background:#eaf7f1;color:var(--green)}.badge.overdue{background:#fff0f0;color:var(--red)}.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.meta div{background:#f8fafc;border-radius:8px;padding:8px;font-size:.76rem}.meta span{display:block;color:var(--muted);font-size:.68rem;margin-bottom:3px}.empty{text-align:center;padding:35px;color:var(--muted)}.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.alerts-panel{margin-bottom:14px;padding:13px;border:1px solid #f1c36b;border-radius:11px;background:#fff9e8}.alerts-panel h2{color:#795600;font-size:.9rem;margin:0 0 8px}.alert-item{padding:8px 9px;margin-top:6px;border-radius:8px;background:#fff;border:1px solid #f1d38b;color:#795600;font-size:.76rem}.alerts-empty{color:#8a6a20;font-size:.76rem}.analytics-panel{margin-bottom:14px;padding:13px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(135deg,#fbfdff,#f3f8ff)}.analytics-title{margin:0 0 10px;color:var(--navy);font-size:.9rem}.analytics-note{margin:0 0 12px;color:var(--muted);font-size:.74rem}.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.analytics-card{padding:11px;border:1px solid #d8e3ef;border-radius:10px;background:#fff}.analytics-card h3{margin:0 0 8px;color:var(--navy);font-size:.8rem}.analytics-row{display:grid;grid-template-columns:75px 1fr 45px;gap:7px;align-items:center;margin:7px 0;font-size:.72rem;color:#405a73}.analytics-track{height:10px;border-radius:99px;background:#e8eef5;overflow:hidden}.analytics-bar{height:100%;border-radius:99px;background:#2563eb;transition:width .35s ease}.analytics-bar.previous{background:#94a3b8}.analytics-value{font-weight:bold;text-align:left;color:var(--navy)}.analytics-delta{margin-top:8px;color:var(--muted);font-size:.72rem}@media(max-width:700px){.analytics-grid{grid-template-columns:1fr}}.summary-card{padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center}.summary-card span{display:block;color:var(--muted);font-size:.72rem}.summary-card strong{display:block;margin-top:4px;font-size:1.3rem;color:var(--navy)}.summary-card.open{border-top:4px solid #2563eb}.summary-card.completed{border-top:4px solid #16845b}.summary-card.overdue{border-top:4px solid #b42318}.summary-card.cancelled{border-top:4px solid #64748b}.incomplete-box{margin-top:12px;padding:10px 12px;border:1px solid #e3bd55;border-radius:9px;background:#fff4cf;color:#795600;font-size:.78rem;line-height:1.7}.incomplete-box a{display:inline-block;margin-top:7px;padding:6px 9px;border-radius:7px;background:#d99b00;color:#fff;text-decoration:none;font-weight:bold}.busy-indicator{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;background:#17324d;color:#fff;box-shadow:0 8px 25px #0004;font-size:.78rem}.busy-spinner{width:15px;height:15px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:docflow-spin .7s linear infinite}@keyframes docflow-spin{to{transform:rotate(360deg)}}@media(max-width:700px){.header-inner{align-items:flex-start;flex-direction:column}.container{padding:12px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* حركة موحدة وخفيفة لكل عناصر الواجهة، بلا مكتبات إضافية */
+@keyframes docflow-ui-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.panel,.obligation,.linked-document,.button,.badge,.color-guide{animation:docflow-ui-in .32s ease both}
+.button{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}.button:hover{transform:translateY(-2px);box-shadow:0 6px 14px #17324d22;filter:brightness(1.04)}
+.color-guide{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f8fbff;color:var(--navy);font-size:.78rem}.color-guide strong{margin-left:3px}.color-key{display:inline-flex;align-items:center;gap:5px}.color-dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #0002}.color-dot.open{background:#1d4ed8}.color-dot.completed{background:#087f55}.color-dot.overdue{background:#b91c1c}.color-dot.cancelled{background:#475569}
+.help-window{position:fixed;inset:0;z-index:20;background:#0b1726aa;display:flex;align-items:center;justify-content:center;padding:18px}.help-box{width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:15px;padding:20px;box-shadow:0 20px 70px #0005;animation:docflow-ui-in .32s ease both}.help-box h2{margin-top:0}.help-box p,.help-box li{font-size:.84rem;line-height:1.9;color:#405a73}.help-box ul{padding-right:22px}.help-close{float:left;background:#e8eef5;color:var(--navy)}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div><h1>الالتزامات والمتابعة</h1><p>وحدة مستقلة داخل DocFlow لمواعيد الدفع والتحصيل والإجراءات</p></div><div><span id="company-name"></span><button id="logout" class="button secondary hidden" type="button" onclick="logout()">خروج</button></div></div></header>
+<main class="container">
+<section id="login-panel" class="panel"><h2>دخول DocFlow</h2><div class="grid"><div><label>البريد الإلكتروني</label><input id="email" type="email"></div><div><label>كلمة المرور</label><input id="password" type="password"></div></div><div class="actions"><button class="button" onclick="login()">دخول</button></div><div id="login-message" class="message"></div></section>
+<section id="app" class="hidden">
+<section id="alerts-panel" class="alerts-panel hidden"><h2>تنبيهات قريبة</h2><div id="alerts-list"></div></section>
+<section class="panel"><h2>إضافة متابعة خاصة عند الحاجة</h2><p style="margin:-5px 0 14px;color:var(--muted);font-size:.8rem;line-height:1.7">المستندات المهمة تنشئ متابعتها تلقائيًا عند حفظها في مركز المستندات إذا كان <strong>الفترة إلى</strong> تاريخًا بصيغة 2027-01-30. استخدم هذا النموذج فقط لإضافة متابعة إضافية غير تلقائية.</p><div class="grid"><div><label>بحث سريع عن المستند</label><input id="document-search" placeholder="رقم أو جهة" oninput="searchDocuments()"><label style="margin-top:6px">المستند</label><select id="document-id"><option value="">اختر المستند</option></select></div><div><label>نوع الالتزام</label><select id="obligation-type"><option value="payment">دفع</option><option value="collection">تحصيل</option><option value="delivery">توريد أو تسليم</option><option value="contract_end">انتهاء عقد</option><option value="guarantee_end">انتهاء ضمان</option><option value="action">إجراء مطلوب</option></select></div><div><label>العنوان</label><input id="title" placeholder="مثال: موعد سداد الدفعة الأولى"></div><div><label>تاريخ الاستحقاق</label><input id="due-date" type="date"></div><div><label>المبلغ</label><input id="amount" type="number" min="0" step="0.01"></div><div><label>الحالة</label><select id="status"><option value="open">مفتوح</option><option value="completed">مكتمل</option><option value="overdue">متأخر</option><option value="cancelled">ملغي</option></select></div><div class="full"><label>ملاحظات</label><textarea id="notes" placeholder="ما الإجراء المطلوب؟"></textarea></div></div><div class="actions"><button class="button green" onclick="addObligation()">حفظ المتابعة الخاصة</button><button class="button secondary" onclick="clearForm()">مسح</button></div><div id="form-message" class="message"></div></section>
+<section class="panel"><div id="analytics" class="analytics-panel"><h2 class="analytics-title">تحليل الشهر الحالي مقارنة بالشهر السابق</h2><p class="analytics-note">الأرقام تُقرأ من قاعدة البيانات. نسبة إنجاز المستندات = المستندات المغلقة ÷ إجمالي المستندات التي أُنشئت في الشهر، والمتأخرات تأتي من مركز المتابعة.</p><div class="analytics-grid"><div class="analytics-card"><h3>نسبة إنجاز المستندات</h3><div class="analytics-row"><span>هذا الشهر</span><div class="analytics-track"><div id="completion-current-bar" class="analytics-bar" style="width:0"></div></div><strong id="completion-current">—</strong></div><div class="analytics-row"><span>الشهر السابق</span><div class="analytics-track"><div id="completion-previous-bar" class="analytics-bar previous" style="width:0"></div></div><strong id="completion-previous">—</strong></div><div id="completion-delta" class="analytics-delta">جاري التحليل...</div></div><div class="analytics-card"><h3>المتابعات المتأخرة</h3><div class="analytics-row"><span>هذا الشهر</span><div class="analytics-track"><div id="overdue-current-bar" class="analytics-bar" style="width:0;background:#b42318"></div></div><strong id="overdue-current">—</strong></div><div class="analytics-row"><span>الشهر السابق</span><div class="analytics-track"><div id="overdue-previous-bar" class="analytics-bar previous" style="width:0"></div></div><strong id="overdue-previous">—</strong></div><div id="overdue-delta" class="analytics-delta">جاري التحليل...</div></div></div></div><div id="summary" class="summary-grid"><div class="summary-card open"><span>مفتوح</span><strong>—</strong></div><div class="summary-card completed"><span>منجز</span><strong>—</strong></div><div class="summary-card overdue"><span>متأخر</span><strong>—</strong></div><div class="summary-card cancelled"><span>ملغي</span><strong>—</strong></div></div><div class="toolbar"><div><label>بحث</label><input id="search" oninput="queueObligationsSearch()" placeholder="العنوان أو الملاحظات"></div><div><label>الحالة</label><select id="filter-status" onchange="page=0;loadObligations()"><option value="">كل الحالات</option><option value="open">مفتوح</option><option value="completed">مكتمل</option><option value="overdue">متأخر</option><option value="cancelled">ملغي</option></select></div><div><button class="button secondary" onclick="loadAll()">تحديث</button></div><div><button class="button secondary" type="button" onclick="showHelp()">التعليمات</button></div></div><div class="color-guide"><strong>دليل الألوان:</strong><span class="color-key"><i class="color-dot open"></i>مفتوح</span><span class="color-key"><i class="color-dot completed"></i>منجز</span><span class="color-key"><i class="color-dot overdue"></i>متأخر</span><span class="color-key"><i class="color-dot cancelled"></i>ملغي</span></div><div id="list"><div class="empty">جاري التحميل...</div></div><div id="pager" class="pager"></div></section>
+</section>
+</main>
+<div id="busy-indicator" class="busy-indicator hidden"><span class="busy-spinner"></span><span>جاري التنفيذ...</span></div>
+<div id="help-window" class="help-window hidden" role="dialog" aria-modal="true" aria-labelledby="help-title"><div class="help-box"><button class="button help-close" type="button" onclick="hideHelp()">إغلاق</button><h2 id="help-title">طريقة استخدام مركز المتابعة</h2><p><strong>1. الإدخال مرة واحدة:</strong> أضف المستند من مركز المستندات. إذا كان نوعه مهمًا وكتبت تاريخ النهاية في خانة «إلى / نهاية الفترة» بصيغة 2027-01-30، ينشئ النظام بطاقة متابعة تلقائيًا.</p><p><strong>2. المتابعة:</strong> افتح هذه الصفحة لترى البطاقات. لا تحتاج إلى تسجيل المستند مرة ثانية.</p><p><strong>3. معنى الألوان:</strong></p><ul><li>الأزرق: المتابعة مفتوحة وتحتاج إجراء.</li><li>الأخضر: تم إنجاز المتابعة.</li><li>الأحمر: المتابعة متأخرة.</li><li>الرمادي: المتابعة ملغاة.</li></ul><p><strong>4. الأزرار:</strong> استخدم «تم الإنجاز» عند انتهاء العمل، و«تحديث» لجلب آخر البيانات، و«التعليمات» لفتح هذا الدليل. نموذج «إضافة متابعة خاصة» للحالات الإضافية فقط.</p></div></div>
+<script>
+const SUPABASE_URL="https://jhnggomihzdtexiwtwwb.supabase.co";
+const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impobmdnb21paHpkdGV4aXd0d3diIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4OTYwOTMsImV4cCI6MjEwOTQ3MjA5M30.TV0_1-wrXnQJG29HUZiEJQKxJcQdW3AyjITKhSgn0JQ";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let orgId=null, documents=[], linkedDocuments={}, obligations=[], page=0, totalCount=0;
+const pageCache=new Map();
+const MAX_PAGE_CACHE=5;
+const PAGE_SIZE=20;
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+function message(id,text,color){$(id).textContent=text;$(id).style.color=color||""}
+function showHelp(){$("help-window").classList.remove("hidden")}
+function hideHelp(){$("help-window").classList.add("hidden")}
+function setBusy(active){$("busy-indicator").classList.toggle("hidden",!active)}
+function clearPageCache(){pageCache.clear()}
+function pageCacheKey(){return JSON.stringify({page,term:$("search").value.trim(),filter:$("filter-status").value})}
+function savePageCache(key,value){if(pageCache.has(key))pageCache.delete(key);pageCache.set(key,value);while(pageCache.size>MAX_PAGE_CACHE)pageCache.delete(pageCache.keys().next().value)}
+async function loadSummary(){
+    const statuses=["open","completed","overdue","cancelled"];
+    const results=await Promise.all(statuses.map(status=>db.from("document_obligations").select("id",{count:"exact",head:true}).eq("organization_id",orgId).eq("status",status)));
+    const cards=[...document.querySelectorAll("#summary .summary-card strong")];
+    results.forEach((result,index)=>{cards[index].textContent=result.error?"—":String(result.count||0)});
+}
+function monthRange(offset){
+    const now=new Date();
+    const start=new Date(now.getFullYear(),now.getMonth()+offset,1);
+    const end=new Date(now.getFullYear(),now.getMonth()+offset+1,1);
+    return {start:start.toISOString(),end:end.toISOString()};
+}
+async function countCreated(table,start,end){
+    const q=await db.from(table).select("id",{count:"exact",head:true}).eq("organization_id",orgId).gte("created_at",start).lt("created_at",end);
+    return q.count||0;
+}
+async function countByCreated(table,field,value,start,end){
+    const q=await db.from(table).select("id",{count:"exact",head:true}).eq("organization_id",orgId).eq(field,value).gte("created_at",start).lt("created_at",end);
+    return q.count||0;
+}
+async function countOverdueByDueDate(start,end){
+    const q=await db.from("document_obligations").select("id",{count:"exact",head:true}).eq("organization_id",orgId).eq("status","overdue").gte("due_date",start.slice(0,10)).lt("due_date",end.slice(0,10));
+    return q.count||0;
+}
+async function loadAnalytics(){
+    const current=monthRange(0),previous=monthRange(-1);
+    const [totalCurrent,totalPrevious,completedCurrent,completedPrevious,overdueCurrent,overduePrevious]=await Promise.all([
+        countCreated("business_documents",current.start,current.end),
+        countCreated("business_documents",previous.start,previous.end),
+        countByCreated("business_documents","status","مغلق",current.start,current.end),
+        countByCreated("business_documents","status","مغلق",previous.start,previous.end),
+        countOverdueByDueDate(current.start,current.end),
+        countOverdueByDueDate(previous.start,previous.end)
+    ]);
+    const tc=totalCurrent,tp=totalPrevious;
+    const rc=tc?Math.round(completedCurrent/tc*100):0,rp=tp?Math.round(completedPrevious/tp*100):0;
+    const maxOverdue=Math.max(overdueCurrent,overduePrevious,1);
+    $("completion-current").textContent=rc+"%";$("completion-previous").textContent=rp+"%";$("completion-current-bar").style.width=rc+"%";$("completion-previous-bar").style.width=rp+"%";
+    $("overdue-current").textContent=String(overdueCurrent);$("overdue-previous").textContent=String(overduePrevious);$("overdue-current-bar").style.width=Math.round(overdueCurrent/maxOverdue*100)+"%";$("overdue-previous-bar").style.width=Math.round(overduePrevious/maxOverdue*100)+"%";
+    $("completion-delta").textContent="التغير عن الشهر السابق: "+(rc-rp>=0?"+":"")+(rc-rp)+" نقطة مئوية";
+    $("overdue-delta").textContent="التغير عن الشهر السابق: "+(overdueCurrent-overduePrevious>=0?"+":"")+(overdueCurrent-overduePrevious)+" متابعة";
+}
+async function loadAlerts(){
+    const result=await db.from("document_obligation_alerts").select("id,message,due_date,created_at").eq("organization_id",orgId).eq("is_read",false).order("due_date",{ascending:true}).limit(5);
+    if(result.error){$("alerts-panel").classList.add("hidden");return}
+    const rows=result.data||[];
+    $("alerts-panel").classList.toggle("hidden",rows.length===0);
+    $("alerts-list").innerHTML=rows.length?rows.map(a=>`<div class="alert-item">${esc(a.message)}</div>`).join(""):`<div class="alerts-empty">لا توجد تنبيهات قريبة.</div>`;
+}
+async function login(){const email=$("email").value.trim(),password=$("password").value;if(!email||!password){message("login-message","اكتب البريد وكلمة المرور","var(--red)");return}setBusy(true);try{message("login-message","جاري الدخول...","var(--orange)");const {error}=await db.auth.signInWithPassword({email,password});if(error){message("login-message","فشل الدخول: "+error.message,"var(--red)");return}await start()}finally{setBusy(false)}}
+async function start(){const {data:{user}}=await db.auth.getUser();if(!user)return;const org=await db.rpc("get_my_organization_id");if(org.error||!org.data){message("login-message","هذا المستخدم غير مرتبط بشركة","var(--red)");return}orgId=org.data;$("login-panel").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");await loadAll()}
+async function loadAll(){
+    if(!orgId)return;
+    setBusy(true);
+    try{
+        await searchDocuments();
+        await loadObligations(false);
+        await loadSummary();
+        await loadAnalytics();
+        await loadAlerts();
+    }finally{setBusy(false)}
+}
+async function searchDocuments(){
+    if(!orgId)return;
+    const term=$("document-search").value.trim();
+    let query=db.from("business_documents")
+        .select("id,document_number,entity_name,document_type")
+        .eq("organization_id",orgId)
+        .order("id",{ascending:false})
+        .limit(40);
+    if(term) query=query.or(`document_number.ilike.%${term}%,entity_name.ilike.%${term}%,document_type.ilike.%${term}%`);
+    const docs=await query;
+    if(docs.error){message("form-message","تعذر تحميل المستندات: "+docs.error.message,"var(--red)");return}
+    documents=docs.data||[];
+    $("document-id").innerHTML='<option value="">اختر المستند</option>'+documents.map(d=>`<option value="${d.id}">${esc(d.document_number||"بدون رقم")} — ${esc(d.entity_name||"")} — ${esc(d.document_type||"")}</option>`).join("");
+}
+let searchTimer=null;
+function queueObligationsSearch(){
+    clearTimeout(searchTimer);
+    searchTimer=setTimeout(()=>{page=0;loadObligations(true)},350);
+}
+async function loadObligations(showLoading=true){
+    if(showLoading)setBusy(true);
+    try{
+    const from=page*PAGE_SIZE;
+    const to=from+PAGE_SIZE-1;
+    const term=$("search").value.trim();
+    const filter=$("filter-status").value;
+    const cacheKey=pageCacheKey();
+    const cached=pageCache.get(cacheKey);
+    if(cached){
+        obligations=cached.obligations;
+        totalCount=cached.totalCount;
+        linkedDocuments={...cached.linkedDocuments};
+        render();
+        return;
+    }
+    let query=db.from("document_obligations")
+        .select("*",{count:"exact"})
+        .eq("organization_id",orgId)
+        .order("due_date",{ascending:true,nullsFirst:false});
+    if(filter) query=query.eq("status",filter);
+    if(term) query=query.or(`title.ilike.%${term}%,notes.ilike.%${term}%`);
+    const rows=await query.range(from,to);
+    if(rows.error){message("form-message","نفذ SQL الوحدة أولًا ثم اضغط تحديث","var(--orange)");obligations=[];totalCount=0;render();return}
+    obligations=rows.data||[];
+    totalCount=rows.count||0;
+    linkedDocuments={};
+    const ids=[...new Set(obligations.map(o=>o.document_id).filter(Boolean))];
+    if(ids.length){
+        const linked=await db.from("business_documents").select("id,document_number,entity_name,document_type,document_date").eq("organization_id",orgId).in("id",ids);
+        if(!linked.error) linked.data.forEach(d=>{linkedDocuments[String(d.id)]=d});
+    }
+    savePageCache(cacheKey,{obligations:[...obligations],totalCount,linkedDocuments:{...linkedDocuments}});
+    render();
+    }finally{if(showLoading)setBusy(false)}
+}
+function statusText(s){return {open:"مفتوح",completed:"مكتمل",overdue:"متأخر",cancelled:"ملغي"}[s]||s}
+function typeText(s){return {payment:"دفع",collection:"تحصيل",delivery:"توريد أو تسليم",contract_end:"انتهاء عقد",guarantee_end:"انتهاء ضمان",quote_expiry:"انتهاء عرض سعر",action:"إجراء مطلوب"}[s]||s}
+function docFor(id){return linkedDocuments[String(id)]||documents.find(d=>String(d.id)===String(id))||{}}
+function render(){
+    const list=obligations;
+    $("list").innerHTML=list.length?list.map(o=>{
+        const d=docFor(o.document_id);
+        const automatic = String(o.notes||"").startsWith("تم إنشاؤه تلقائيًا من مركز المستندات");
+        const amountRequired=o.obligation_type==="payment"||o.obligation_type==="collection"||d.document_type==="فاتورة";
+        const missing=[];
+        if(!d.entity_name)missing.push("الجهة");
+        if(!d.document_type)missing.push("نوع المستند");
+        if(!d.document_date)missing.push("تاريخ المستند");
+        if(!o.title)missing.push("عنوان المتابعة");
+        if(!o.due_date)missing.push("تاريخ الاستحقاق");
+        if(amountRequired&&(o.amount===null||o.amount===undefined))missing.push("المبلغ");
+        const incomplete=missing.length>0;
+        return `<article class="obligation ${esc(o.status)}"><div class="obligation-head"><div><div class="obligation-title">${esc(o.title)}</div><div style="color:#405a73;font-size:.76rem;margin-top:4px">${esc(typeText(o.obligation_type))} ${automatic?" — متابعة تلقائية من المستند":" — متابعة مضافة يدويًا"}</div></div><span class="badge ${esc(o.status)}">${esc(statusText(o.status))}</span></div><div class="linked-document"><strong>المستند المرتبط</strong><span>الرقم: ${esc(d.document_number||"بدون رقم")}<br>الجهة: ${esc(d.entity_name||"—")}<br>النوع: ${esc(d.document_type||"—")}<br>التاريخ: ${esc(d.document_date||"—")}</span></div><div class="meta"><div><span>تاريخ الاستحقاق</span>${esc(o.due_date||"—")}</div><div><span>المبلغ</span>${o.amount==null?"—":Number(o.amount).toLocaleString("ar-EG",{minimumFractionDigits:2})}</div><div><span>الحالة</span>${esc(statusText(o.status))}</div><div><span>ملاحظات</span>${esc(o.notes||"—")}</div></div>${incomplete?`<div class="incomplete-box">البيانات غير مكتملة — الناقص: ${esc(missing.join("، "))}.</div>`:""}<div class="actions">${o.status!=="completed"?`<button class="button green" onclick="setStatus(${o.id},'completed')">تم الإنجاز</button>`:""}<button class="button red" onclick="removeObligation(${o.id})">حذف</button></div></article>`
+    }).join(""):"<div class=\"empty\">لا توجد التزامات مطابقة في هذه الصفحة.</div>";
+    const pages=Math.max(1,Math.ceil(totalCount/PAGE_SIZE));
+    $("pager").innerHTML=totalCount?`<button class="button secondary" ${page===0?"disabled":""} onclick="changePage(-1)">السابق</button><span>صفحة ${page+1} من ${pages} — ${totalCount} التزام</span><button class="button secondary" ${page>=pages-1?"disabled":""} onclick="changePage(1)">التالي</button>`:"";
+}
+async function changePage(delta){
+    const pages=Math.max(1,Math.ceil(totalCount/PAGE_SIZE));
+    page=Math.max(0,Math.min(page+delta,pages-1));
+    await loadObligations(true);
+}
+async function addObligation(){const document_id=$("document-id").value,title=$("title").value.trim(),dueDate=$("due-date").value,notes=$("notes").value.trim(),type=$("obligation-type").value,amount=$("amount").value?Number($("amount").value):null;if(!document_id||!title||!dueDate||!notes||((type==="payment"||type==="collection")&&amount===null)){message("form-message","أكمل الحقول الإلزامية: المستند، النوع، العنوان، تاريخ الاستحقاق، الملاحظات، والمبلغ للدفع أو التحصيل","var(--red)");return}setBusy(true);try{clearPageCache();const payload={organization_id:orgId,document_id:Number(document_id),obligation_type:type,title,due_date:dueDate,amount,status:$("status").value,notes};const {error}=await db.from("document_obligations").insert(payload);if(error){message("form-message","فشل الحفظ: "+error.message,"var(--red)");return}message("form-message","تم حفظ الالتزام","var(--green)");clearForm();page=0;await loadAll()}finally{setBusy(false)}}
+async function setStatus(id,status){if(!confirm("تأكيد تغيير حالة هذه المتابعة إلى «تم الإنجاز»؟"))return;setBusy(true);try{const {error}=await db.from("document_obligations").update({status,updated_at:new Date().toISOString()}).eq("id",id).eq("organization_id",orgId);if(error){alert("تعذر التحديث: "+error.message);return}clearPageCache();await loadAll()}finally{setBusy(false)}}
+async function removeObligation(id){if(!confirm("تأكيد الحذف؟ سيتم حذف بطاقة المتابعة فقط، ولن يُحذف المستند الأصلي."))return;setBusy(true);try{const {error}=await db.from("document_obligations").delete().eq("id",id).eq("organization_id",orgId);if(error){alert("تعذر الحذف: "+error.message);return}clearPageCache();if(page>0&&obligations.length===1)page--;await loadAll()}finally{setBusy(false)}}
+function clearForm(){["title","due-date","amount","notes"].forEach(id=>$(id).value="");$("document-id").value="";message("form-message","")}
+async function logout(){await db.auth.signOut();location.reload()}
+db.auth.getSession().then(({data})=>{if(data.session)start()})
+</script>
+</body>
+</html>
