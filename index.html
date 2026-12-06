@@ -216,11 +216,11 @@ button {
 .card-data span { color:#526176; font-weight:600; }
 .card .amount { color:#143c72; }
 .card .details-button { margin-top:auto; }
-.card.card-open { border-right-color:#2563eb; background:#eaf2ff; }
-.card.card-review { border-right-color:#c77700; background:#fff4db; }
-.card.card-valid { border-right-color:#218347; background:#e8f5e9; }
-.card.card-closed { border-right-color:#667085; background:#edf0f4; }
-.card.card-cancelled { border-right-color:#c62828; background:#fdebec; }
+.card.card-open { border-right-color:#1d4ed8; background:#bfdbfe; }
+.card.card-review { border-right-color:#d97706; background:#fde68a; }
+.card.card-valid { border-right-color:#087f55; background:#a7f3d0; }
+.card.card-closed { border-right-color:#475569; background:#cbd5e1; }
+.card.card-cancelled { border-right-color:#b91c1c; background:#fecaca; }
 @media (prefers-reduced-motion:reduce) { .card { transition:none; } .card:hover { transform:none; } }
 @media print { .card { box-shadow:none; transform:none; } }
 
@@ -247,16 +247,16 @@ button {
 }
 
 /* دليل ألوان ثابت غير تفاعلي؛ اللون نفسه المستخدم على بطاقات المستندات */
-.status-open { background:#2563eb; color:#fff; }
-.status-review { background:#c77700; color:#fff; }
-.status-valid { background:#218347; color:#fff; }
-.status-closed { background:#667085; color:#fff; }
-.status-cancelled { background:#c62828; color:#fff; }
-.card.card-open { border-right:7px solid #2563eb; background:#eaf2ff; }
-.card.card-review { border-right:7px solid #c77700; background:#fff4db; }
-.card.card-valid { border-right:7px solid #218347; background:#e8f5e9; }
-.card.card-closed { border-right:7px solid #667085; background:#edf0f4; }
-.card.card-cancelled { border-right:7px solid #c62828; background:#fdebec; }
+.status-open { background:#1d4ed8; color:#fff; }
+.status-review { background:#d97706; color:#fff; }
+.status-valid { background:#087f55; color:#fff; }
+.status-closed { background:#475569; color:#fff; }
+.status-cancelled { background:#b91c1c; color:#fff; }
+.card.card-open { border-right:7px solid #1d4ed8; background:#bfdbfe; }
+.card.card-review { border-right:7px solid #d97706; background:#fde68a; }
+.card.card-valid { border-right:7px solid #087f55; background:#a7f3d0; }
+.card.card-closed { border-right:7px solid #475569; background:#cbd5e1; }
+.card.card-cancelled { border-right:7px solid #b91c1c; background:#fecaca; }
 .status-summary-wrap { margin:0 0 14px; }
 .status-summary-note { margin:0 0 8px; color:#586579; font-size:13px; }
 .status-legend { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:5px 0; }
@@ -1822,6 +1822,19 @@ dialog#analytics-dialog[open] .analytics-modal {
 .filter-main-actions .message { flex:1 1 100%; }
 @media (max-width:760px) { .filter-workspace { grid-template-columns:1fr; } .filter-list-column { order:0; } .filter-settings-column { order:1; } .filter-main-actions > button { width:100%; } .filter-main-actions .primary-button { min-width:0; } }
 
+.document-entry-guide { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 18px; }
+.document-entry-step { padding:12px 14px; border-radius:11px; border:1px solid; line-height:1.7; }
+.document-entry-step strong { display:block; font-size:.86rem; margin-bottom:3px; }
+.document-entry-step span { display:block; font-size:.74rem; }
+.document-entry-step.basic { background:#eff6ff; border-color:#93c5fd; color:#1e40af; }
+.document-entry-step.details { background:#ecfdf5; border-color:#86efac; color:#166534; }
+.document-entry-step.save { background:#fff7ed; border-color:#fdba74; color:#9a3412; }
+.input-panel-title { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.input-panel-title small { color:#64748b; font-size:.75rem; font-weight:normal; }
+.form-grid > div:not(.full-width):not(.quick-optional) { border-right:4px solid #93c5fd; padding-right:9px; }
+.form-grid > .quick-optional:not(.full-width) { border-right:4px solid #86efac; padding-right:9px; }
+.items-section { border-right:4px solid #2563eb; padding-right:12px; }
+@media(max-width:700px){.document-entry-guide{grid-template-columns:1fr}.form-grid > div:not(.full-width):not(.quick-optional),.form-grid > .quick-optional:not(.full-width){padding-right:8px}}
 </style>
 </head>
 
@@ -2295,13 +2308,7 @@ dialog#analytics-dialog[open] .analytics-modal {
 <button type="button" class="secondary-button" onclick="scrollToDocumentResults()" style="margin-top:8px;">
     اذهب إلى البطاقات
 </button>
-<a
-    href="obligations.html"
-    class="secondary-button"
-    style="display:inline-block;text-decoration:none;"
->
-    مركز المتابعة
-</a>
+
     <button
         id="create-company-button"
         class="secondary-button"
@@ -2331,7 +2338,15 @@ dialog#analytics-dialog[open] .analytics-modal {
 <!-- إدخال مستند -->
 <section id="input-panel" class="panel">
 
-    <h2>إدخال مستند جديد</h2>
+    <div class="input-panel-title">
+        <h2>إدخال مستند جديد</h2>
+        <small>اتبع المراحل الثلاث من اليمين إلى اليسار</small>
+    </div>
+    <div class="document-entry-guide" aria-label="مراحل إدخال المستند">
+        <div class="document-entry-step basic"><strong>1 — البيانات الأساسية</strong><span>النوع، الرقم، الجهة، التاريخ والحالة</span></div>
+        <div class="document-entry-step details"><strong>2 — التفاصيل الاختيارية</strong><span>القيمة، البنود، الملاحظات والمرفقات</span></div>
+        <div class="document-entry-step save"><strong>3 — المراجعة والحفظ</strong><span>راجع البيانات ثم اضغط حفظ المستند</span></div>
+    </div>
     <div class="quick-entry-toolbar">
         <button type="button" id="quick-entry-button" class="secondary-button" onclick="toggleQuickEntry()">إضافة سريعة</button>
         <span id="quick-entry-note" class="quick-entry-note">تسجيل أولي سريع: النوع والرقم والجهة والحالة فقط، ويمكن استكمال البيانات لاحقًا.</span>
