@@ -1835,6 +1835,12 @@ dialog#analytics-dialog[open] .analytics-modal {
 .form-grid > .quick-optional:not(.full-width) { border-right:4px solid #86efac; padding-right:9px; }
 .items-section { border-right:4px solid #2563eb; padding-right:12px; }
 @media(max-width:700px){.document-entry-guide{grid-template-columns:1fr}.form-grid > div:not(.full-width):not(.quick-optional),.form-grid > .quick-optional:not(.full-width){padding-right:8px}}
+.window-steps { display:flex; gap:6px; margin:0 0 16px; padding:0; list-style:none; }
+.window-step { flex:1; position:relative; padding:7px 5px; border-radius:8px; text-align:center; font-size:.68rem; font-weight:700; color:#64748b; background:#e8eef5; border:1px solid #d5deea; }
+.window-step.active { color:#fff; background:#2563eb; border-color:#1d4ed8; }
+.window-step.done { color:#166534; background:#bbf7d0; border-color:#86efac; }
+.window-step.warning { color:#9a3412; background:#fed7aa; border-color:#fdba74; }
+@media(max-width:430px){.window-step{font-size:.61rem;padding:7px 2px}}
 </style>
 </head>
 
@@ -1916,6 +1922,9 @@ dialog#analytics-dialog[open] .analytics-modal {
         <h2 style="margin-top:0;color:#17324d;">
             إنشاء حساب جديد
         </h2>
+        <ol class="window-steps" aria-label="مراحل إنشاء الحساب">
+            <li class="window-step active">1. الحساب</li><li class="window-step">2. الشركة</li><li class="window-step">3. البدء</li>
+        </ol>
 
         <label for="signup-email">
             البريد الإلكتروني
@@ -1997,6 +2006,9 @@ dialog#analytics-dialog[open] .analytics-modal {
         <h2 style="margin-top:0;color:#17324d;">
             استعادة كلمة المرور
         </h2>
+        <ol class="window-steps" aria-label="مراحل استعادة كلمة المرور">
+            <li class="window-step active">1. الطلب</li><li class="window-step">2. البريد</li><li class="window-step">3. كلمة جديدة</li>
+        </ol>
 
         <p style="color:#6b7280;font-size:.85rem;">
             اكتب بريدك الإلكتروني وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.
@@ -2062,6 +2074,9 @@ dialog#analytics-dialog[open] .analytics-modal {
         <h2 style="margin-top:0;color:#17324d;">
             تعيين كلمة مرور جديدة
         </h2>
+        <ol class="window-steps" aria-label="مراحل تغيير كلمة المرور">
+            <li class="window-step done">1. الطلب</li><li class="window-step done">2. البريد</li><li class="window-step active">3. الحفظ</li>
+        </ol>
 
         <label for="new-password">
             كلمة المرور الجديدة
@@ -2125,6 +2140,9 @@ dialog#analytics-dialog[open] .analytics-modal {
         <h2 style="margin-top:0;color:#17324d;">
             إنشاء شركة جديدة
         </h2>
+        <ol class="window-steps" aria-label="مراحل إنشاء الشركة">
+            <li class="window-step done">1. الحساب</li><li class="window-step active">2. الشركة</li><li class="window-step">3. البدء</li>
+        </ol>
 
         <p style="color:#6b7280;font-size:.85rem;">
             اكتب اسم الشركة التي تريد إنشاءها.
@@ -2308,13 +2326,7 @@ dialog#analytics-dialog[open] .analytics-modal {
 <button type="button" class="secondary-button" onclick="scrollToDocumentResults()" style="margin-top:8px;">
     اذهب إلى البطاقات
 </button>
-<a
-    href="obligations.html"
-    class="secondary-button"
-    style="display:inline-block;text-decoration:none;"
->
-    مركز المتابعة
-</a>
+
     <button
         id="create-company-button"
         class="secondary-button"
