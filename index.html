@@ -318,9 +318,9 @@ button {
 }
 
 /* إضافات تشغيلية: لا تغيّر تخطيط البطاقة الأساسي */
-.quick-entry-toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
-.quick-entry-note { color:var(--muted); font-size:.78rem; }
-.quick-entry-mode .quick-optional { display:none !important; }
+
+
+
 .followup-panel { background:linear-gradient(135deg,#ffffff,#f7fbff); }
 .followup-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
 .followup-card { border:1px solid var(--line); background:#fff; border-radius:11px; padding:12px; text-align:right; cursor:pointer; transition:.15s; }
@@ -1841,6 +1841,42 @@ dialog#analytics-dialog[open] .analytics-modal {
 .window-step.done { color:#166534; background:#bbf7d0; border-color:#86efac; }
 .window-step.warning { color:#9a3412; background:#fed7aa; border-color:#fdba74; }
 @media(max-width:430px){.window-step{font-size:.61rem;padding:7px 2px}}
+
+/* شريط تنقل داخلي لتنظيم الصفحة دون تغيير وظائفها */
+.workspace-nav { position:sticky; top:86px; z-index:900; display:flex; gap:10px; flex-wrap:wrap; align-items:center; max-width:1200px; margin:0 auto 14px; padding:10px 14px; background:#ffffff; border:1px solid #cbd8e6; border-radius:12px; box-shadow:0 5px 16px #17324d12; }
+.workspace-nav-title { color:#17324d; font-size:.78rem; font-weight:800; margin-left:auto; }
+.workspace-nav-button { border:0; border-radius:9px; padding:10px 15px; color:#17324d; background:#e8eef5; font-weight:800; cursor:pointer; text-decoration:none; transition:.16s ease; }
+.workspace-nav-button:hover { transform:translateY(-2px); filter:brightness(1.03); }
+.workspace-nav-button.followup { background:#dbeafe; color:#1d4ed8; }
+.workspace-nav-button.entry { background:#bbf7d0; color:#166534; }
+.workspace-nav-button.search { background:#fed7aa; color:#9a3412; }
+.workspace-nav-button.cards { background:#e9d5ff; color:#6b21a8; }
+.workspace-nav-button.active { box-shadow:0 0 0 3px #2563eb33; }
+.workspace-section-hidden { display:none !important; }
+.quick-optional-manual-hidden, #input-panel.optional-details-collapsed .quick-optional { display:none !important; }
+
+.optional-details-dialog { width:min(980px,94vw); max-width:980px; max-height:92vh; border:0; border-radius:15px; padding:0; box-shadow:0 20px 70px #0005; }
+.optional-details-dialog::backdrop { background:#0b1726aa; }
+.optional-details-modal { max-height:92vh; overflow:auto; padding:20px; background:#fff; }
+.optional-details-modal .modal-header { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid #dbe3ee; }
+.optional-details-modal .modal-header h2 { margin:0; color:#17324d; font-size:1rem; }
+.optional-details-content { display:grid; gap:14px; margin-top:14px; }
+.optional-details-content .quick-optional { display:block !important; }
+.optional-details-actions { display:flex; justify-content:flex-start; gap:8px; flex-wrap:wrap; margin-top:15px; padding-top:12px; border-top:1px solid #dbe3ee; }
+.optional-toggle-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:0 0 14px; padding:10px 12px; border:1px solid #86efac; border-radius:10px; background:#ecfdf5; }
+.optional-toggle-button { border:0; border-radius:8px; padding:9px 13px; background:#16a34a; color:#fff; font-weight:800; cursor:pointer; }
+.optional-toggle-note { color:#166534; font-size:.76rem; line-height:1.6; }
+.entry-checklist-panel { display:grid; gap:7px; margin:0 0 14px; padding:11px; border:1px solid #cbd5e1; border-radius:10px; background:#f8fafc; }
+.entry-checklist-panel h3 { margin:0; color:#17324d; font-size:.88rem; }
+.entry-checklist-summary { margin:0; color:#526176; font-size:.76rem; line-height:1.6; }
+.entry-checklist-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:6px; margin:0; padding:0; list-style:none; }
+.entry-checklist-item { display:flex; align-items:flex-start; gap:7px; padding:7px 9px; border:1px solid #dbe3ee; border-radius:8px; background:#fff; color:#344054; font-size:.75rem; line-height:1.5; }
+.entry-checklist-item::before { content:"✓"; color:#16845b; font-weight:900; flex:none; }
+.entry-checklist-item.missing { background:#fff8e8; border-color:#f3d79b; color:#7a5200; }
+.entry-checklist-item.missing::before { content:"!"; color:#b45309; }
+.entry-checklist-item.required-missing { background:#fff1f0; border-color:#f0b8b3; color:#9b2c22; }
+.entry-checklist-item.required-missing::before { content:"×"; color:#b42318; }
+@media(max-width:760px){.workspace-nav{position:static}.workspace-nav-title{width:100%;margin:0}.workspace-nav-button{flex:1 1 30%;text-align:center;padding:9px 7px;font-size:.75rem}}
 </style>
 </head>
 
@@ -2322,17 +2358,6 @@ dialog#analytics-dialog[open] .analytics-modal {
         font-size:.7rem;
     "
 ></span>
-<a
-    href="obligations.html"
-    class="secondary-button"
-    style="display:inline-block;text-decoration:none;"
->
-    مركز المتابعة
-</a>
-<button type="button" class="secondary-button" onclick="scrollToDocumentResults()" style="margin-top:8px;">
-    اذهب إلى البطاقات
-</button>
-
     <button
         id="create-company-button"
         class="secondary-button"
@@ -2357,23 +2382,36 @@ dialog#analytics-dialog[open] .analytics-modal {
     </div>
 </header>
 
+<nav class="workspace-nav" aria-label="التنقل داخل مركز المستندات">
+    <span class="workspace-nav-title">اختر ما تريد العمل عليه:</span>
+    <a class="workspace-nav-button followup" href="obligations.html">متابعة الأعمال</a>
+    <button class="workspace-nav-button entry active" type="button" onclick="goToDataEntry()">إدخال بيانات</button>
+    <button class="workspace-nav-button search" type="button" onclick="showWorkspaceSection('filter')">بحث وفلتر</button>
+    <button class="workspace-nav-button cards" type="button" onclick="scrollToDocumentResults()">اذهب إلى البطاقات</button>
+</nav>
+
 <main class="container">
 
 <!-- إدخال مستند -->
-<section id="input-panel" class="panel">
+<section id="input-panel" class="panel optional-details-collapsed">
 
     <div class="input-panel-title">
-        <h2>إدخال مستند جديد</h2>
-        <small>اتبع المراحل الثلاث من اليمين إلى اليسار</small>
+        <h2 id="input-panel-heading">إدخال مستند جديد</h2>
+        <small id="input-panel-subheading">اتبع المراحل الثلاث من اليمين إلى اليسار</small>
     </div>
     <div class="document-entry-guide" aria-label="مراحل إدخال المستند">
         <div class="document-entry-step basic"><strong>1 — البيانات الأساسية</strong><span>النوع، الرقم، الجهة، التاريخ والحالة</span></div>
         <div class="document-entry-step details"><strong>2 — التفاصيل الاختيارية</strong><span>القيمة، البنود، الملاحظات والمرفقات</span></div>
         <div class="document-entry-step save"><strong>3 — المراجعة والحفظ</strong><span>راجع البيانات ثم اضغط حفظ المستند</span></div>
     </div>
-    <div class="quick-entry-toolbar">
-        <button type="button" id="quick-entry-button" class="secondary-button" onclick="toggleQuickEntry()">إضافة سريعة</button>
-        <span id="quick-entry-note" class="quick-entry-note">تسجيل أولي سريع: النوع والرقم والجهة والحالة فقط، ويمكن استكمال البيانات لاحقًا.</span>
+    <div class="optional-toggle-bar">
+        <span class="optional-toggle-note">تظهر البيانات والبنود والملاحظات تلقائيًا في النموذج؛ أما الهيدر والفوتر والخاتمة فلها نافذة إعدادات مستقلة.</span>
+        <button type="button" class="optional-toggle-button" onclick="openOptionalDetails()">إعدادات الهيدر والفوتر والخاتمة</button>
+    </div>
+    <div class="entry-checklist-panel" aria-label="فهرس اكتمال الإدخال" aria-live="polite">
+        <h3>فهرس اكتمال البيانات</h3>
+        <p id="entry-checklist-summary" class="entry-checklist-summary">جارٍ فحص بيانات المستند…</p>
+        <ul id="entry-checklist-list" class="entry-checklist-list"></ul>
     </div>
 
     <div class="form-grid">
@@ -2434,7 +2472,7 @@ dialog#analytics-dialog[open] .analytics-modal {
             <input id="period-to">
         </div>
 
-        <div class="full-width print-settings-section quick-optional">
+        <div id="header-settings-block" class="full-width print-settings-section quick-optional">
             <h3 class="print-fields-title">الهيدر — ثلاثة أجزاء مستقلة</h3>
             <div class="print-parts-grid">
                 <div><label for="header-right">الهيدر الأيمن</label><textarea id="header-right" placeholder="اسم الشركة أو الشعار أو العنوان"></textarea><select id="header-right-style"><option value="normal">عادي</option><option value="bold">عريض</option><option value="underline">تحته خط</option><option value="bold-underline">عريض وتحته خط</option></select></div>
@@ -2548,7 +2586,7 @@ dialog#analytics-dialog[open] .analytics-modal {
 2. السعر شامل الضريبة"></textarea>
         </div>
 
-        <div class="full-width quick-optional">
+        <div id="conclusion-settings-block" class="full-width quick-optional">
             <label for="conclusion-text">الخاتمة</label>
             <div class="print-parts-grid" style="margin-top:8px;">
                 <div>
@@ -2579,7 +2617,7 @@ dialog#analytics-dialog[open] .analytics-modal {
             <textarea id="conclusion-text" placeholder="وتقبلوا فائق الاحترام والتقدير"></textarea>
         </div>
 
-        <div class="full-width print-settings-section quick-optional">
+        <div id="footer-settings-block" class="full-width print-settings-section quick-optional">
             <h3 class="print-fields-title">الفوتر — ثلاثة أجزاء مستقلة</h3>
             <div class="print-parts-grid">
                 <div><label for="footer-right">الفوتر الأيمن</label><textarea id="footer-right" placeholder="العنوان أو الهاتف"></textarea><select id="footer-right-style"><option value="normal">عادي</option><option value="bold">عريض</option><option value="underline">تحته خط</option><option value="bold-underline">عريض وتحته خط</option></select></div>
@@ -2591,7 +2629,7 @@ dialog#analytics-dialog[open] .analytics-modal {
     </div>
 
     <div class="actions">
-        <button class="primary-button" onclick="saveDocument()">
+        <button id="save-document-button" class="primary-button" type="button" onclick="saveDocument()">
             حفظ المستند
         </button>
 
@@ -2599,7 +2637,7 @@ dialog#analytics-dialog[open] .analytics-modal {
             مراجعة ذكية قبل الحفظ
         </button>
 
-        <button class="secondary-button" onclick="clearForm()">
+        <button class="secondary-button" type="button" onclick="clearForm()">
             مسح الخانات
         </button>
 
@@ -2609,8 +2647,22 @@ dialog#analytics-dialog[open] .analytics-modal {
 
 <!-- تم إخفاء لوحات الإحصاءات مؤقتًا لتجنب استعلامات تتجاوز المهلة. -->
 
+<dialog id="optional-details-dialog" class="optional-details-dialog" aria-labelledby="optional-details-title">
+    <div class="optional-details-modal">
+        <div class="modal-header">
+            <h2 id="optional-details-title">إعدادات الهيدر والفوتر والخاتمة</h2>
+            <button type="button" class="secondary-button" onclick="closeOptionalDetails()">إغلاق</button>
+        </div>
+        <p style="margin:12px 0 0;color:#64748b;font-size:.78rem;line-height:1.7;">هذه النافذة مخصصة للهيدر والفوتر والخاتمة. تُحفظ القيم مع المستند عند الضغط على «حفظ المستند».</p>
+        <div id="optional-details-content" class="optional-details-content"></div>
+        <div class="optional-details-actions">
+            <button type="button" class="primary-button" onclick="closeOptionalDetails()">العودة إلى نموذج الإدخال</button>
+        </div>
+    </div>
+</dialog>
+
 <!-- الفلاتر -->
-<section class="panel">
+<section id="filter-panel" class="panel workspace-section-hidden">
     <h2>البحث والفلترة</h2>
 
     <div class="filter-search-box">
@@ -2852,7 +2904,6 @@ let currentDocuments = [];
 let currentOrganizationId = null;
 let currentOrganizationRole = null;
 let currentCanDelete = false;
-let quickEntryMode = false;
 let activeQuickFilter = "all";
 let appliedFilterValues = {type:"", status:"", year:"", month:"", day:""};
 let activeSort = "newest";
@@ -3228,6 +3279,7 @@ function calculateItemsTotal() {
     if (amount) amount.value = arabicDigitInput(total.toFixed(2));
     const preview = $("items-total-preview");
     if (preview) preview.textContent = formatArabicNumber(total, 2, 2);
+    updateEntryChecklist();
     return total;
 }
 function createItemRow(item = {}) {
@@ -3338,7 +3390,6 @@ function getItemsFromEditor() {
         if (!Number.isFinite(quantity) || !Number.isFinite(price)) {
             throw new Error("اكتب الكمية وسعر الوحدة بأرقام صحيحة، مثل ١٢ أو ١٢٫٥٠");
         }
-        if (quickEntryMode && !name) return;
         if (!name && quantity === 0 && price === 0) return;
         if (!name) throw new Error("اكتب بيان كل بند أو احذف السطر الفارغ");
         items.push({name, quantity, price, total: quantity * price});
@@ -3727,6 +3778,61 @@ function applyNewestDocumentCursor(query, cursor) {
 
 const DOCUMENT_PAGE_SIZE = 24;
 let listLoadingStatusTimer = null;
+function prepareOptionalDetailsDialog() {
+    const host = document.getElementById("optional-details-content");
+    if (!host || host.dataset.ready === "1") return;
+    ["header-settings-block", "conclusion-settings-block", "footer-settings-block"].forEach(id => {
+        const block = document.getElementById(id);
+        if (block) host.appendChild(block);
+    });
+    host.dataset.ready = "1";
+}
+function openOptionalDetails() {
+    prepareOptionalDetailsDialog();
+    const inputPanel = document.getElementById("input-panel");
+    if (inputPanel) inputPanel.classList.remove("optional-details-collapsed");
+    const dialog = document.getElementById("optional-details-dialog");
+    if (dialog && !dialog.open) dialog.showModal();
+}
+function closeOptionalDetails() {
+    const dialog = document.getElementById("optional-details-dialog");
+    if (dialog && dialog.open) dialog.close();
+}
+function goToDataEntry() {
+    prepareOptionalDetailsDialog();
+    showWorkspaceSection("input");
+    const inputPanel = document.getElementById("input-panel");
+    if (inputPanel) {
+        inputPanel.classList.remove("workspace-section-hidden");
+        inputPanel.classList.remove("optional-details-collapsed");
+    }
+    if (inputPanel) inputPanel.scrollIntoView({behavior:"smooth", block:"start"});
+    setTimeout(() => document.getElementById("document-type")?.focus(), 500);
+}
+function setDocumentFormMode(mode) {
+    const editing = mode === "edit";
+    const heading = document.getElementById("input-panel-heading");
+    const subheading = document.getElementById("input-panel-subheading");
+    const saveButton = document.getElementById("save-document-button");
+    if (heading) heading.textContent = editing ? "تعديل المستند" : "إدخال مستند جديد";
+    if (subheading) subheading.textContent = editing
+        ? "عدّل البيانات المطلوبة ثم احفظ التغييرات"
+        : "اتبع المراحل الثلاث من اليمين إلى اليسار";
+    if (saveButton) saveButton.textContent = editing ? "حفظ التعديلات" : "حفظ المستند";
+}
+function showWorkspaceSection(section) {
+    const input = document.getElementById("input-panel");
+    const filter = document.getElementById("filter-panel");
+    if (!input || !filter) return;
+    input.classList.toggle("workspace-section-hidden", section !== "input");
+    filter.classList.toggle("workspace-section-hidden", section !== "filter");
+    document.querySelectorAll(".workspace-nav-button").forEach(button => button.classList.remove("active"));
+    const active = document.querySelector(`.workspace-nav-button.${section === "input" ? "entry" : "search"}`);
+    if (active) active.classList.add("active");
+    const target = section === "input" ? input : filter;
+    target.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function toggleOptionalDetails() { openOptionalDetails(); }
 function scrollToDocumentResults() {
     const target = document.getElementById("document-list-anchor") || $("cards");
     if (!target) return;
@@ -3947,32 +4053,56 @@ alert("تم حذف المستند بنجاح");
     scheduleDashboardMetricsRefresh();
 }
 
-/* الميزات التشغيلية الجديدة — تعمل من الواجهة ولا تغيّر SQL */
-function setQuickEntryVisualState() {
-    const panel = $("input-panel");
-    const button = $("quick-entry-button");
-    const note = $("quick-entry-note");
-    if (!panel || !button) return;
-    panel.classList.toggle("quick-entry-mode", quickEntryMode);
-    button.textContent = quickEntryMode ? "إلغاء الإضافة السريعة" : "إضافة سريعة";
-    if (note) note.textContent = quickEntryMode
-        ? "الوضع السريع يخفي التفاصيل الاختيارية فقط؛ بعد الحفظ يمكنك استكمالها من زر تعديل المستند."
-        : "تسجيل أولي سريع: النوع والرقم والجهة والحالة فقط، ويمكن استكمال البيانات لاحقًا.";
-}
-function toggleQuickEntry() {
-    quickEntryMode = !quickEntryMode;
-    if (quickEntryMode) {
-        $("document-status").value = "مفتوح";
-        $("document-number").focus();
-    }
-    setQuickEntryVisualState();
-}
 function documentMissingFields(document) {
     const missing = [];
     if (!String(document.document_number || "").trim()) missing.push("الرقم الداخلي");
     if (!String(document.entity_name || "").trim()) missing.push("الجهة");
     if (Number(document.business_document_item_count || 0) === 0) missing.push("بنود المستند");
     return missing;
+}
+function entryChecklistRows() {
+    const value = id => String($(id)?.value || "").trim();
+    let items = [];
+    let itemsError = "";
+    try { items = getItemsFromEditor(); }
+    catch (error) { itemsError = error.message || "راجع بيانات البنود"; }
+    const itemRows = Array.from(document.querySelectorAll(".item-editor-row"));
+    const rows = [
+        {label:`نوع المستند: ${value("document-type") || "غير محدد"}`, complete:!!value("document-type"), required:true},
+        {label:"الرقم الداخلي", complete:!!value("document-number"), required:false},
+        {label:"العميل أو الجهة", complete:!!value("entity-name"), required:true},
+        {label:"تاريخ المستند", complete:!!value("document-date"), required:true},
+        {label:`الحالة: ${value("document-status") || "غير محددة"}`, complete:!!value("document-status"), required:true},
+        {label:itemsError ? `البنود: ${itemsError}` : `بنود المستند (${items.length})`, complete:!itemsError && items.length>0, required:true},
+        {label:"الفترة (من / إلى)", complete:!!value("period-from") && !!value("period-to"), required:false},
+        {label:"رابط المصدر أو المرفق", complete:!!value("source-url"), required:false},
+        {label:"مقدمة المستند", complete:!!value("intro-text") || !!value("intro-title"), required:false},
+        {label:"ملاحظات وشروط", complete:!!value("notes"), required:false},
+        {label:"الهيدر", complete:["header-right","header-center","header-left"].some(id=>value(id)), required:false},
+        {label:"الخاتمة", complete:!!value("conclusion-text"), required:false},
+        {label:"الفوتر", complete:["footer-right","footer-center","footer-left"].some(id=>value(id)), required:false}
+    ];
+    if (!itemsError && items.length) {
+        items.forEach((item,index) => {
+            const sourceRow = itemRows.find(row => row.querySelector(".item-name-input")?.value.trim() === item.name);
+            const quantity = sourceRow ? parseLocalizedNumber(sourceRow.querySelector(".item-quantity-input")?.value) : Number(item.quantity);
+            if (!(quantity > 0)) rows.push({label:`البند ${index+1}: راجع الكمية`, complete:false, required:false});
+        });
+    }
+    return rows;
+}
+function updateEntryChecklist() {
+    const list = $("entry-checklist-list");
+    const summary = $("entry-checklist-summary");
+    if (!list || !summary) return;
+    const rows = entryChecklistRows();
+    const incomplete = rows.filter(row => !row.complete);
+    const requiredMissing = incomplete.filter(row => row.required).length;
+    const optionalMissing = incomplete.length - requiredMissing;
+    summary.textContent = incomplete.length
+        ? `الفهرس يقرأ المدخلات الحالية: ${requiredMissing ? `${requiredMissing} نقص أساسي` : "لا توجد نواقص أساسية"}${optionalMissing ? `، و${optionalMissing} حقل اختياري غير مدخل` : ""}. راجع القائمة قبل الحفظ.`
+        : "كل الحقول المدرجة مكتملة وجاهزة للمراجعة قبل الحفظ.";
+    list.innerHTML = rows.map(row => `<li class="entry-checklist-item ${row.complete ? "" : row.required ? "required-missing" : "missing"}">${escapeHtml(row.label)}${row.complete ? " — مكتمل" : row.required ? " — مطلوب" : " — اختياري"}</li>`).join("");
 }
 function documentActionAdvice(document, ageDays) {
     const missing = documentMissingFields(document);
@@ -4470,6 +4600,8 @@ async function startEditDocument(documentId) {
     editingDocumentId =
         record.id;
 
+    setDocumentFormMode("edit");
+
     $("document-type").value =
         record.document_type || "فاتورة";
 
@@ -4537,6 +4669,8 @@ async function startEditDocument(documentId) {
         );
 
     if (inputPanel) {
+        showWorkspaceSection("input");
+        inputPanel.classList.remove("workspace-section-hidden");
         inputPanel.scrollIntoView({
             behavior: "smooth",
             block: "start"
@@ -4711,6 +4845,7 @@ async function runSmartReview() {
 
 /* حفظ مستند */
 async function saveDocument() {
+    updateEntryChecklist();
     const entity =
     $("entity-name").value.trim();
 
@@ -4740,10 +4875,20 @@ if (!currentOrganizationId) {
         message.textContent = friendlyErrorMessage(error, "قراءة بنود المستند");
         return;
     }
-    if (items.length === 0 && !quickEntryMode) {
+    if (items.length === 0) {
         message.style.color = "var(--red)";
-        message.textContent = "أضف بندًا واحدًا على الأقل، أو استخدم الإضافة السريعة للتسجيل الأولي";
+        message.textContent = "أضف بندًا واحدًا على الأقل قبل حفظ المستند";
         return;
+    }
+    const incompleteOptional = entryChecklistRows().filter(row => !row.complete && !row.required);
+    if (incompleteOptional.length) {
+        const missingList = incompleteOptional.map(row => `• ${row.label}`).join("\n");
+        const approved = window.confirm(`قبل الحفظ، هذه البيانات الاختيارية غير مكتملة أو غير مدخلة:\n\n${missingList}\n\nهل توافق على الحفظ رغم ذلك؟`);
+        if (!approved) {
+            message.style.color = "var(--orange)";
+            message.textContent = "تم إيقاف الحفظ للمراجعة. أكمل البيانات أو اضغط حفظ ووافق على المتابعة.";
+            return;
+        }
     }
     const amount = items.length ? items.reduce((sum, item) => sum + item.total, 0) : null;
     const data = {
@@ -4874,10 +5019,12 @@ function clearForm() {
     if ($("conclusion-style")) $("conclusion-style").value = "bold";
     if ($("conclusion-size")) $("conclusion-size").value = "normal";
     $("amount").value = "";
+    if ($("document-type")) $("document-type").value = "فاتورة";
+    if ($("document-status")) $("document-status").value = "مفتوح";
     $("document-date").value = todayDate();
     setItemsEditor();
-    quickEntryMode = false;
-    setQuickEntryVisualState();
+    editingDocumentId = null;
+    setDocumentFormMode("new");
 }
 /* فتح التفاصيل */
 function arabicAmountWords(value) {
@@ -5822,8 +5969,10 @@ await loadOrganizationMembers();
     );
 }
 
+document.addEventListener("input", updateEntryChecklist);
+document.addEventListener("change", updateEntryChecklist);
 setItemsEditor();
-setQuickEntryVisualState();
+updateEntryChecklist();
 startApplication();
 
 </script>
