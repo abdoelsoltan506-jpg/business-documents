@@ -216,6 +216,16 @@ button {
 .card-data span { color:#526176; font-weight:600; }
 .card .amount { color:#143c72; }
 .card .details-button { margin-top:auto; }
+.card-actions-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+.card-actions-grid > button { width:100% !important; min-width:0; min-height:42px; margin:0 !important; padding:9px 7px !important; font-size:.78rem; }
+.card-actions-grid > button:last-child:nth-child(odd) { grid-column:1 / -1; }
+.followup-create-dialog { width:min(560px,94vw); max-width:560px; max-height:92vh; border:0; border-radius:14px; padding:0; box-shadow:0 20px 70px #0005; }
+.followup-create-dialog::backdrop { background:#0b1726aa; }
+.followup-create-modal { max-height:92vh; overflow:auto; padding:20px; background:#fff; }
+.followup-create-modal .modal-header { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+.followup-create-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+.followup-create-grid .full { grid-column:1/-1; }
+@media(max-width:520px){.followup-create-grid{grid-template-columns:1fr}.followup-create-grid .full{grid-column:auto}}
 .card.card-open { border-right-color:#1d4ed8; background:#bfdbfe; }
 .card.card-review { border-right-color:#d97706; background:#fde68a; }
 .card.card-valid { border-right-color:#087f55; background:#a7f3d0; }
@@ -2755,6 +2765,49 @@ dialog#analytics-dialog[open] .analytics-modal {
 
 </main>
 
+<dialog id="followup-create-dialog" class="followup-create-dialog" aria-labelledby="followup-create-title">
+    <div class="followup-create-modal">
+        <div class="modal-header">
+            <h2 id="followup-create-title">إضافة المستند إلى المتابعة</h2>
+            <button type="button" class="close-button" onclick="closeFollowupDialog()">إغلاق</button>
+        </div>
+        <p id="followup-document-label" style="margin:12px 0;color:var(--muted);font-size:.8rem;line-height:1.7;"></p>
+        <form id="followup-create-form" onsubmit="submitFollowupForm(event)">
+            <div class="followup-create-grid">
+                <div>
+                    <label for="followup-type">نوع المتابعة</label>
+                    <select id="followup-type" required onchange="updateFollowupTitleDefault()">
+                        <option value="payment">دفع</option>
+                        <option value="collection">تحصيل</option>
+                        <option value="delivery">توريد أو تسليم</option>
+                        <option value="contract_end">انتهاء عقد</option>
+                        <option value="guarantee_end">انتهاء ضمان</option>
+                        <option value="quote_expiry">انتهاء عرض سعر</option>
+                        <option value="action">إجراء مطلوب</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="followup-due-date">موعد المتابعة</label>
+                    <input id="followup-due-date" type="date">
+                </div>
+                <div class="full">
+                    <label for="followup-title-input">عنوان المتابعة</label>
+                    <input id="followup-title-input" required maxlength="180" placeholder="مثال: متابعة تحصيل الفاتورة">
+                </div>
+                <div class="full">
+                    <label for="followup-notes-input">ملاحظات (اختياري)</label>
+                    <textarea id="followup-notes-input" placeholder="اكتب أي ملاحظة تساعدك في المتابعة"></textarea>
+                </div>
+            </div>
+            <div id="followup-create-message" class="message" role="status"></div>
+            <div class="actions">
+                <button id="followup-submit-button" class="primary-button" type="submit">حفظ في المتابعة</button>
+                <button class="secondary-button" type="button" onclick="closeFollowupDialog()">إلغاء</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
 <!-- نافذة التحليلات -->
 <dialog id="analytics-dialog">
     <div class="analytics-modal">
@@ -4316,6 +4369,81 @@ async function updateDocumentStatus(documentId, newStatus) {
     scheduleDashboardMetricsRefresh();
 }
 
+let followupDocumentId = null;
+function defaultFollowupType(document) {
+    const types = {"فاتورة":"collection", "عرض سعر":"quote_expiry", "خطاب ضمان":"guarantee_end", "عقد":"contract_end", "أمر إسناد":"delivery"};
+    return types[document.document_type] || "action";
+}
+function updateFollowupTitleDefault() {
+    const select = $("followup-type");
+    const title = $("followup-title-input");
+    if (!select || !title || title.dataset.userEdited === "1") return;
+    const labels = {payment:"الدفع", collection:"التحصيل", delivery:"التوريد أو التسليم", contract_end:"انتهاء العقد", guarantee_end:"انتهاء الضمان", quote_expiry:"انتهاء عرض السعر", action:"الإجراء المطلوب"};
+    title.value = `متابعة ${labels[select.value] || "المستند"}`;
+}
+function openFollowupDialog(documentId) {
+    const record = currentDocuments.find(row => String(row.id) === String(documentId));
+    if (!record || !currentOrganizationId) { alert("تعذر تحديد المستند أو الشركة. حدّث الصفحة ثم حاول مرة أخرى."); return; }
+    followupDocumentId = String(documentId);
+    const label = $("followup-document-label");
+    if (label) label.textContent = `المستند: ${record.document_number || "بدون رقم"} — ${record.entity_name || "جهة غير محددة"} (${record.document_type || "نوع غير محدد"})`;
+    const form = $("followup-create-form");
+    if (form) form.reset();
+    const title = $("followup-title-input");
+    if (title) { title.dataset.userEdited = "0"; title.oninput = () => { title.dataset.userEdited = "1"; }; }
+    $("followup-type").value = defaultFollowupType(record);
+    $("followup-due-date").value = /^\d{4}-\d{2}-\d{2}$/.test(String(record.period_to || "")) ? record.period_to : "";
+    updateFollowupTitleDefault();
+    $("followup-create-message").textContent = "";
+    const dialog = $("followup-create-dialog");
+    if (dialog && !dialog.open) dialog.showModal();
+}
+function closeFollowupDialog() {
+    const dialog = $("followup-create-dialog");
+    if (dialog?.open) dialog.close();
+    followupDocumentId = null;
+}
+async function submitFollowupForm(event) {
+    event.preventDefault();
+    const record = currentDocuments.find(row => String(row.id) === String(followupDocumentId));
+    const message = $("followup-create-message");
+    const submit = $("followup-submit-button");
+    if (!record || !currentOrganizationId) { if (message) message.textContent = "تعذر تحديد المستند أو الشركة. أغلق النافذة وحاول مرة أخرى."; return; }
+    const type = $("followup-type").value;
+    const title = $("followup-title-input").value.trim();
+    const dueDate = $("followup-due-date").value || null;
+    if (!title) { if (message) message.textContent = "اكتب عنوان المتابعة أولًا."; return; }
+    if (submit) submit.disabled = true;
+    if (message) { message.style.color = "var(--orange)"; message.textContent = "جارٍ حفظ بطاقة المتابعة…"; }
+    try {
+        const duplicate = await db.from("document_obligations").select("id,title").eq("organization_id", currentOrganizationId).eq("document_id", followupDocumentId).eq("obligation_type", type).limit(1);
+        if (duplicate.error) throw duplicate.error;
+        if (duplicate.data?.length && !window.confirm(`توجد متابعة من النوع نفسه بعنوان «${duplicate.data[0].title}». هل تريد إضافة متابعة أخرى؟`)) {
+            if (message) { message.style.color = "var(--muted)"; message.textContent = "لم يتم الحفظ. يمكنك تغيير نوع المتابعة أو إلغاء العملية."; }
+            return;
+        }
+        const {error} = await db.from("document_obligations").insert({
+            organization_id: currentOrganizationId,
+            document_id: Number(followupDocumentId),
+            obligation_type: type,
+            title,
+            due_date: dueDate,
+            amount: ["payment", "collection"].includes(type) && record.amount != null ? Number(record.amount) : null,
+            status: "open",
+            notes: $("followup-notes-input").value.trim() || null
+        });
+        if (error) throw error;
+        closeFollowupDialog();
+        if (window.confirm("تمت إضافة بطاقة المتابعة وربطها بالمستند. هل تريد فتح صفحة الالتزامات والمتابعة الآن؟")) window.location.href = "obligations.html";
+        else alert("تم الحفظ. ستجد البطاقة في صفحة الالتزامات والمتابعة.");
+    } catch (error) {
+        console.error("Add document follow-up error", error);
+        if (message) { message.style.color = "var(--red)"; message.textContent = friendlyErrorMessage(error, "إضافة المستند إلى المتابعة"); }
+    } finally {
+        if (submit) submit.disabled = false;
+    }
+}
+
 /* جلب سجل واحد كاملًا فقط عند طلب التفاصيل أو التعديل أو مساعد المصدر. */
 async function getFullDocument(documentId) {
     if (!currentOrganizationId) {
@@ -4451,7 +4579,17 @@ function renderCards() {
                     </div>
 
                     ${(() => { const advice = documentActionAdvice(document, ageDays); return `<div class="data-quality-box ${documentMissingFields(document).length ? "" : "complete"}"><strong>${escapeHtml(advice.title)}</strong><div style="margin-top:5px;line-height:1.6;">${escapeHtml(advice.detail)}</div><div style="margin-top:8px;">${advice.button}</div></div>`; })()}
+                    <div class="card-actions-grid">
                     <button type="button" class="source-guide-button" onclick="openSourceGuide('${document.id}')">مساعد الوصول إلى المصدر</button>
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        onclick="openFollowupDialog('${document.id}')"
+                        style="width:100%;margin-top:8px;border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;"
+                    >
+                        إضافة للمتابعة
+                    </button>
 
                     <button
                         class="details-button"
@@ -4476,14 +4614,6 @@ function renderCards() {
                     >
                         تعديل المستند
                     </button>
-
-                    <div class="card-status-control">
-                        <label for="card-status-${document.id}">الحالة</label>
-                        <select id="card-status-${document.id}" onchange="updateDocumentStatus('${document.id}', this.value)">
-                            ${["مفتوح","قيد المراجعة","ساري","مغلق","ملغي"].map(status => `<option value="${status}" ${status === document.status ? "selected" : ""}>${status}</option>`).join("")}
-                        </select>
-                    </div>
-
 
                     ${
                         currentOrganizationRole === "owner" ||
@@ -4510,6 +4640,14 @@ function renderCards() {
                               `
                             : ""
                     }
+                    </div>
+
+                    <div class="card-status-control">
+                        <label for="card-status-${document.id}">الحالة</label>
+                        <select id="card-status-${document.id}" onchange="updateDocumentStatus('${document.id}', this.value)">
+                            ${["مفتوح","قيد المراجعة","ساري","مغلق","ملغي"].map(status => `<option value="${status}" ${status === document.status ? "selected" : ""}>${status}</option>`).join("")}
+                        </select>
+                    </div>
 
                 </article>
             `;
